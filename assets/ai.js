@@ -272,7 +272,7 @@
     panel.innerHTML =
       // a button, not a plain element: Chrome on Android moves a touch to the nearest thing that can be tapped
       '<button type="button" class="grip" aria-label="' + T("Move the box with the arrow keys", "جابه‌جا کردنِ کادر با کلیدهای جهت") + '" title="' +
-      T("Drag to move it; double-click to send it back", "برای جابه‌جا کردن بکشید؛ با دو بار کلیک به گوشه برمی‌گردد") + '"></button>' +
+      T("Drag the box to move it", "برای جابه‌جا کردن، کادر را بکشید") + '"></button>' +
       '<div class="msgs" aria-live="polite" hidden></div><div class="menu" id="chat-menu" hidden></div>' +
       '<div class="line"><div class="quote" hidden></div><div class="ask">' +
       '<button type="button" class="more" aria-expanded="false" aria-controls="chat-menu">' + AI_ICON + '</button>' +
@@ -291,16 +291,20 @@
     movable();
   }
   function clicked(e) {
-    if (panel.moving) return; // the click that ends a drag
+    if (panel.moving) { e.preventDefault(); return; } // the click that ends a drag
     if (e.target.closest(".x")) { close(); return; }
     if (e.target.closest(".send")) { if (abort) abort.abort(); else submit(); return; }
     if (e.target.closest(".more")) { openMenu(panel.querySelector(".menu").hidden); return; }
     var b = e.target.closest("[data-act]");
-    if (!b) { if (!e.target.closest(".menu")) openMenu(false); return; }
+    if (!b) {
+      if (!e.target.closest(".menu")) openMenu(false);
+      if (e.target.closest(".ask")) panel.querySelector("textarea").focus({ preventScroll: true }); // a tap anywhere on the line is a tap on the line
+      return;
+    }
     var act = b.getAttribute("data-act"), i = +b.getAttribute("data-i"), ta = panel.querySelector("textarea"), c = chat(), st;
     if (act === "mode") { c.mode = b.getAttribute("data-mode"); saveChat(c); openMenu(false); paint(); }
     else if (act === "depth") { st = settings(); st.depth = st.depth === "deep" ? "quick" : "deep"; saveSettings(st); openMenu(true); }
-    else if (act === "grow") { panel.classList.toggle("tall"); openMenu(false); place(); }
+    else if (act === "grow") { glide(); panel.classList.toggle("tall"); openMenu(false); }
     else if (act === "home") { openMenu(false); goHome(); }
     else if (act === "new") { if (abort) abort.abort(); wantKey = false; saveChat({ mode: c.mode, messages: [] }); openMenu(false); paint(); }
     else if (act === "key") { // signed in but no key yet: set it up right here, without leaving the page
@@ -351,115 +355,151 @@
     out += "<hr>";
     if (eng.kind === "anthropic" && eng.model !== "claude-haiku-4-5") out += row("depth", T("Think longer", "پاسخِ دقیق‌تر"), settings().depth === "deep");
     if (c.messages.length) out += row("grow", T("Larger box", "کادرِ بزرگ‌تر"), panel.classList.contains("tall")) + row("new", T("New conversation", "گفت‌وگوی تازه"), null);
-    if (pos) out += row("home", T("Back to its corner", "برگشتن به گوشه"), null);
+    if (at) out += row("home", T("Back to its corner", "برگشتن به گوشه"), null);
     return out + '<a data-act="key" href="' + HOME + 'account/#ai"><i></i><span>' + T("Settings", "تنظیمات") + '</span><small dir="auto">' +
       esc(eng.kind === "handoff" ? "ChatGPT / Claude" : eng.label) + "</small></a>";
   }
 
-  /* ---- where the box floats: held by the grip or the sparkle it goes wherever you put it, on a phone too, and keeps its place */
-  var POS = "epis-ai-pos", pos = json(POS, null), drag = null;
-  function narrow() { return window.innerWidth <= 600; }
-  function place() {
-    if (!panel || panel.hidden || (drag && drag.on)) return;
-    var st = panel.style, H = window.innerHeight, vv = window.visualViewport, kb = 0;
-    ["left", "right", "top", "bottom", "width"].forEach(function (k) { st[k] = ""; });
-    st.removeProperty("--room");
-    panel.classList.toggle("moved", !!pos);
-    if (!narrow()) {
-      if (!pos) fitMargin();
-      else {
-        st[pos.side] = Math.max(8, Math.min(pos.x, document.documentElement.clientWidth - panel.offsetWidth - 8)) + "px";
-        st[pos.side === "left" ? "right" : "left"] = "auto";
-      }
-    }
-    // The keyboard of a phone or tablet covers fixed boxes: while you type, the box sits right above it.
-    if (vv && vv.scale < 1.02 && panel.contains(document.activeElement)) kb = Math.round(H - vv.height - vv.offsetTop);
-    if (kb > 80) { st.top = "auto"; st.bottom = kb + 8 + "px"; st.setProperty("--room", Math.round(vv.height - 16) + "px"); }
-    else if (pos) { // it hangs from the nearer edge, so answers grow into the larger space
-      var y = Math.max(8, Math.min(pos.y, Math.round(H * 0.55)));
-      st[pos.edge] = y + "px";
-      st[pos.edge === "top" ? "bottom" : "top"] = "auto";
-      st.setProperty("--room", H - y - 8 + "px");
-    }
+  /* ---- floating: hold the box at any spot that has no text in it; it follows the hand and stays where it is let go.
+     Its place is a share of the free room, across and down, from 0 to 1 (--fx and --fy in the styles). So it is never outside
+     the window, whatever its size, and answers grow into the larger space: near the bottom upwards, near the top downwards. */
+  var POS = "epis-ai-pos", CORNER = { fx: FA ? 0 : 1, fy: 1 }, at = json(POS, null), drag = null, gliding = 0;
+  if (at && typeof at.fx !== "number") at = null; // a place kept by an earlier version
+  function put() {
+    var p = at || CORNER;
+    panel.style.setProperty("--fx", p.fx);
+    panel.style.setProperty("--fy", p.fy);
+    panel.style.transform = "";
   }
-  // In a wide window the box takes the empty margin beside the text and covers none of it.
-  function fitMargin() {
-    var text = article ? article.querySelector(".prose") : document.querySelector(".cpage .entry");
-    if (!text || panel.classList.contains("tall")) return;
-    var r = text.getBoundingClientRect(), room = FA ? r.left : document.documentElement.clientWidth - r.right;
-    if (room >= 296) panel.style.width = Math.min(340, room - 28) + "px";
+  function glide() { // the next change of place or width is a short movement, not a jump
+    panel.classList.add("glide");
+    clearTimeout(gliding);
+    gliding = setTimeout(function () { panel.classList.remove("glide"); }, 280);
   }
-  // Leave the box at this spot. It hangs from the nearer edges, and close to its corner it settles in the corner.
-  function settle(left, top) {
-    var w = panel.offsetWidth, h = panel.offsetHeight, W = document.documentElement.clientWidth, H = window.innerHeight, p;
-    left = Math.max(8, Math.min(W - w - 8, left));
-    top = Math.max(8, Math.min(H - h - 8, top));
-    p = { side: 2 * left + w < W ? "left" : "right", edge: 2 * top + h < H ? "top" : "bottom" };
-    p.x = Math.round(p.side === "left" ? left : W - left - w);
-    p.y = Math.round(p.edge === "top" ? top : H - top - h);
-    if (p.edge === "bottom" && p.y < 32 && (narrow() || (p.x < 32 && p.side === (FA ? "left" : "right")))) { goHome(); return; }
-    pos = p;
-    set(POS, JSON.stringify(p));
-    place();
+  // The free room, measured from the styles (.chat-room); with `all`, the whole window.
+  function room(all) {
+    var i = document.createElement("i"), r;
+    i.className = "chat-room";
+    ["--t", "--b"].forEach(function (k) { var v = panel.style.getPropertyValue(k); if (v) i.style.setProperty(k, v); });
+    if (all) i.style.left = i.style.right = i.style.top = i.style.bottom = "0";
+    document.body.appendChild(i);
+    r = i.getBoundingClientRect();
+    i.remove();
+    return r;
+  }
+  function keep(left, top, w, h, free) { // from now on it lives here
+    var x = free.width - w, y = free.height - h, old = at || CORNER;
+    function share(v) { return Math.round(Math.max(0, Math.min(1, v)) * 1e4) / 1e4; }
+    at = { fx: x > 4 ? share((left - free.left) / x) : old.fx, fy: y > 4 ? share((top - free.top) / y) : old.fy };
+    set(POS, JSON.stringify(at));
+    put();
   }
   function goHome() {
-    pos = null;
+    at = null;
     try { localStorage.removeItem(POS); } catch (e) { /* ignore */ }
-    place();
+    glide();
+    put();
   }
   function movable() {
-    function bare(t) { return !t.closest("textarea, input, select, a, .msgs, .menu, .send, .x, .quote button"); }
-    panel.addEventListener("pointerdown", function (e) {
-      if (!e.button && bare(e.target)) drag = { id: e.pointerId, x: e.clientX, y: e.clientY, r: panel.getBoundingClientRect(), grip: !!e.target.closest(".grip"), on: false };
-    });
-    panel.addEventListener("mousedown", function (e) { if (bare(e.target)) e.preventDefault(); }); // the cursor stays in the line
-    window.addEventListener("pointermove", function (e) {
-      if (!drag || e.pointerId !== drag.id) return;
-      var dx = e.clientX - drag.x, dy = e.clientY - drag.y, r = drag.r, st = panel.style;
-      if (!drag.on) {
-        if (Math.abs(dx) + Math.abs(dy) < 6) return;
-        drag.on = true;
-        openMenu(false);
-        r = drag.r = panel.getBoundingClientRect();
-        panel.classList.add("drag");
-        try { panel.setPointerCapture(e.pointerId); } catch (x) { /* the pointer is gone */ }
-      }
-      if (!narrow()) {
-        st.left = Math.max(8, Math.min(document.documentElement.clientWidth - r.width - 8, r.left + dx)) + "px";
-        st.right = "auto";
-      }
-      // on a phone it can go below the edge: let go there to put it away
-      st.top = Math.max(8, narrow() ? r.top + dy : Math.min(window.innerHeight - r.height - 8, r.top + dy)) + "px";
-      st.bottom = "auto";
-    });
-    function drop(e) {
-      if (!drag || e.pointerId !== drag.id) return;
-      var d = drag, r = panel.getBoundingClientRect();
-      drag = null;
-      if (!d.on) { // a tap on the grip of a phone gives the answers more room
-        if (e.type === "pointerup" && d.grip && narrow() && !panel.querySelector(".msgs").hidden) panel.classList.toggle("tall");
-        return;
-      }
-      panel.classList.remove("drag");
-      panel.moving = true;
-      setTimeout(function () { panel.moving = false; }, 30);
-      if (e.type === "pointercancel") place();
-      else if (narrow() && r.bottom > window.innerHeight + 20) close(true);
-      else settle(r.left, r.top);
+    var ta = panel.querySelector("textarea");
+    // Typed text, links, the menu and the key form keep their own touches. An answer that fits goes along with a finger; a
+    // longer one scrolls. With a mouse, answers are for selecting.
+    function handle(e) {
+      var t = e.target;
+      if (t.closest("a, .menu, .setup")) return false;
+      if (t.closest("textarea")) return !ta.value;
+      if (t.closest(".msgs")) return e.pointerType !== "mouse" && panel.classList.contains("fits");
+      return true;
     }
-    window.addEventListener("pointerup", drop);
-    window.addEventListener("pointercancel", drop);
-    var grip = panel.querySelector(".grip");
-    grip.addEventListener("dblclick", function () { if (!narrow()) goHome(); });
-    grip.addEventListener("keydown", function (e) {
-      var step = { ArrowLeft: [-40, 0], ArrowRight: [40, 0], ArrowUp: [0, -40], ArrowDown: [0, 40] }[e.key], r = panel.getBoundingClientRect();
-      if (step) { e.preventDefault(); settle(r.left + step[0], r.top + step[1]); }
+    function follow() { // only the picture of the box is shifted: no layout, so it keeps up with the hand
+      var d = drag, p = at || CORNER;
+      if (!d || !d.on) return;
+      d.frame = 0;
+      panel.style.transform = "translate(calc(" + -100 * p.fx + "% + " + Math.max(d.free.left - d.r.left, Math.min(d.free.right - d.r.right, d.nx - d.x)) +
+        "px),calc(" + -100 * p.fy + "% + " + Math.max(d.free.top - d.r.top, Math.min(d.free.bottom - d.r.bottom, d.ny - d.y)) + "px))";
+    }
+    function finish() {
+      var d = drag, r;
+      if (d && d.on) { cancelAnimationFrame(d.frame); follow(); }
+      drag = null;
+      if (!d || !d.on) return;
+      panel.moving = true;
+      setTimeout(function () { panel.moving = false; }, 50);
+      r = panel.getBoundingClientRect();
+      keep(r.left, r.top, r.width, r.height, d.free);
+      panel.classList.remove("drag");
+    }
+    panel.addEventListener("pointerdown", function (e) {
+      if (e.button || !e.isPrimary) return;
+      if (drag) finish(); // one whose end got lost
+      if (handle(e)) drag = { id: e.pointerId, touch: e.pointerType !== "mouse", text: !!e.target.closest(".msgs"), t: e.timeStamp, x: e.clientX, y: e.clientY, on: false };
     });
+    window.addEventListener("pointermove", function (e) {
+      var d = drag;
+      if (!d || e.pointerId !== d.id) return;
+      if (!d.touch && !e.buttons) { finish(); return; } // the button was let go outside the window
+      if (!d.on) {
+        if (Math.abs(e.clientX - d.x) + Math.abs(e.clientY - d.y) < (d.touch ? 8 : 4)) return;
+        if (d.text && e.timeStamp - d.t > 350) { drag = null; return; } // held first: that is selecting words
+        d.on = true;
+        d.x = e.clientX; d.y = e.clientY; // it starts from where the hand is now, without a jump
+        panel.classList.remove("glide");
+        panel.classList.add("drag");
+        d.r = panel.getBoundingClientRect();
+        d.free = room();
+        if (!d.touch) try { panel.setPointerCapture(d.id); } catch (x) { /* the pointer is gone */ }
+      }
+      d.nx = e.clientX; d.ny = e.clientY;
+      if (!d.frame) d.frame = requestAnimationFrame(follow);
+    });
+    ["pointerup", "pointercancel"].forEach(function (ev) {
+      window.addEventListener(ev, function (e) { if (drag && e.pointerId === drag.id) finish(); });
+    });
+    // the page must not scroll under the finger that moves the box
+    panel.addEventListener("touchmove", function (e) { if (drag && (drag.on || !drag.text) && e.cancelable) e.preventDefault(); }, { passive: false });
+    panel.addEventListener("mousedown", function (e) { if (!e.target.closest("textarea, .msgs, .menu, .setup")) e.preventDefault(); }); // the cursor stays in the line
+    panel.querySelector(".grip").addEventListener("keydown", function (e) {
+      var step = { ArrowLeft: [-40, 0], ArrowRight: [40, 0], ArrowUp: [0, -40], ArrowDown: [0, 40] }[e.key], p = at || CORNER, f, w, h;
+      if (!step) return;
+      e.preventDefault();
+      f = room(); w = panel.offsetWidth; h = panel.offsetHeight;
+      glide();
+      keep(f.left + p.fx * (f.width - w) + step[0], f.top + p.fy * (f.height - h) + step[1], w, h, f);
+    });
+    ta.addEventListener("focus", function () { glide(); panel.classList.add("writing"); keyboard(); });
+    ta.addEventListener("blur", function () { glide(); panel.classList.remove("writing"); keyboard(); });
   }
-  window.addEventListener("resize", place);
+  // The keyboard of a phone or tablet covers the lower part of the window: while you type, the free room ends above it.
+  function keyboard() {
+    var vv = window.visualViewport, el = document.activeElement, w, up = 0, down = 0;
+    if (!panel || panel.hidden || (drag && drag.on)) return;
+    if (vv && vv.scale < 1.02 && panel.contains(el) && /^(TEXTAREA|INPUT)$/.test(el.tagName)) {
+      w = room(true);
+      up = vv.offsetTop - w.top;
+      down = w.bottom - vv.offsetTop - vv.height;
+    }
+    if (down > 80) {
+      panel.style.setProperty("--t", Math.round(Math.max(0, up)) + "px");
+      panel.style.setProperty("--b", Math.round(down) + "px");
+    } else { panel.style.removeProperty("--t"); panel.style.removeProperty("--b"); }
+  }
+  // In a wide window the box is as wide as the empty margin beside the text: in its corner it covers none of it.
+  function fitWidth() {
+    var text = article ? article.querySelector(".prose") : document.querySelector(".cpage .entry"), r, free;
+    if (!panel || panel.hidden) return;
+    panel.style.removeProperty("--w");
+    if (text) {
+      r = text.getBoundingClientRect();
+      free = FA ? r.left : document.documentElement.clientWidth - r.right;
+      if (free >= 296) panel.style.setProperty("--w", Math.round(Math.min(340, free - 28)) + "px");
+    }
+    fits();
+  }
+  function fits() { var b = panel.querySelector(".msgs"); panel.classList.toggle("fits", b.scrollHeight <= b.clientHeight + 1); }
+  window.addEventListener("resize", fitWidth);
   if (window.visualViewport) {
-    window.visualViewport.addEventListener("resize", place);
-    window.visualViewport.addEventListener("scroll", place);
+    window.visualViewport.addEventListener("resize", function () { if (panel && !panel.hidden && !drag) { glide(); keyboard(); } });
+    window.visualViewport.addEventListener("scroll", keyboard);
   }
 
   /* ---- opening and putting away */
@@ -475,8 +515,10 @@
     panel.hidden = false;
     document.body.classList.add("chat-open");
     if (launcher) launcher.setAttribute("aria-expanded", "true");
+    put();
+    fitWidth();
     paint();
-    place();
+    keyboard();
     // On phones, don't pop the keyboard up over the answer; tap the box to type.
     if (!matchMedia("(pointer: coarse)").matches) setTimeout(function () { panel.querySelector("textarea").focus({ preventScroll: true }); }, 50);
   }
@@ -491,20 +533,15 @@
     launcher.setAttribute("aria-expanded", "false");
     if (!keepFocus) launcher.focus({ preventScroll: true });
   }
-  // Easy to put away: Escape, or a click anywhere on the page. A box you have moved stays where you put it until you close it.
+  // It stays until you close it: with its ×, with Escape, or with the sign in the site bar. A click on the page only folds the menu.
   document.addEventListener("click", function (e) {
-    if (!panel || panel.hidden || !e.target.isConnected) return;
-    if (e.target.closest(".chat, #ask, .dock, .hl-bar, .hl-pop, .termcard, .linkwin")) return;
-    openMenu(false);
-    if (pos) return;
-    var sel = window.getSelection && window.getSelection();
-    if (sel && !sel.isCollapsed) return; // selecting text on the page keeps it open
-    close(true);
+    if (panel && !panel.hidden && e.target.isConnected && !e.target.closest(".chat")) openMenu(false);
   });
 
   /* ---- drawing it */
   function shape() { // a bare line has round ends; with anything above it, it is a card
     panel.classList.toggle("bare", ["msgs", "menu", "quote"].every(function (k) { return panel.querySelector("." + k).hidden; }));
+    fits();
   }
   // What would be sent now: the typed question or, with a passage or to start a quiz, a ready one.
   function question() {
@@ -516,6 +553,7 @@
   function paintSend() {
     var b = panel.querySelector(".send"), t = abort ? T("Stop", "توقف") : T("Send", "فرستادن");
     b.hidden = !abort && !question();
+    panel.classList.toggle("has-text", !!panel.querySelector("textarea").value);
     b.title = t;
     b.setAttribute("aria-label", t);
   }
@@ -545,6 +583,7 @@
     var tmp = document.createElement("div");
     tmp.innerHTML = msgHTML(m, c.messages.length - 1, true, !!abort);
     els[els.length - 1].replaceWith(tmp.firstChild);
+    fits();
     toQuestion();
   }
   function setupHTML() {
