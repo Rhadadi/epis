@@ -434,7 +434,26 @@
 
   /* ------------------------------------------------------------ audio dock (chapter pages) */
   var card = document.querySelector(".listen[data-audio]");
-  var dock = null, audio = null, sections = [], trackKey = "";
+  var dock = null, audio = null, sections = [], trackKey = "", pill = null, cardSeen = true;
+  function heard() { return audio && audio.currentTime ? audio.currentTime : parseFloat(store(trackKey) || "0"); }
+  function keepTime() { if (audio && audio.currentTime > 5 && !audio.ended) store(trackKey, String(audio.currentTime)); }
+  // The play button goes along with the reader: when the card at the top is out of sight and the player is closed, a small
+  // button in the corner plays on from where the listening stopped, also after the reader has been to another page.
+  function showPill() {
+    if (!pill) return;
+    var t = heard(), on = !cardSeen && !(dock && dock.classList.contains("on"));
+    pill.firstChild.nextSibling.textContent = t > 20 ? T("Continue from ", "ادامه از ") : T("Listen", "شنیدن"); // a narrow window shows the time alone
+    pill.lastChild.textContent = t > 20 ? N(clock(t)) : "";
+    pill.setAttribute("aria-label", pill.textContent);
+    pill.title = t > 20 && sections.length ? sections[sectionAt(t)].t : T("Play the narrated chapter", "پخش روایت صوتی فصل");
+    pill.classList.toggle("on", on);
+    document.body.classList.toggle("has-pill", on);
+  }
+  // Where the text of the section being read aloud begins on the page.
+  function sectionHead(i) {
+    var at = sections[i] && sections[i].s, b = Array.prototype.filter.call(document.querySelectorAll(".prose .hear[data-at]"), function (x) { return at && parseFloat(x.getAttribute("data-at")) === at; })[0];
+    return b ? b.closest("h2") : null;
+  }
   function sectionAt(t) {
     var at = 0;
     for (var i = 0; i < sections.length; i++) if (sections[i].s <= t + 0.5) at = i;
@@ -452,7 +471,7 @@
       '<div class="x"><select class="spd" aria-label="' + T("Playback speed", "سرعتِ پخش") + '">' +
       ["0.8", "0.9", "1", "1.1", "1.25", "1.5", "1.75"].map(function (v) { return "<option>" + v + "</option>"; }).join("") +
       '</select><button type="button" class="close" aria-label="' + T("Close player", "بستنِ پخش‌کننده") + '">✕</button></div>' +
-      '<div class="s"></div><audio controls preload="metadata"></audio>';
+      '<button type="button" class="s" title="' + T("Show this section in the text", "نشان دادنِ این بخش در متن") + '"></button><audio controls preload="metadata"></audio>';
     document.body.appendChild(dock);
     audio = dock.querySelector("audio");
     audio.src = card.getAttribute("data-audio");
@@ -461,20 +480,24 @@
     spd.value = store("epis-audio-rate") || "1";
     spd.addEventListener("change", function () { audio.playbackRate = parseFloat(spd.value); store("epis-audio-rate", spd.value); });
     dock.querySelector(".close").addEventListener("click", function () {
-      audio.pause(); dock.classList.remove("on"); document.body.classList.remove("docked");
+      audio.pause(); dock.classList.remove("on"); document.body.classList.remove("docked"); showPill();
+    });
+    dock.querySelector(".s").addEventListener("click", function () {
+      var h = sectionHead(sectionAt(audio.currentTime)) || document.querySelector("article[data-slug]");
+      if (h) window.scrollTo({ top: h.getBoundingClientRect().top + window.scrollY - 84, behavior: "smooth" });
     });
     audio.addEventListener("loadedmetadata", function () { audio.playbackRate = parseFloat(spd.value); });
     audio.addEventListener("timeupdate", function () {
       var i = sectionAt(audio.currentTime);
-      dock.querySelector(".s").textContent = (sections[i] ? sections[i].t : "") + " · " + clock(audio.currentTime);
+      dock.querySelector(".s").textContent = (sections[i] ? sections[i].t : "") + " · " + N(clock(audio.currentTime));
       document.querySelectorAll(".listen .lsecs button").forEach(function (c, k) { c.classList.toggle("on", k === i); });
       if (Math.floor(audio.currentTime) % 5 === 0) store(trackKey, String(audio.currentTime));
     });
     audio.addEventListener("ended", function () { store(trackKey, "0"); });
     audio.addEventListener("error", function () { var m = offlineNote(); if (m) dock.querySelector(".s").textContent = m; });
     audio.addEventListener("play", function () { card.classList.add("playing"); card.querySelector(".play").setAttribute("aria-label", T("Pause", "توقف")); });
-    audio.addEventListener("pause", function () { card.classList.remove("playing"); card.querySelector(".play").setAttribute("aria-label", T("Play the narrated chapter", "پخش روایت صوتی فصل")); });
-    window.addEventListener("pagehide", function () { if (audio.currentTime > 5) store(trackKey, String(audio.currentTime)); });
+    audio.addEventListener("pause", function () { keepTime(); card.classList.remove("playing"); card.querySelector(".play").setAttribute("aria-label", T("Play the narrated chapter", "پخش روایت صوتی فصل")); });
+    window.addEventListener("pagehide", keepTime);
     if ("mediaSession" in navigator) {
       try {
         navigator.mediaSession.metadata = new MediaMetadata({
@@ -490,6 +513,7 @@
     buildDock();
     dock.classList.add("on");
     document.body.classList.add("docked");
+    showPill();
     var go = function () { if (t !== null) audio.currentTime = t; audio.play(); };
     if (audio.readyState >= 1) go(); else audio.addEventListener("loadedmetadata", go, { once: true });
   }
@@ -534,7 +558,7 @@
     }
     var play = card.querySelector(".play");
     var saved = parseFloat(store(trackKey) || "0");
-    if (saved > 20) card.querySelector(".resume").textContent = T("Resume from ", "ادامه از ") + clock(saved);
+    if (saved > 20) card.querySelector(".resume").textContent = T("Resume from ", "ادامه از ") + N(clock(saved));
     play.addEventListener("click", function () {
       if (audio && !audio.paused) { audio.pause(); return; }
       var s = parseFloat(store(trackKey) || "0");
@@ -543,6 +567,19 @@
     document.querySelectorAll("[data-listen]").forEach(function (b) {
       b.addEventListener("click", function () { play.click(); });
     });
+    if ("IntersectionObserver" in window) {
+      pill = document.createElement("button");
+      pill.type = "button";
+      pill.className = "pill";
+      pill.innerHTML = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span></span><b></b>';
+      pill.addEventListener("click", function () { play.click(); });
+      document.body.appendChild(pill);
+      var still = 0;
+      window.addEventListener("scroll", function () { // out of the way while the text moves
+        pill.classList.add("quiet"); clearTimeout(still); still = setTimeout(function () { pill.classList.remove("quiet"); }, 700);
+      }, { passive: true });
+      new IntersectionObserver(function (seen) { cardSeen = seen[seen.length - 1].isIntersecting; showPill(); }, { rootMargin: "-64px 0px 0px" }).observe(card);
+    }
     document.querySelectorAll("[data-at]").forEach(function (b) {
       b.addEventListener("click", function () { openMenu(false); playFrom(parseFloat(b.getAttribute("data-at"))); });
     });
@@ -748,12 +785,57 @@
   function readerPrefs() {
     try { return JSON.parse(store("epis-reader") || "{}") || {}; } catch (e) { return {}; }
   }
-  function applyReader(r) {
+  /* Persian typefaces: [id, name, name in English, family]. The first group comes with the site; those in OWN_FONTS may not be
+     handed out freely, so they work from the reader's own copy: one installed on the device, or a file chosen here, which stays in
+     this browser. Each language keeps its own choice (r.font in English, r.fa in Persian). */
+  var FA_FONTS = [["", "وزیرمتن", "Vazirmatn", "'Vazirmatn'"], ["nazli", "نازلی", "Nazli (Nazanin)", "'Nazli'"], ["naskh", "نوتو نسخ", "Noto Naskh", "'Noto Naskh Arabic'"],
+    ["scheherazade", "شهرزاد", "Scheherazade", "'Scheherazade New'"], ["amiri", "امیری", "Amiri", "'Amiri'"], ["kfgqpc", "نسخِ عثمان طه", "KFGQPC Naskh", "'KFGQPC Naskh'"],
+    ["markazi", "مرکزی", "Markazi", "'Markazi Text'"], ["parastoo", "پرستو", "Parastoo", "'Parastoo'"], ["sahel", "ساحل", "Sahel", "'Sahel'"], ["samim", "صمیم", "Samim", "'Samim'"],
+    ["shabnam", "شبنم", "Shabnam", "'Shabnam'"], ["homa", "هما", "Homa", "'Homa'"], ["notosans", "نوتو سَنس", "Noto Sans Arabic", "'Noto Sans Arabic'"],
+    ["kahroba", "کهربا", "Kahroba", "'Kahroba Own'"], ["rooznameh", "روزنامه", "A Rooznameh", "'Rooznameh Own'"], ["nastaliq", "ایران‌نستعلیق", "IranNastaliq", "'IranNastaliq Own'"],
+    ["sans", "قلمِ دستگاه", "System font", "system-ui"]];
+  var OWN_FONTS = {
+    kahroba: { family: "Kahroba Own", local: ["Kahroba", "Kahroba-Regular", "Kahroba Regular"], look: { weight: "100 900" } },
+    rooznameh: { family: "Rooznameh Own", local: ["A Rooznameh", "ARooznameh"], look: { sizeAdjust: "112%" } },
+    nastaliq: { family: "IranNastaliq Own", local: ["IranNastaliq", "IranNastaliq-Web", "IranNastaliqWeb", "Iran Nastaliq"], look: { sizeAdjust: "125%" } }
+  };
+  function fontOf(r) {
+    if (!FA) return r.font === "sans" || r.font === "readable" ? r.font : "";
+    return r.fa !== undefined ? r.fa : r.font === "naskh" || r.font === "sans" ? r.font : "";
+  }
+  function faFont(id) { return FA_FONTS.filter(function (f) { return f[0] === id; })[0] || FA_FONTS[0]; }
+  function fontFiles(mode, work) {  // the reader's own font files, in this browser only
+    return new Promise(function (ok, no) {
+      var open = indexedDB.open("epis-fonts", 1);
+      open.onupgradeneeded = function () { open.result.createObjectStore("files"); };
+      open.onerror = no;
+      open.onsuccess = function () {
+        var db = open.result, tx = db.transaction("files", mode), req = work(tx.objectStore("files"));
+        tx.oncomplete = function () { db.close(); ok(req.result); };
+        tx.onerror = tx.onabort = no;
+      };
+    });
+  }
+  // Makes one of OWN_FONTS ready in a document (this page, or the link window's); resolves to false when there is no copy.
+  function ownFont(id, where) {
+    var f = OWN_FONTS[id], d = where || document, Face = (d.defaultView || window).FontFace;
+    if (!f) return Promise.resolve(true);
+    if (!Face || !d.fonts) return Promise.resolve(false);
+    if (Array.from(d.fonts).some(function (x) { return x.family.replace(/["']/g, "") === f.family && x.status === "loaded"; })) return Promise.resolve(true);
+    var add = function (src) { return new Face(f.family, src, Object.assign({ display: "swap" }, f.look)).load().then(function (x) { d.fonts.add(x); return true; }); };
+    return add(f.local.map(function (n) { return 'local("' + n + '")'; }).join(", ")).catch(function () {
+      return fontFiles("readonly", function (s) { return s.get(id); }).then(function (data) { return data ? add(data) : false; });
+    }).catch(function () { return false; });
+  }
+  window.EPIS_LANG.ownFont = ownFont;
+  if (FA && OWN_FONTS[doc.dataset.font]) ownFont(doc.dataset.font);
+  function applyReader(r) { hold(function () { setReader(r); }); }
+  function setReader(r) {
     if (r.scale && r.scale !== 1) doc.style.setProperty("--read-scale", r.scale); else doc.style.removeProperty("--read-scale");
     doc.style.removeProperty("--read-lead");
     if (leadName(r.lead) !== "normal") doc.dataset.lead = leadName(r.lead); else delete doc.dataset.lead;
     if (r.width) doc.dataset.width = r.width; else delete doc.dataset.width;
-    if (r.font) doc.dataset.font = r.font; else delete doc.dataset.font;
+    if (fontOf(r)) doc.dataset.font = fontOf(r); else delete doc.dataset.font;
     store("epis-reader", JSON.stringify(r));
     store("epis-prefs-ts", String(Date.now()));
     document.dispatchEvent(new Event("epis:prefs"));
@@ -792,8 +874,9 @@
       '<output aria-live="polite"></output><button type="button" class="sz" data-size="1" aria-label="' + T("Larger text", "متن بزرگ‌تر") + '">A+</button></div></div>' +
       seg(T("Line spacing", "فاصلهٔ سطرها"), [["lead", "compact", T("Compact", "فشرده")], ["lead", "normal", T("Normal", "معمولی")], ["lead", "airy", T("Airy", "باز")]], lead) +
       seg(T("Line length", "پهنای سطر"), [["width", "narrow", T("Narrow", "باریک")], ["width", "", T("Normal", "معمولی")], ["width", "wide", T("Wide", "پهن")]], r.width || "") +
-      (FA ? seg("قلم", [["font", "", "وزیرمتن", "font-family:'Vazirmatn',sans-serif"], ["font", "naskh", "نسخ", "font-family:'Noto Naskh Arabic',serif"],
-          ["font", "sans", "قلمِ دستگاه", "font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif"]], r.font === "naskh" || r.font === "sans" ? r.font : "")
+      (FA ? '<div class="row"><span>قلمِ فارسی</span><button type="button" class="fpick" data-fonts aria-expanded="false" aria-controls="flist"><b></b><small></small>' +
+          '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="flist" id="flist" role="group" aria-label="قلمِ فارسی" hidden></div>' +
+          '<div class="fown" hidden><span></span><button type="button" data-own>انتخابِ فایلِ قلم…</button><input type="file" accept=".ttf,.otf,.woff,.woff2" hidden></div></div>'
         : seg("Typeface", [["font", "", "Serif", "font-family:var(--serif)"], ["font", "sans", "Sans", "font-family:system-ui,sans-serif"],
           ["font", "readable", "Readable", "font-family:'Atkinson Hyperlegible',sans-serif"]], r.font || "")) +
       '<div class="row"><span>' + T("Theme", "پوسته") + '</span><div class="swatches">' +
@@ -809,6 +892,7 @@
     var out = panel.querySelector("output");
     var showSize = function () { out.textContent = N(Math.round((readerPrefs().scale || 1) * 100)) + T("%", "٪"); };
     showSize();
+    if (FA) fontMenu();
     panel.addEventListener("click", function (e) {
       var b = e.target.closest("button");
       if (!b) return;
@@ -822,6 +906,7 @@
       } else if (b.hasAttribute("data-width")) {
         r.width = b.getAttribute("data-width"); applyReader(r);
       } else if (b.hasAttribute("data-font")) {
+        if (FA) { pickFont(b.getAttribute("data-font")); return; }
         r.font = b.getAttribute("data-font"); applyReader(r);
       } else if (b.hasAttribute("data-shade-choice")) {
         var c = b.getAttribute("data-shade-choice");
@@ -834,6 +919,55 @@
       syncPanel();
     });
   }
+  // The list of Persian typefaces. Its files are fetched when the list is first opened, not with the settings.
+  function fontMenu() {
+    var pick = panel.querySelector(".fpick"), list = panel.querySelector(".flist"), own = panel.querySelector(".fown"), file = own.querySelector("input");
+    pick.querySelector("small").textContent = N(FA_FONTS.length - 1) + " قلم";
+    pick.addEventListener("click", function () {
+      if (!list.firstChild) {
+        list.innerHTML = FA_FONTS.map(function (f) {
+          return '<button type="button" data-font="' + f[0] + '"><b style="font-family:' + f[3] + ",'Vazirmatn',sans-serif\">" + f[1] + "</b><small>" + f[2] + "</small></button>";
+        }).join("");
+        Object.keys(OWN_FONTS).forEach(function (id) {
+          ownFont(id).then(function (here) { if (!here) list.querySelector('[data-font="' + id + '"] small').textContent = "با فایلِ خودتان"; });
+        });
+      }
+      list.hidden = !list.hidden;
+      if (list.hidden) own.hidden = true;
+      pick.setAttribute("aria-expanded", String(!list.hidden));
+      syncPanel();
+      var on = list.querySelector('[aria-pressed="true"]');
+      if (on && !list.hidden) list.scrollTop = on.offsetTop - list.offsetTop - 60;
+    });
+    own.querySelector("[data-own]").addEventListener("click", function () { file.click(); });
+    file.addEventListener("change", function () {
+      var id = own.getAttribute("data-for"), x = file.files[0], say = own.querySelector("span");
+      file.value = "";
+      if (!x) return;
+      x.arrayBuffer().then(function (data) {
+        return new FontFace("test", data).load().then(function () { return fontFiles("readwrite", function (s) { return s.put(data, id); }); });
+      }).then(function () { return ownFont(id); }).then(function (here) {
+        if (!here) throw new Error("font");
+        list.querySelector('[data-font="' + id + '"] small').textContent = faFont(id)[2];
+        pickFont(id);
+      }).catch(function () { say.textContent = "این فایل باز نشد. یک فایلِ قلم با پسوندِ TTF، OTF یا WOFF2 انتخاب کنید."; });
+    });
+  }
+  function pickFont(id) {
+    var own = panel.querySelector(".fown");
+    ownFont(id).then(function (here) {
+      own.hidden = here;
+      if (!here) {
+        own.setAttribute("data-for", id);
+        own.querySelector("span").textContent = "قلمِ «" + faFont(id)[1] + "» را نمی‌شود رایگان پخش کرد، برای همین در سایت نیست. اگر فایلش را دارید انتخابش کنید؛ فقط در همین مرورگر می‌ماند.";
+        return;
+      }
+      var r = readerPrefs();
+      r.fa = id;
+      applyReader(r);
+      syncPanel();
+    });
+  }
   function syncPanel() {
     if (!panel) return;
     var r = readerPrefs();
@@ -842,8 +976,9 @@
       panel.querySelectorAll("[data-" + attr + "]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-" + attr) === value); });
     };
     mark("lead", lead); mark("width", r.width || ""); mark("shade-choice", themeChoice());
-    // each language offers its own typefaces; one chosen in the other language shows as the default here
-    mark("font", FA ? (r.font === "naskh" || r.font === "sans" ? r.font : "") : (r.font === "naskh" ? "" : r.font || ""));
+    mark("font", fontOf(r));
+    var pick = panel.querySelector(".fpick b");
+    if (pick) { pick.textContent = faFont(fontOf(r))[1]; pick.style.fontFamily = faFont(fontOf(r))[3] + ",'Vazirmatn',sans-serif"; }
     var f = panel.querySelector(".wide-btn[data-focus-toggle]");
     if (f) f.textContent = focused() ? T("Leave focus mode", "خروج از حالت تمرکز") : T("Read in focus mode", "خواندن در حالت تمرکز");
   }
@@ -892,19 +1027,13 @@
 
   /* ------------------------------------------------------------ focus mode */
   var focusBtn = document.getElementById("focus");
-  function anchorInView() {
-    // The first heading or paragraph at the top of the screen, to keep your place when the layout changes.
-    var els = document.querySelectorAll(".prose > *");
-    for (var i = 0; i < els.length; i++) if (els[i].getBoundingClientRect().bottom > 90) return els[i];
-    return null;
-  }
   function setFocus(on) {
     if (!article) return;
-    var keep = window.scrollY > 200 ? anchorInView() : null;
-    if (on) doc.setAttribute("data-focus", ""); else doc.removeAttribute("data-focus");
+    var reading = window.scrollY > 200;
+    hold(function () { if (on) doc.setAttribute("data-focus", ""); else doc.removeAttribute("data-focus"); });
     store("epis-focus", on ? "1" : "0");
     if (focusBtn) focusBtn.setAttribute("aria-pressed", on ? "true" : "false");
-    if (keep) keep.scrollIntoView({ block: "start" }); else if (on) window.scrollTo(0, 0);
+    if (!reading && on) window.scrollTo(0, 0);
     if (bar) bar.classList.add("peek");
     barState(); syncPanel(); progress();
   }
@@ -921,7 +1050,7 @@
     if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName) || e.target.isContentEditable || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === "Escape") {
       if (panel && !panel.hidden) { togglePanel(false); if (readerBtn) readerBtn.focus(); }
-      else if (focused() && !document.body.classList.contains("chat-open") && !document.querySelector(".peek:not([hidden])")) setFocus(false);
+      else if (focused() && !document.body.classList.contains("chat-open") && !document.querySelector(".linkwin:not([hidden])")) setFocus(false);
     } else if ((e.key === "f" || e.key === "F") && article && !document.getElementById("player")) {
       e.preventDefault(); setFocus(!focused());
     } else if ((e.key === "a" || e.key === "A") && readerBtn) {
@@ -943,6 +1072,39 @@
     for (var i = 0; i < hs.length; i++) if (hs[i].getBoundingClientRect().top < window.innerHeight * 0.35) cur = hs[i];
     return cur;
   }
+  /* The place itself is a paragraph and how far into it the window begins, so that it holds when the window, the typeface or the
+     text size changes. The paragraphs are listed now, before the other scripts add anything to the page. */
+  var BLOCKS = article && article.querySelector(".prose") ? Array.prototype.slice.call(article.querySelector(".prose").children) : [], LINE = 84;
+  function placeNow() {
+    for (var i = 0; i < BLOCKS.length; i++) {
+      var r = BLOCKS[i].getBoundingClientRect();
+      if (r.height && r.bottom > LINE) return { l: FA ? "fa" : "en", n: BLOCKS.length, b: i, f: +((LINE - r.top) / r.height).toFixed(4) };
+    }
+    return null;
+  }
+  function placeTop(e) {  // how far down the page a saved place is
+    var p = e.pl, el = p && p.l === (FA ? "fa" : "en") && p.n === BLOCKS.length ? BLOCKS[p.b] : null, y = window.scrollY;
+    if (el && el.offsetHeight) { var r = el.getBoundingClientRect(); return Math.max(0, r.top + y + p.f * r.height - LINE); }
+    if (typeof e.at !== "number") return null;
+    return Math.max(0, article.getBoundingClientRect().top + y + e.at * (article.offsetHeight - window.innerHeight * 0.5) - window.innerHeight * 0.3);
+  }
+  function keepAt(e) {  // brings the reader to a place, and again once the typefaces are in, unless they have moved
+    var touched = false;
+    ["wheel", "touchmove", "keydown", "mousedown"].forEach(function (n) { window.addEventListener(n, function () { touched = true; }, { passive: true, once: true }); });
+    var put = function () {
+      var y = touched ? null : placeTop(e);
+      if (y !== null && Math.abs(window.scrollY - y) > 1) window.scrollTo({ top: y, behavior: "instant" });
+    };
+    put();
+    requestAnimationFrame(function () { put(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(put); });
+    return put;
+  }
+  // Makes a change that lays the text out anew (typeface, size, width, focus mode) and leaves the reader at the same line.
+  function hold(change) {
+    var pl = article && window.scrollY > 200 ? placeNow() : null;
+    change();
+    if (pl) keepAt({ pl: pl });
+  }
   function saveProgress() {
     var all = readProgress(), slug = article.getAttribute("data-slug"), prev = all[slug] || {};
     var h = currentHeading();
@@ -952,7 +1114,7 @@
     if (title) titles[FA ? "fa" : "en"] = title.textContent;
     all[slug] = {
       titles: titles, htLang: FA ? "fa" : "en",
-      p: Math.max(prev.p || 0, lastP), at: lastP, h: h ? h.id : "", ht: h ? (h.querySelector(".ht") || h).textContent : "",
+      p: Math.max(prev.p || 0, lastP), at: lastP, pl: placeNow(), h: h ? h.id : "", ht: h ? (h.querySelector(".ht") || h).textContent : "",
       t: Date.now(), title: title ? title.textContent : document.title, label: (article.querySelector(".focus-head .kicker") || {}).textContent || "",
       img: thumb ? new URL(thumb, location.href).href : ""
     };
@@ -985,33 +1147,49 @@
     window.addEventListener("resize", progress);
     var scrolled = false;
     window.addEventListener("scroll", function () { scrolled = true; }, { passive: true, once: true });
-    window.addEventListener("pagehide", function () { if (scrolled && lastP > 0.01) saveProgress(); });
+    var tabKey = "epis-at:" + location.pathname;
+    var leave = function () {
+      if (scrolled && lastP > 0.01) saveProgress();
+      try { sessionStorage.setItem(tabKey, JSON.stringify({ y: window.scrollY, at: lastP, pl: placeNow() })); } catch (e) { /* ignore */ }
+    };
+    window.addEventListener("pagehide", leave);
+    document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") { leave(); keepTime(); } });
     progress();
-    // Offer to continue where you stopped last time.
-    var mine = readProgress()[article.getAttribute("data-slug")];
-    if (mine && !location.hash && mine.at > 0.03 && mine.at < 0.97) {
-      setTimeout(function () {
-        if (window.scrollY > 300) return;
-        var toast = document.createElement("div");
-        toast.className = "toast"; toast.setAttribute("role", "status");
-        var span = document.createElement("span");
-        span.textContent = mine.ht ? T("Continue from “", "ادامه از «") + mine.ht + T("”?", "»؟") : T("Continue where you stopped?", "از همان‌جا که ماندید ادامه می‌دهید؟");
-        var go = document.createElement("button"); go.type = "button"; go.className = "go"; go.textContent = T("Continue", "ادامه");
-        var x = document.createElement("button"); x.type = "button"; x.className = "x"; x.setAttribute("aria-label", T("Dismiss", "بستن")); x.textContent = "✕";
-        toast.appendChild(span); toast.appendChild(go); toast.appendChild(x);
-        document.body.appendChild(toast);
-        requestAnimationFrame(function () { toast.classList.add("on"); });
-        var close = function () { toast.classList.remove("on"); setTimeout(function () { toast.remove(); }, 400); };
-        go.onclick = function () {
-          var top = article.getBoundingClientRect().top + window.scrollY;
-          var h = article.offsetHeight - window.innerHeight * 0.5;
-          window.scrollTo({ top: top + mine.at * h - window.innerHeight * 0.3 });
-          close();
-        };
-        x.onclick = close;
-        setTimeout(close, 15000);
-      }, 700);
+    // Coming back to a chapter opens it where you left it. Back, Forward and Reload: where this tab was. By a link: your last
+    // place in the chapter, unless the link names a section or you had finished; a note at the bottom offers the beginning.
+    var how = window.performance && performance.getEntriesByType ? (performance.getEntriesByType("navigation")[0] || {}).type : "", place = null;
+    if (how === "back_forward" || how === "reload") {
+      try { place = JSON.parse(sessionStorage.getItem(tabKey) || "null"); } catch (e) { place = null; }
+      if (place && place.y < 40) place = null;
+    } else {
+      place = readProgress()[article.getAttribute("data-slug")];
+      if (!place || location.hash || !(place.at > 0.01 && place.at < 0.97)) place = null;
+      if (place) startNote();
     }
+    if (place) {
+      var put = keepAt(place);
+      window.addEventListener("load", function () { put(); setTimeout(put, 150); });
+    }
+    // a turned phone or a resized window
+    var width = window.innerWidth, line = place && place.pl, lineTimer = 0;
+    window.addEventListener("scroll", function () { clearTimeout(lineTimer); lineTimer = setTimeout(function () { line = window.scrollY > 200 ? placeNow() : null; }, 200); }, { passive: true });
+    window.addEventListener("resize", function () {
+      if (window.innerWidth === width) return; // only the browser's own bar has come or gone
+      width = window.innerWidth;
+      if (line) keepAt({ pl: line });
+    });
+  }
+  function startNote() {
+    var toast = document.createElement("div");
+    toast.className = "toast"; toast.setAttribute("role", "status");
+    toast.innerHTML = "<span>" + T("Back where you left off", "از همان‌جا که مانده بودید") + '</span><button type="button" class="go">' + T("From the start", "از ابتدای فصل") +
+      '</button><button type="button" class="x" aria-label="' + T("Dismiss", "بستن") + '">✕</button>';
+    document.body.appendChild(toast);
+    setTimeout(function () { toast.classList.add("on"); }, 500);
+    var close = function () { toast.classList.remove("on"); setTimeout(function () { toast.remove(); }, 400); };
+    toast.querySelector(".go").onclick = function () { window.scrollTo({ top: 0, behavior: "smooth" }); close(); };
+    toast.querySelector(".x").onclick = close;
+    setTimeout(close, 9000);
   }
 
   /* ------------------------------------------------------------ progress on the start and contents pages */

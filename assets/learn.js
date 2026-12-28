@@ -81,11 +81,11 @@
      Hold Command (Mac) or Ctrl over a link in the text, and the page it leads to opens in a small window
      on top, at the right section. The page underneath does not move. Escape, ✕ or a click on the page
      puts it away; "Open page" goes there. The window shows the real page without its bars (html[data-peek]
-     in site.css) and without scripts, so it does not count as reading progress. */
+     in site.css) and without its scripts, so it does not count as reading progress. */
   var KEYNAME = /Mac|iPhone|iPad/.test(navigator.platform || "") ? "⌘" : "Ctrl";
-  var peek = null, peekFor = null, peekT = 0, overLink = null;
+  var peek = null, peekFor = null, peekT = 0, overLink = null, frame = null;
   function peekURL(a) {
-    if (!a || !a.getAttribute("href") || a.hasAttribute("download") || a.closest(".bar, .mnav, .foot, .peek, .rpanel, .sx")) return null;
+    if (!a || !a.getAttribute("href") || a.hasAttribute("download") || a.closest(".bar, .mnav, .foot, .linkwin, .rpanel, .sx")) return null;
     var u; try { u = new URL(a.href, location.href); } catch (e) { return null; }
     return u.origin === location.origin && u.href.indexOf(ROOT) === 0 &&
       /^(fa\/)?(guide\/\d\d-|concepts\/|deeper\/).*(\/|\.html)$/.test(u.href.split(/[?#]/)[0].slice(ROOT.length)) ? u : null;
@@ -95,13 +95,13 @@
     if (!peek || peek.hidden) return;
     peek.hidden = true;
     peek.querySelector(".pk").innerHTML = "";
-    peekFor = null;
+    peekFor = frame = null;
   }
   function openPeek(a) {
     var u = peekURL(a);
     if (!u || (peek && !peek.hidden && peekFor === a)) return;
     if (!peek) {
-      peek = el("div", "peek", '<header><div><small></small><b></b></div><a class="go">' + T("Open page", "باز کردنِ صفحه") + '</a>' +
+      peek = el("div", "linkwin", '<header><div><small></small><b></b></div><a class="go">' + T("Open page", "باز کردنِ صفحه") + '</a>' +
         '<button type="button" class="x" aria-label="' + T("Close", "بستن") + '">✕</button></header><div class="pk"></div>');
       peek.setAttribute("role", "dialog");
       peek.setAttribute("aria-label", T("Link preview", "پیش‌نمایشِ پیوند"));
@@ -115,14 +115,8 @@
     peek.querySelector("small").textContent = "";
     peek.querySelector("b").textContent = a.textContent.trim();
     peek.querySelector(".go").href = u.href;
-    var box = peek.querySelector(".pk"), f = el("iframe");
-    box.innerHTML = '<span class="typing"><i></i><i></i><i></i></span>';
-    f.setAttribute("sandbox", "allow-same-origin allow-popups allow-popups-to-escape-sandbox");
-    f.title = T("Link preview", "پیش‌نمایشِ پیوند");
-    f.addEventListener("load", function () { dressPeek(f); });
-    f.src = u.origin + u.pathname + "?peek" + u.hash; // the "?peek" lets a link to a section of this same page load too
-    box.appendChild(f);
     peek.hidden = false;
+    fillPeek(u);
     var r = a.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight;
     var under = vh - r.bottom - 22, over = r.top - 82, below = under >= Math.min(380, over);
     var w = Math.min(600, vw - 24), h = Math.max(220, Math.min(480, below ? under : over));
@@ -130,6 +124,36 @@
     peek.style.height = h + "px";
     peek.style.top = Math.max(8, Math.min(vh - h - 8, below ? r.bottom + 10 : r.top - h - 10)) + "px";
     peek.style.left = Math.max(12, Math.min(vw - w - 12, FA ? r.right - w : r.left)) + "px";
+  }
+  /* The page is fetched and put into a new frame without its scripts. It is not simply opened there, for two reasons: a browser that
+     goes to a "#section" inside a frame may scroll the page around it too (Safari does), and the reader would lose their place; and
+     each page opened in a frame would take one more press of the Back button. */
+  function fillPeek(u) {
+    var box = peek.querySelector(".pk"), page = u.origin + u.pathname;
+    if (frame && frame.page === page && frame.classList.contains("on")) { frame.at = u.hash.slice(1); placePeek(frame); return; }
+    var f = frame = el("iframe");
+    f.page = page;
+    f.at = u.hash.slice(1);
+    f.title = T("Link preview", "پیش‌نمایشِ پیوند");
+    f.addEventListener("load", function () { dressPeek(f); });
+    box.innerHTML = '<span class="typing"><i></i><i></i><i></i></span>';
+    fetch(page).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (t) {
+      if (frame !== f) return; // the reader has gone on to another link
+      f.srcdoc = t.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "").replace(/<head[^>]*>/i, function (h) { return h + '<base href="' + esc(page) + '">'; });
+      box.appendChild(f);
+    }).catch(function () { if (frame === f) box.innerHTML = "<p>" + T("This page could not be loaded.", "این صفحه باز نشد.") + "</p>"; });
+  }
+  function placePeek(f) {
+    var w = f.contentWindow, d = f.contentDocument, id = ""; try { id = decodeURIComponent(f.at || ""); } catch (e) { /* none */ }
+    var at = id && d.getElementById(id), was = d.querySelector(".peek-at");
+    if (was) was.classList.remove("peek-at");
+    if (at) at.classList.add("peek-at");
+    w.scrollTo(0, at ? at.getBoundingClientRect().top + w.scrollY - 14 : 0); // not scrollIntoView: that may scroll this page too
+    var h1 = d.querySelector(".hero h1");
+    var page = h1 ? h1.textContent.trim() : d.title, sect = at && /^H[1-4]$/.test(at.tagName) ? (at.querySelector(".ht") || at).textContent.trim() : "";
+    peek.querySelector("small").textContent = sect ? page : "";
+    peek.querySelector("b").textContent = sect || page;
+    peek.querySelector(".go").href = f.page + (f.at ? "#" + f.at : "");
   }
   function dressPeek(f) {
     var d; try { d = f.contentDocument; } catch (e) { return; }
@@ -139,15 +163,18 @@
       if (from.hasAttribute(n)) to.setAttribute(n, from.getAttribute(n)); else to.removeAttribute(n);
     });
     to.style.cssText = from.style.cssText; // the reader's text size
+    if (window.EPIS_LANG && window.EPIS_LANG.ownFont) window.EPIS_LANG.ownFont(from.getAttribute("data-font"), d); // a typeface from the reader's own file
     to.setAttribute("data-peek", "");
     d.querySelectorAll("a[href]").forEach(function (x) { if (x.origin !== location.origin) { x.target = "_blank"; x.rel = "noopener"; } });
-    var id = ""; try { id = decodeURIComponent(f.contentWindow.location.hash.slice(1)); } catch (e) { /* none */ }
-    var at = id && d.getElementById(id), h1 = d.querySelector(".hero h1");
-    var page = h1 ? h1.textContent.trim() : d.title, sect = at && /^H[1-4]$/.test(at.tagName) ? (at.querySelector(".ht") || at).textContent.trim() : "";
-    peek.querySelector("small").textContent = sect ? page : "";
-    peek.querySelector("b").textContent = sect || page;
-    peek.querySelector(".go").href = f.contentWindow.location.href.replace("?peek", "");
-    if (at) at.scrollIntoView(); else f.contentWindow.scrollTo(0, 0);
+    placePeek(f);
+    var y = f.contentWindow.scrollY; // once its typefaces are in, the section may have moved a little
+    if (d.fonts) d.fonts.ready.then(function () { if (f.isConnected && f.contentDocument === d && Math.abs(f.contentWindow.scrollY - y) < 3) placePeek(f); });
+    d.addEventListener("click", function (e) {
+      var x = e.target.closest && e.target.closest("a[href]");
+      if (!x || x.origin !== location.origin) return;
+      e.preventDefault();
+      if (peekURL(x)) fillPeek(new URL(x.href)); else location.href = x.href; // a link to the map, the audio…: go there
+    });
     d.addEventListener("keydown", function (e) { if (e.key === "Escape") closePeek(); });
     f.classList.add("on");
   }
@@ -166,7 +193,14 @@
   document.addEventListener("keyup", function (e) { if (e.key === "Meta" || e.key === "Control") clearTimeout(peekT); });
   window.addEventListener("blur", function () { clearTimeout(peekT); });
   document.addEventListener("click", function (e) {
-    if (peek && !peek.hidden && !e.metaKey && !e.ctrlKey && !(e.target.closest && e.target.closest(".peek"))) closePeek();
+    var a = e.target.closest && e.target.closest("a[href]");
+    if ((e.metaKey || e.ctrlKey) && !e.shiftKey && !e.altKey && peekURL(a)) { // Command-click: the window, not another tab
+      e.preventDefault();
+      clearTimeout(peekT);
+      openPeek(a);
+      return;
+    }
+    if (peek && !peek.hidden && !e.metaKey && !e.ctrlKey && !(e.target.closest && e.target.closest(".linkwin"))) closePeek();
   });
 
   /* ------------------------------------------------------------ search */

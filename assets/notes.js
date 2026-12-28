@@ -169,7 +169,7 @@
   }
   var ICON_NOTE = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>';
   var ICON_COPY = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>';
-  var ICON_ASK = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>';
+  var ICON_ASK = '<svg class="icon ai" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M10 4.2c.95 5.2 3.6 7.85 8.8 8.8-5.2.95-7.85 3.6-8.8 8.8-.95-5.2-3.6-7.85-8.8-8.8 5.2-.95 7.85-3.6 8.8-8.8z"/><path fill="currentColor" stroke="none" d="M18.9 1.6c.4 2.2 1.3 3.1 3.5 3.5-2.2.4-3.1 1.3-3.5 3.5-.4-2.2-1.3-3.1-3.5-3.5 2.2-.4 3.1-1.3 3.5-3.5z"/></svg>';
   var ICON_TRASH = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
 
   function hideToolbar() { if (toolbar) toolbar.hidden = true; }
@@ -179,7 +179,7 @@
       toolbar.setAttribute("role", "toolbar");
       toolbar.setAttribute("aria-label", "Highlight");
       toolbar.innerHTML = dots() + '<span class="sep"></span><button type="button" data-act="note">' + ICON_NOTE + "<span>" + T("Note", "یادداشت") + "</span></button>" +
-        '<button type="button" data-act="explain" title="' + T("Ask the study companion", "پرسش از همراهِ مطالعه") + '">' + ICON_ASK + "<span>" + T("Explain", "توضیح") + "</span></button>" +
+        '<button type="button" data-act="explain" title="' + T("Ask the AI about this", "این را از هوشِ مصنوعی بپرسید") + '">' + ICON_ASK + "<span>" + T("Explain", "توضیح") + "</span></button>" +
         '<button type="button" data-act="copy" aria-label="' + T("Copy quote", "رونوشت از نقل‌قول") + '">' + ICON_COPY + "</button>";
       toolbar.addEventListener("mousedown", function (e) { e.preventDefault(); });
       // A tap on the toolbar can clear the selection before the click lands; keep the toolbar up meanwhile.

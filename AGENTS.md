@@ -23,7 +23,12 @@ This repository is *Mastering Epistemology*, a bilingual guide published at http
 - **Never edit** the narrated chapters (`guide/NN-*.md`, `guide/fa/`, audio). `python3 tools/site/frozen.py`
   must pass.
 - **Persian chapters:** read `tools/fa/STYLE.md` before writing or revising one; `python3 tools/fa/check.py NN` lists what a chapter
-  still needs. The English names of key terms are in `tools/site/fa_terms.json`, never in the chapter text.
+  still needs. The English names of key terms are in `tools/site/fa_terms.json`, never in the chapter text. The build hides source codes
+  such as (B107) or (80d–e) in these chapters (`hide_codes` in `tools/site/build.py`); do not write new ones.
+- **Persian typefaces** of the reading settings: `FA_FONTS` in `assets/site.js`, files in `assets/fonts/fa/`, licences in
+  `assets/fonts/licenses/`. Never commit Kahroba, A Rooznameh or IranNastaliq: they may not be handed out, and readers add their own copy.
+- **Changes to the reading page:** try them in Safari's engine as well as Chrome (`playwright install webkit`) and with the menus open.
+  Nothing may move the text under the reader: use `hold()` in `assets/site.js` for changes that reflow it, never `scrollIntoView` in a frame.
 - **Never commit secrets** (API keys, tokens, OAuth secrets). Use environment variables.
 - **No invented citations:** every cited source needs word-for-word evidence checked by `tools/deeper/prov2.py`.
 - **Check before every commit:** `tools/deeper/check.sh` (strict build, frozen check, link check).

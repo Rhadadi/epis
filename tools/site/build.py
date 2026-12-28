@@ -290,7 +290,8 @@ def icon(name, cls="icon"):
         "pen": '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
         "search": '<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>',
         "user": '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
-        "chat": '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+        # the AI sign, a sparkle; ai.js and notes.js draw the same one
+        "ai": '<path fill="currentColor" stroke="none" d="M10 4.2c.95 5.2 3.6 7.85 8.8 8.8-5.2.95-7.85 3.6-8.8 8.8-.95-5.2-3.6-7.85-8.8-8.8 5.2-.95 7.85-3.6 8.8-8.8z"/><path fill="currentColor" stroke="none" d="M18.9 1.6c.4 2.2 1.3 3.1 3.5 3.5-2.2.4-3.1 1.3-3.5 3.5-.4-2.2-1.3-3.1-3.5-3.5 2.2-.4 3.1-1.3 3.5-3.5z"/>',
         "menu": '<path d="M4 7h16M4 12h16M4 17h16"/>',
         "globe": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/>',
         "review": '<path d="M4 12a8 8 0 1 0 2.3-5.7L4 8.6"/><path d="M4 4v4.6h4.6"/><path d="M12 8v4l3 2"/>',
@@ -317,7 +318,8 @@ BOOT = ('(function(){var d=document.documentElement,g=function(k){try{return loc
         'try{var r=JSON.parse(g("epis-reader")||"{}");if(r.scale)d.style.setProperty("--read-scale",r.scale);'
         'var L=r.lead;if(typeof L==="number")L=L<1.7?"compact":L>1.8?"airy":"";if(L&&L!=="normal")d.setAttribute("data-lead",L);'
         'if(r.width)d.setAttribute("data-width",r.width);'
-        'if(r.font)d.setAttribute("data-font",r.font)}catch(e){}'
+        'var f=d.lang==="fa"?(r.fa!==undefined?r.fa:/^(naskh|sans)$/.test(r.font||"")?r.font:""):/^(sans|readable)$/.test(r.font||"")?r.font:"";'
+        'if(f)d.setAttribute("data-font",f)}catch(e){}'
         'if(g("epis-focus")==="1"&&/\\/guide\\/\\d\\d-[^\\/.]+(\\.html)?$/.test(location.pathname))d.setAttribute("data-focus","")})();')
 
 
@@ -637,8 +639,8 @@ def shell(*, root, title, desc, body, current="", hero_img=None, extra_head="", 
                  f'<a href="{h}guide/download.html"{cur("download")}>{icon("download")}<span>{L("Download", "دریافت")}</span></a>'
                  f'<span class="sep"></span>{reader_item}'
                  f'<button id="theme" type="button"><i class="ico" aria-hidden="true"></i><span class="tl">{L("Theme", "پوسته")}</span></button></div></div>')
-    ask_btn = (f'<button class="tbtn" id="ask" type="button" aria-expanded="false" aria-label="{L("Ask the study companion", "پرسش از همراهِ مطالعه")}" '
-               f'title="{L("Ask about this page (I)", "دربارهٔ این صفحه بپرسید (I)")}">{icon("chat")}</button>') if reader else ""
+    ask_btn = (f'<button class="tbtn" id="ask" type="button" aria-expanded="false" aria-label="{L("Ask the AI about this page", "دربارهٔ این صفحه از هوشِ مصنوعی بپرسید")}" '
+               f'title="{L("Ask the AI about this page (I)", "از هوشِ مصنوعی بپرسید (I)")}">{icon("ai")}<span aria-hidden="true">AI</span></button>') if reader else ""
     focus_btn = (f'<button class="tbtn" id="focus" type="button" aria-pressed="false" aria-label="{L("Focus mode", "حالت تمرکز")}" '
                  f'title="{L("Focus mode (F)", "حالت تمرکز (F)")}">{icon("focus")}</button>') if focus else ""
     lang_btn = (f'<a class="tbtn lang" id="lang" href="{alt}" hreflang="{L("fa", "en")}" lang="{L("fa", "en")}" '
@@ -1035,7 +1037,7 @@ def build_chapter(ch, chapters, md, art, svgs_later, C):
         body = re.sub(r'<h2 id="([^"]{1,3})"><span class="ht">([^<]{1,3})</span></h2>', r'<h2 id="\1" class="glossary-letter">\2</h2>', body)
     body = re.sub(r"^<p>", '<p class="lede">', body, count=1)
     if ch.num <= 16:
-        body = english_terms(ch, link_terms(body))
+        body = hide_codes(ch, english_terms(ch, link_terms(body)))
     else:
         def gterm(m):
             key = html.unescape(strip_tags(m.group(1)))
@@ -1095,6 +1097,8 @@ def build_chapter(ch, chapters, md, art, svgs_later, C):
         dek, cite = md.inline(epigraphs[0][0]), md.inline(epigraphs[0][1])
         if ch.fallback:
             dek, cite = f'<span dir="ltr" lang="en">{dek}</span>', f'<span dir="ltr" lang="en">{cite}</span>'
+    if LANG == "fa" and cite and ch.num <= 16:
+        cite = CODES.sub("", cite)
     head = hero(art, ch.art, root, kicker=kicker, title=title_html(ch), dek=dek, cite=cite, facts=facts, actions=actions,
                 cls="with-listen" if ch.track else "")
 
@@ -1512,7 +1516,7 @@ def build_map(C, chapters, md, art):
             local = {}
             if scan(clean_chapter_markdown(split_epigraphs(chapters[n].text)[0]), n, h2s,
                     lambda cur, to, line, m: local.setdefault((cur, to), sentence(line, m))) == len(h2s):
-                passages.update({k_: v_ for k_, v_ in local.items() if v_})
+                passages.update({k_: CODES.sub("", v_) for k_, v_ in local.items() if v_})
     links = [[a, b, w] for (a, b), w in sorted(weights.items())]
 
     # every concept entry on the section (or chapter) that teaches it
@@ -2232,7 +2236,9 @@ def build_credits(art):
                      f'<a href="{attr(src)}" rel="noopener">{L("Wikimedia Commons", "ویکی‌انبار")}</a>.</p></div></div>')
     head = hero(art, "ch18", root, kicker=L("Credits", "منابع"), title=L("Artwork, sound and type", "آثار هنری، صدا و حروف"), cls="band")
     faces = [("Cormorant Garamond", "cormorant-garamond"), ("Source Serif 4", "source-serif-4"), ("Space Grotesk", "space-grotesk"),
-             ("IBM Plex Mono", "ibm-plex-mono"), ("Vazirmatn", "vazirmatn"), ("Noto Naskh Arabic", "noto-naskh-arabic"),
+             ("IBM Plex Mono", "ibm-plex-mono"), ("Literata", "literata"), ("Vazirmatn", "vazirmatn"), ("Noto Naskh Arabic", "noto-naskh-arabic"),
+             ("Noto Sans Arabic", "noto-sans-arabic"), ("Scheherazade New", "scheherazade-new"), ("Amiri", "amiri"), ("Markazi Text", "markazi-text"),
+             ("Parastoo", "parastoo"), ("Sahel", "sahel"), ("Samim", "samim"), ("Shabnam", "shabnam"),
              ("Atkinson Hyperlegible", "atkinson-hyperlegible"), ("Fredoka", "fredoka"), ("Patrick Hand", "patrick-hand")]
     names = [f'<a href="{root}assets/fonts/licenses/{slug}-OFL.txt">{name}</a>' for name, slug in faces]
     fonts = L(", ".join(names[:-1]) + " and " + names[-1], "، ".join(names[:-1]) + " و " + names[-1])
@@ -2251,7 +2257,12 @@ def build_credits(art):
                 'are made with OpenAI\'s image model from written descriptions, and each one is looked at before it is used. They show original characters and contain no text.',
                 f'تصویرهای بخشِ کودکان (<a href="{home(root)}kids/">از کجا می‌دانی؟</a>) و بازی‌ها (<a href="{home(root)}play/">چرندسنج</a>) با مدلِ تصویرسازیِ OpenAI '
                 'از روی توصیف‌های نوشتاری ساخته شده‌اند و هر کدام پیش از استفاده دیده و وارسی می‌شود. شخصیت‌هایشان ساختهٔ خودِ این سایت‌اند و هیچ نوشته‌ای در آن‌ها نیست.')
-            + f'</p><h2>{L("Type", "حروف")}</h2><p>{fonts}{L(", all under the SIL Open Font License (follow a name for its licence).", "؛ همه با مجوزِ SIL Open Font License (برای دیدنِ مجوز، روی نام کلیک کنید).")}</p></div></main>')
+            + f'</p><h2>{L("Type", "حروف")}</h2><p>{fonts}{L(", all under the SIL Open Font License (follow a name for its licence).", "؛ همه با مجوزِ SIL Open Font License (برای دیدنِ مجوز، روی نام کلیک کنید).")} '
+            + L(f'Nazli and Homa, by Sharif FarsiWeb, are under the <a href="{root}assets/fonts/licenses/farsiweb-GPL.txt">GNU General Public License</a>. '
+                f'KFGQPC Uthman Taha Naskh belongs to the King Fahd Glorious Quran Printing Complex and is used unmodified under <a href="{root}assets/fonts/licenses/kfgqpc-naskh-EULA.txt">its licence</a>.',
+                f'نازلی و هما، ساختهٔ شریف فارسی‌وب، با <a href="{root}assets/fonts/licenses/farsiweb-GPL.txt">مجوزِ عمومیِ گنو (GPL)</a> منتشر شده‌اند. '
+                f'نسخِ عثمان طه از آنِ مجتمعِ ملک فهد برای چاپِ قرآن است و بی‌تغییر، طبقِ <a href="{root}assets/fonts/licenses/kfgqpc-naskh-EULA.txt">مجوزِ خودش</a>، به کار رفته است.')
+            + '</p></div></main>')
     return body
 
 
@@ -2445,10 +2456,10 @@ def build_terms(art):
            "تکیه نکنید.</p>")),
         (L("Content and copyright", "محتوا و حقِ نشر"),
          L(f"<p>The guide's text belongs to its author. You are welcome to read it, link to it, and quote short passages with a link to the "
-           f"source. The artwork is in the public domain, the fonts are under the SIL Open Font License, and the audio is narrated by synthetic "
+           f"source. The artwork is in the public domain, the fonts are free to use under their own licences, and the audio is narrated by synthetic "
            f"voices; see the <a href=\"{h}credits.html\">credits</a>. The source code is published on <a href=\"{REPO}\">GitHub</a>.</p>",
            f"<p>متنِ راهنما از آنِ نویسنده‌اش است. می‌توانید آن را بخوانید، به آن پیوند دهید و بخش‌های کوتاهی از آن را همراه با پیوند به منبع "
-           f"نقل کنید. آثارِ هنری در مالکیتِ عمومی‌اند، قلم‌ها با مجوزِ SIL Open Font License منتشر شده‌اند و صوت را صداهای ساختگی روایت "
+           f"نقل کنید. آثارِ هنری در مالکیتِ عمومی‌اند، قلم‌ها طبقِ مجوزِ خودشان رایگان‌اند و صوت را صداهای ساختگی روایت "
            f"کرده‌اند؛ <a href=\"{h}credits.html\">منابع</a> را ببینید. کدِ منبع در <a href=\"{REPO}\">گیت‌هاب</a> منتشر شده است.</p>")),
         (L("Acceptable use", "استفادهٔ مجاز"),
          L("<p>Please do not use the site in a way that breaks the law, interferes with the site or with other people's use of it, tries to "
@@ -2754,6 +2765,24 @@ EN_SKIP = {"h1", "h2", "h3", "h4", "h5", "h6", "summary", "button", "figure", "s
 EN_BREAK = {"p", "li", "td", "th", "div", "table", "ul", "ol", "aside", "section"}
 
 
+# The codes that scholars use to point into ancient texts (B107, 80d–e, A51/B75) say nothing to most readers, so the Persian
+# chapters do not show them. They stay in the page, hidden, because the text is what saved highlights are measured against.
+CODE = r"(?:DK\s*)?[AB]\d{1,3}(?:/B\d{1,3})?|\d{2,4}[a-e]\d{0,2}(?:[–-](?:\d{2,4})?[a-e]?\d{0,2})?"
+CODES = re.compile(rf"\s?\((?:پاره[\u200c ]?نوشتِ?\s+)?(?:{CODE})(?:\s*(?:و|،|؛|,|;)\s*(?:{CODE}))*\)|،\s*(?:{CODE})(?=\)|\s*$)")
+
+
+def hide_codes(ch, body, keep=True):
+    if LANG != "fa" or ch.fallback or ch.num > 16:
+        return body
+    parts = re.split(r"(<[^>]+>)", body)
+    parts[::2] = [CODES.sub(lambda m: f'<span class="src" hidden>{m.group(0)}</span>' if keep else "", part) for part in parts[::2]]
+    return "".join(parts)
+
+
+def without_codes(body):
+    return re.sub(r'<span class="src" hidden>.*?</span>', "", body)
+
+
 def english_terms(ch, body, notes=True):
     """After the first mention of a key term in a Persian chapter, show its English name in brackets.
 
@@ -2854,6 +2883,7 @@ def english_terms(ch, body, notes=True):
 def collect_sections(ch, body):
     """Search entries for a chapter's sections, and its self-check questions."""
     P = lang_prefix()
+    body = without_codes(body)
     LEARN["search"].append({"k": "ch", "t": ch.title, "c": ch.label, "u": f"{P}guide/{ch.href}", "x": html.unescape(strip_tags(ch.blurb.replace("*", "")))})
     for chunk in re.split(r'(?=<h2 id=")', body):
         m = re.match(r'<h2 id="([^"]+)"[^>]*>(.*?)</h2>', chunk, re.S)
@@ -2916,9 +2946,9 @@ def build_account(art):
             f'<section class="acc-card"><span class="kicker">{L("Your study", "مطالعهٔ شما")}</span><h2>{L("Where you are", "کجا هستید")}</h2><div id="resume"></div>'
             f'<div class="acc-tiles" data-slot="study"></div></section>'
             f'<section class="acc-card" id="ai"><span class="kicker">{L("Study companion", "همراهِ مطالعه")}</span><h2>{L("AI assistant", "دستیار هوشمند")}</h2>'
-            + L(f'<p>On every chapter and concept page, the {icon("chat")} button (or the <b>Explain</b> button that appears when you select text) '
+            + L(f'<p>On every chapter and concept page, the {icon("ai")} button (or the <b>Explain</b> button that appears when you select text) '
                 f'opens a companion that has read the page. It can explain, quiz you, question you Socratically, or argue the other side.</p>',
-                f'<p>در هر فصل و صفحهٔ مفهوم، دکمهٔ {icon("chat")} (یا دکمهٔ <b>توضیح</b> که هنگامِ انتخابِ متن ظاهر می‌شود) '
+                f'<p>در هر فصل و صفحهٔ مفهوم، دکمهٔ {icon("ai")} (یا دکمهٔ <b>توضیح</b> که هنگامِ انتخابِ متن ظاهر می‌شود) '
                 f'همراهی را باز می‌کند که صفحه را خوانده است. می‌تواند توضیح دهد، از شما آزمون بگیرد، به شیوهٔ سقراطی پرسش کند، یا از طرفِ مقابل دفاع کند.</p>')
             + f'<div id="ai-settings"></div></section>'
             f'<section class="acc-card"><span class="kicker">{L("Your data", "داده‌های شما")}</span><h2>{L("Export or delete", "برون‌بری یا حذف")}</h2>'
@@ -3093,7 +3123,7 @@ def build_epub(chapters, art):
         body = re.sub(r"<!--MERMAID:\w+-->",
                       L(f'<p class="note">This diagram is in the web edition: <a href="{LIVE}guide/{ch.href}">{html.escape(ch.title)}</a>.</p>',
                         f'<p class="note">این نمودار در نسخهٔ وب آمده است: <a href="{LIVE}fa/guide/{ch.href}">{html.escape(ch.title)}</a>.</p>'), body)
-        body = english_terms(ch, body, notes=False) if ch.num <= 16 else body
+        body = hide_codes(ch, english_terms(ch, body, notes=False), keep=False) if ch.num <= 16 else body
         pic = ""
         if (ART_DIR / f"{ch.art}-640.jpg").exists():
             images.append(ch.art)

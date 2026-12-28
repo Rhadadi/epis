@@ -252,15 +252,20 @@
   /* ------------------------------------------------------------ the chat panel */
   var panel = null, abort = null, pendingQuote = "";
   var launcher = document.getElementById("ask");
-  var CHAT_ICON = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>';
-  function suggestions() {
+  // the AI sign: the same sparkle as in the site bar (tools/site/build.py, icon "ai") and on the selection toolbar (notes.js)
+  var AI_ICON = '<svg class="icon ai" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M10 4.2c.95 5.2 3.6 7.85 8.8 8.8-5.2.95-7.85 3.6-8.8 8.8-.95-5.2-3.6-7.85-8.8-8.8 5.2-.95 7.85-3.6 8.8-8.8z"/><path fill="currentColor" stroke="none" d="M18.9 1.6c.4 2.2 1.3 3.1 3.5 3.5-2.2.4-3.1 1.3-3.5 3.5-.4-2.2-1.3-3.1-3.5-3.5 2.2-.4 3.1-1.3 3.5-3.5z"/></svg>';
+  function suggestions() { // [what the button says, what it asks]
     var t = pageTitle();
     if (FA) return article
-      ? ["این فصل را در پنج نکته خلاصه کن", "قوی‌ترین اعتراض به ایدهٔ اصلیِ این فصل چیست؟", "یک مثالِ واقعی از «" + t.replace(/[؟?.:].*$/, "") + "» بزن", "Explain this chapter simply, in English"]
-      : ["«" + t + "» را طوری توضیح بده که انگار تازه با فلسفه آشنا شده‌ام", "بهترین اعتراض به آن چیست و بهترین پاسخ کدام است؟", "این مفهوم با کدام ایده‌های دیگرِ کتاب پیوند دارد؟", "Explain this concept in English"];
+      ? [["خلاصه در پنج نکته", "این فصل را در پنج نکته خلاصه کن"], ["قوی‌ترین اعتراض", "قوی‌ترین اعتراض به ایدهٔ اصلیِ این فصل چیست؟"],
+        ["یک مثالِ واقعی", "یک مثالِ واقعی از «" + t.replace(/[؟?.:].*$/, "") + "» بزن"], ["In simple English", "Explain this chapter simply, in English"]]
+      : [["به زبانِ ساده", "«" + t + "» را طوری توضیح بده که انگار تازه با فلسفه آشنا شده‌ام"], ["بهترین اعتراض و پاسخ", "بهترین اعتراض به آن چیست و بهترین پاسخ کدام است؟"],
+        ["پیوندش با ایده‌های دیگر", "این مفهوم با کدام ایده‌های دیگرِ کتاب پیوند دارد؟"], ["In simple English", "Explain this concept in English"]];
     return article
-      ? ["Summarise this chapter in five points", "What is the strongest objection to the main idea here?", "Give me a real-life example of " + t.replace(/[?.:].*$/, "").toLowerCase(), "این فصل را به زبان ساده به فارسی توضیح بده"]
-      : ["Explain " + t + " as if I were new to philosophy", "What is the best objection to it, and the best reply?", "How does this connect to other ideas in the guide?", "این مفهوم را به فارسی توضیح بده"];
+      ? [["Five-point summary", "Summarise this chapter in five points"], ["Strongest objection", "What is the strongest objection to the main idea here?"],
+        ["Real-life example", "Give me a real-life example of " + t.replace(/[?.:].*$/, "").toLowerCase()], ["به فارسیِ ساده", "این فصل را به زبان ساده به فارسی توضیح بده"]]
+      : [["Simply, please", "Explain " + t + " as if I were new to philosophy"], ["Objection and reply", "What is the best objection to it, and the best reply?"],
+        ["How it connects", "How does this connect to other ideas in the guide?"], ["به فارسی", "این مفهوم را به فارسی توضیح بده"]];
   }
   function build() {
     panel = document.createElement("aside");
@@ -268,23 +273,27 @@
     panel.setAttribute("aria-label", T("Study companion", "همراهِ مطالعه"));
     panel.hidden = true;
     panel.innerHTML =
-      '<header><div><span class="kicker">' + T("Study companion", "همراهِ مطالعه") + '</span><b></b></div>' +
-      '<select aria-label="' + T("Mode", "حالت") + '">' + Object.keys(MODES).map(function (k) { return '<option value="' + k + '">' + MODES[k].label + "</option>"; }).join("") + "</select>" +
-      '<button type="button" class="grow" aria-label="' + T("Expand", "بزرگ‌تر") + '">⤢</button><button type="button" class="x" aria-label="' + T("Close", "بستن") + '">✕</button></header>' +
+      '<header title="' + T("Drag to move", "برای جابه‌جا کردن بکشید") + '"><span class="sign">' + AI_ICON + '</span><b>' + T("Ask the AI", "از هوشِ مصنوعی بپرسید") + '</b>' +
+      '<button type="button" class="min"></button>' +
+      '<button type="button" class="grow" aria-label="' + T("Larger", "بزرگ‌تر") + '" title="' + T("Larger", "بزرگ‌تر") + '"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-6 6M10 19H5v-5M5 19l6-6"/></svg></button>' +
+      '<button type="button" class="x" aria-label="' + T("Close", "بستن") + '" title="' + T("Close (Esc)", "بستن (Esc)") + '"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>' +
       '<div class="msgs" aria-live="polite"></div>' +
-      '<form><div class="quote" hidden></div><textarea rows="2" dir="auto" placeholder="' + T("Ask about this page…", "دربارهٔ این صفحه بپرسید…") + '" aria-label="' + T("Your question", "پرسشِ شما") + '"></textarea>' +
-      '<button type="submit" class="send" aria-label="' + T("Send", "فرستادن") + '"><svg class="icon flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>' +
-      '<footer><span class="eng"></span><span class="depth" role="group" aria-label="' + T("How much thinking", "میزانِ تأمل") + '">' +
-      '<button type="button" data-depth="quick">' + T("Quick", "سریع") + '</button><button type="button" data-depth="deep">' + T("Thorough", "دقیق") + '</button></span>' +
-      '<span><button type="button" data-act="new">' + T("New", "تازه") + '</button> · <a href="' + HOME + 'account/#ai">' + T("Settings", "تنظیمات") + '</a></span></footer>';
+      '<form><div class="quote" hidden></div><div class="ask"><textarea rows="1" dir="' + (FA ? "rtl" : "ltr") + '" placeholder="' + T("Ask about this page…", "دربارهٔ این صفحه بپرسید…") + '" aria-label="' + T("Your question", "پرسشِ شما") + '"></textarea>' +
+      '<button type="submit" class="send" aria-label="' + T("Send", "فرستادن") + '"><svg class="icon flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></form>' +
+      '<footer><select class="mode" aria-label="' + T("Mode", "حالت") + '">' + Object.keys(MODES).map(function (k) { return '<option value="' + k + '">' + MODES[k].label + "</option>"; }).join("") + "</select>" +
+      '<span class="depth" role="group" aria-label="' + T("How much thinking", "میزانِ تأمل") + '">' +
+      '<button type="button" data-depth="quick">' + T("Quick", "سریع") + '</button><button type="button" data-depth="deep">' + T("Thorough", "دقیق") + '</button></span><span class="eng"></span>' +
+      '<button type="button" data-act="new">' + T("New", "تازه") + '</button><a href="' + HOME + 'account/#ai">' + T("Settings", "تنظیمات") + '</a></footer>';
     document.body.appendChild(panel);
-    panel.querySelector("header b").textContent = pageTitle();
-    var sel = panel.querySelector("select");
+    var sel = panel.querySelector("select.mode");
     sel.value = chat().mode || "explain";
     sel.addEventListener("change", function () { var c = chat(); c.mode = sel.value; saveChat(c); paint(); });
     panel.querySelector(".x").addEventListener("click", function () { close(); });
     dragBy(panel.querySelector("header"));
-    panel.querySelector(".grow").addEventListener("click", function () { panel.classList.toggle("tall"); });
+    panel.querySelector(".grow").addEventListener("click", function () { panel.classList.toggle("tall"); fitMargin(); });
+    panel.querySelector(".min").addEventListener("click", function (e) { e.stopPropagation(); minimise(!panel.classList.contains("mini")); });
+    panel.querySelector("header").addEventListener("click", function (e) { if (panel.classList.contains("mini") && !e.target.closest(".x") && !panel.dragged) minimise(false); });
+    minimise(false);
     panel.addEventListener("change", function (e) {
       if (e.target.matches(".setup select[name=prov]")) paint();
     });
@@ -302,7 +311,7 @@
       var act = b.getAttribute("data-act"), i = +b.getAttribute("data-i");
       var c = chat();
       if (act === "new") { if (abort) abort.abort(); saveChat({ mode: c.mode, messages: [] }); paint(); }
-      else if (act === "suggest") { ta.value = b.textContent; submit(); }
+      else if (act === "suggest") { ta.value = b.getAttribute("data-text"); submit(); }
       else if (act === "copy") { navigator.clipboard && navigator.clipboard.writeText(c.messages[i].content); b.textContent = T("Copied", "رونوشت شد"); }
       else if (act === "save") { saveToNotes(c.messages[i - 1], c.messages[i]); b.textContent = T("Saved", "ذخیره شد"); }
       else if (act === "unquote") { pendingQuote = ""; paint(); }
@@ -328,9 +337,32 @@
       }
     });
   }
+  // Folded away to its title: the conversation stays at hand while you read on, and an answer goes on arriving.
+  function minimise(on) {
+    var b = panel.querySelector(".min");
+    panel.classList.toggle("mini", on);
+    panel.classList.remove("ready");
+    b.innerHTML = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="' + (on ? "M6 15l6-6 6 6" : "M6 12h12") + '"/></svg>';
+    b.title = on ? T("Open again", "باز کردن") : T("Minimise", "کوچک کردن");
+    b.setAttribute("aria-label", b.title);
+    b.setAttribute("aria-expanded", String(!on));
+    fitMargin();
+    fitKeyboard();
+    if (!on && !panel.hidden) paint();
+  }
+  // In a wide window the card takes the empty margin beside the text and covers none of it.
+  function fitMargin() {
+    var text = article ? article.querySelector(".prose") : document.querySelector(".cpage .entry");
+    panel.style.width = "";
+    if (!text || window.innerWidth <= 600 || panel.classList.contains("tall") || panel.classList.contains("mini")) return;
+    var r = text.getBoundingClientRect(), room = FA ? r.left : document.documentElement.clientWidth - r.right;
+    if (room >= 296) panel.style.width = Math.min(340, room - 28) + "px";
+  }
   function open() {
     if (!panel) build();
+    if (panel.classList.contains("mini")) minimise(false);
     panel.hidden = false;
+    fitMargin();
     document.body.classList.add("chat-open");
     if (launcher) launcher.setAttribute("aria-expanded", "true");
     paint();
@@ -344,12 +376,14 @@
     head.addEventListener("pointerdown", function (e) {
       if (e.button || window.innerWidth <= 600 || e.target.closest("button, select")) return;
       var r = panel.getBoundingClientRect();
-      from = { x: e.clientX - r.left, y: e.clientY - r.top };
+      from = { x: e.clientX - r.left, y: e.clientY - r.top, cx: e.clientX, cy: e.clientY };
+      panel.dragged = false;
       head.setPointerCapture(e.pointerId);
       panel.classList.add("drag");
     });
     head.addEventListener("pointermove", function (e) {
-      if (!from) return;
+      if (!from || (!panel.dragged && Math.abs(e.clientX - from.cx) + Math.abs(e.clientY - from.cy) < 4)) return;
+      panel.dragged = true;
       panel.classList.add("moved");
       panel.style.right = panel.style.bottom = "auto";
       panel.style.left = Math.max(8, Math.min(window.innerWidth - panel.offsetWidth - 8, e.clientX - from.x)) + "px";
@@ -361,11 +395,11 @@
     panel.classList.remove("moved");
     panel.style.left = panel.style.top = panel.style.right = panel.style.bottom = "";
   }
-  window.addEventListener("resize", function () { if (panel && panel.classList.contains("moved")) toCorner(); });
+  window.addEventListener("resize", function () { if (!panel) return; if (panel.classList.contains("moved")) toCorner(); fitMargin(); });
   // iPhone and Android keyboards cover fixed panels; lift the sheet above the keyboard instead.
   function fitKeyboard() {
     var vv = window.visualViewport;
-    if (!panel || !vv || window.innerWidth > 600) { if (panel) { panel.style.bottom = ""; panel.style.maxHeight = ""; } return; }
+    if (!panel || !vv || window.innerWidth > 600 || panel.classList.contains("mini")) { if (panel) { panel.style.bottom = ""; panel.style.maxHeight = ""; } return; }
     var covered = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
     panel.style.bottom = covered ? covered + "px" : "";
     panel.style.maxHeight = covered ? (vv.height - 12) + "px" : "";
@@ -377,6 +411,7 @@
   function close(keepFocus) {
     if (!panel || panel.hidden) return;
     panel.hidden = true;
+    minimise(false);
     toCorner();
     document.body.classList.remove("chat-open");
     if (!launcher) return;
@@ -385,8 +420,8 @@
   }
   // Easy to put away: Escape, or a click anywhere on the page. Selecting text on the page keeps it open.
   document.addEventListener("click", function (e) {
-    if (!panel || panel.hidden || !e.target.isConnected) return;
-    if (e.target.closest(".chat, #ask, .hl-bar, .hl-pop, .termcard, .peek")) return;
+    if (!panel || panel.hidden || panel.classList.contains("mini") || !e.target.isConnected) return;
+    if (e.target.closest(".chat, #ask, .hl-bar, .hl-pop, .termcard, .linkwin")) return;
     var sel = window.getSelection && window.getSelection();
     if (sel && !sel.isCollapsed) return;
     close(true);
@@ -403,7 +438,7 @@
     ["به فارسی", "این را به فارسی توضیح بده."]];
   function paintFooter() {
     var eng = engine(), dep = panel.querySelector(".depth"), deep = settings().depth === "deep";
-    panel.querySelector(".eng").textContent = eng.label;
+    panel.querySelector(".eng").textContent = eng.kind === "handoff" ? "" : eng.label; // without a key, the card itself says where the question goes
     dep.hidden = !(eng.kind === "anthropic" && eng.model !== "claude-haiku-4-5");
     dep.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", (b.getAttribute("data-depth") === "deep") === deep ? "true" : "false"); });
   }
@@ -434,7 +469,7 @@
   function paint() {
     if (!panel || panel.hidden) return;
     var c = chat(), eng = engine(), box = panel.querySelector(".msgs");
-    panel.querySelector("select").value = c.mode || "explain";
+    panel.querySelector("select.mode").value = c.mode || "explain";
     paintFooter();
     panel.querySelector("textarea").placeholder = MODES[c.mode || "explain"].hint + "…";
     var q = panel.querySelector(".quote");
@@ -456,17 +491,13 @@
           '<p class="fine">' + T("No key? Just ask below and your question is prepared for the free ChatGPT or Claude website.", "کلید ندارید؟ همین پایین بپرسید تا پرسشتان برای وبگاهِ رایگانِ ChatGPT یا Claude آماده شود.") + "</p></div>";
         return;
       }
-      box.innerHTML = '<div class="empty"><p>' + (article ? T("Ask anything about this chapter. I have read it, so questions can be as specific as you like.",
-            "هر پرسشی دربارهٔ این فصل دارید بپرسید. آن را خوانده‌ام، پس پرسش‌ها می‌توانند هر قدر بخواهید دقیق باشند.")
-          : T("Ask anything about this concept.", "هر پرسشی دربارهٔ این مفهوم دارید بپرسید.")) + "</p>" +
-        (eng.kind === "handoff" ? '<p class="fine">' + (signedIn() ? T("Add your own Claude or ChatGPT key in ", "کلیدِ Claude یا ChatGPT خودتان را در ")
-            : T("Sign in and add your own Claude or ChatGPT key in ", "وارد شوید و کلیدِ Claude یا ChatGPT خودتان را در ")) +
-          '<a href="' + HOME + 'account/#ai">' + T("My study", "مطالعهٔ من") + "</a>" +
-          T(" to chat here. For now, your question is prepared for the free ChatGPT or Claude website.", " بیفزایید تا همین‌جا گفت‌وگو کنید. فعلاً پرسشتان برای وبگاهِ رایگانِ ChatGPT یا Claude آماده می‌شود.") + "</p>"
-          : !eng.full ? '<p class="fine">' + T("You are using the free assistant, which sees the section you are reading. ", "از دستیارِ رایگان استفاده می‌کنید که فقط بخشی را که می‌خوانید می‌بیند. ") +
-            '<a href="' + HOME + 'account/#ai">' + T("Sign in and add a key", "وارد شوید و کلید بیفزایید") + "</a>" +
-            T(" for answers that draw on the whole chapter.", " تا پاسخ‌ها بر کلِ فصل تکیه کنند.") + "</p>" : "") +
-        '<div class="sugg">' + suggestions().map(function (s) { return '<button type="button" data-act="suggest">' + esc(s) + "</button>"; }).join("") + "</div></div>";
+      box.innerHTML = '<div class="empty"><div class="sugg">' + suggestions().map(function (q) {
+          return '<button type="button" data-act="suggest" data-text="' + esc(q[1]) + '" title="' + esc(q[1]) + '">' + esc(q[0]) + "</button>";
+        }).join("") + "</div>" +
+        (eng.kind === "handoff" ? '<p class="fine">' + T("Your question opens in the free ChatGPT or Claude. To get answers right here, ", "پرسشتان در نسخهٔ رایگانِ ChatGPT یا Claude باز می‌شود. برای گرفتنِ پاسخ در همین‌جا، ") +
+          '<a href="' + HOME + 'account/#ai">' + T("add your own key", "کلیدِ خودتان را بیفزایید") + "</a>.</p>"
+          : !eng.full ? '<p class="fine">' + T("The free assistant sees only the section you are reading. ", "دستیارِ رایگان فقط بخشی را که می‌خوانید می‌بیند. ") +
+            '<a href="' + HOME + 'account/#ai">' + T("Add your own key", "کلیدِ خودتان را بیفزایید") + "</a>" + T(" for the whole chapter.", " تا کلِ فصل را ببیند.") + "</p>" : "") + "</div>";
       return;
     }
     box.innerHTML = c.messages.map(function (m, i) { return msgHTML(m, i, i === c.messages.length - 1, !!abort); }).join("");
@@ -546,6 +577,7 @@
       panel.classList.remove("busy");
       if (!reply.content) reply.content = "*(" + T("no answer", "بی‌پاسخ") + ")*";
       saveChat(c); updateLast();
+      if (panel.classList.contains("mini")) panel.classList.add("ready"); // a dot: the answer has come
     });
   }
 
@@ -559,7 +591,7 @@
       submit();
     }
   };
-  if (launcher) launcher.addEventListener("click", function () { if (panel && !panel.hidden) close(); else open(); });
+  if (launcher) launcher.addEventListener("click", function () { if (panel && !panel.hidden && !panel.classList.contains("mini")) close(); else open(); });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && panel && !panel.hidden && !e.defaultPrevented) { close(); return; }
     if ((e.key === "i" || e.key === "I") && launcher && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); open(); }

@@ -10,7 +10,7 @@
   --rule:rgba(27,39,48,.13); --rule-2:rgba(27,39,48,.26);
   --accent:#8A4F00; --accent-2:#A8661A; --accent-ink:#FFF8EC; --accent-wash:rgba(138,79,0,.075);
   --teal:#0B6075; --teal-wash:rgba(11,96,117,.07); --brick:#9D3E35;
-  --glass:color-mix(in srgb,var(--surface) 80%,transparent);
+  --glass:color-mix(in srgb,var(--surface) 70%,transparent);
   --shadow:0 1px 2px rgba(20,28,36,.05),0 10px 30px rgba(20,28,36,.08);
   --shadow-lg:0 2px 6px rgba(20,28,36,.08),0 24px 60px rgba(20,28,36,.14);
   --display:'Cormorant Garamond','Iowan Old Style','Palatino Linotype',Georgia,serif;
@@ -70,6 +70,12 @@ html[dir="rtl"] .skip{left:auto;right:8px}
 .bar .site-nav a[aria-current="page"]{border-color:var(--rule-2)}
 .bar.clear .site-nav a[aria-current="page"]{border-color:rgba(255,255,255,.45)}
 .bar .tbtn{width:40px;padding:0;justify-content:center}
+/* the AI sign: a sparkle with its letters; on small screens the sparkle alone */
+.bar .tbtn#ask{width:auto;gap:5px;padding:0 10px}
+.bar .tbtn#ask .icon{width:20px;height:20px;color:var(--accent)}
+.bar.clear .tbtn#ask .icon{color:#F2B84B}
+.bar .tbtn#ask span{font:700 .86rem/1 'Space Grotesk',system-ui,sans-serif;letter-spacing:.02em}
+@media(max-width:900px){.bar .tbtn#ask{width:40px;padding:0}.bar .tbtn#ask span{display:none}}
 /* icon-only links keep their names for screen readers */
 .bar .site-nav a .vh,.bar.icons .site-nav a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media(max-width:760px){.bar .site-nav a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.bar .site-nav a{width:40px;padding:0;justify-content:center}.brand small{display:none}}
@@ -217,6 +223,22 @@ html[dir="rtl"] .skip{left:auto;right:8px}
   font-family:var(--mono);font-size:.74rem;color:var(--ink-2)}
 @media(max-width:560px){.dock{grid-template-columns:auto 1fr auto}.dock .x .spd{display:none}}
 body.docked{padding-bottom:120px}
+.dock button.s{min-width:0;padding:0;border:0;background:none;text-align:start;cursor:pointer}
+.dock button.s:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+/* the play button that goes along with the reader (site.js) */
+.pill{position:fixed;z-index:69;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:9px;height:44px;padding:0 5px;padding-inline-end:16px;
+  border:1px solid var(--rule-2);border-radius:999px;background:color-mix(in srgb,var(--surface) 88%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  box-shadow:var(--shadow);color:var(--ink);font:600 .86rem var(--sans);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .2s,transform .2s,visibility .2s}
+.pill.on{opacity:1;visibility:visible;transform:none}
+.pill.on.quiet:not(:hover){opacity:.35}
+.pill:hover{border-color:var(--accent)}
+.pill b{font-weight:600}.pill span:empty,.pill b:empty{display:none}.pill span:not(:empty)+b:not(:empty){margin-inline-start:-4px}
+@media(max-width:1119px){.pill span{display:none}.pill:has(b:empty){padding:0 5px}.pill:has(b:not(:empty)) .icon{width:31px;height:31px}.pill{height:42px;gap:7px;padding-inline-end:13px}}
+.pill .icon{width:33px;height:33px;padding:8px;border-radius:50%;background:var(--accent);color:var(--accent-ink);fill:currentColor;stroke:none}
+html[dir="rtl"] .pill{left:auto;right:16px}
+@media(min-width:1120px){body.has-pill .side{max-height:calc(100vh - var(--bar-h) - 104px)}}
+@media(max-width:700px){body.has-pill .toast{bottom:72px}}
+@media print{.pill{display:none}}
 
 /* ---------------------------------------------------------------- prose */
 .prose{font-family:var(--read-font,var(--serif));font-size:calc(1.125rem * var(--read-scale,1));line-height:var(--read-lead,1.74);color:var(--ink);overflow-wrap:break-word}
@@ -242,7 +264,7 @@ body.docked{padding-bottom:120px}
 .prose li{margin:.35em 0}
 .prose li::marker{color:var(--accent)}
 .prose hr{border:0;height:1px;background:var(--rule);margin:2.4em 0}
-.en{font-family:var(--serif);font-size:.82em;font-weight:400;font-style:normal;letter-spacing:0;color:var(--dim)}
+.en{font-family:'Literata',Georgia,serif;font-size:.84em;font-weight:400;font-style:normal;letter-spacing:0;color:color-mix(in srgb,var(--ink) 68%,var(--bg))}
 .en.nb bdi{white-space:nowrap}
 .prose h2 .en{font-size:.5em;margin-inline-end:auto}
 .prose h2:has(.en) .ht{flex:0 1 auto}
@@ -317,6 +339,20 @@ html[data-shade="black"]{
   max-height:calc(100vh - var(--bar-h) - 24px);overflow:auto;padding:18px 18px 16px;border:1px solid var(--rule);border-radius:16px;
   background:var(--surface);color:var(--ink);box-shadow:var(--shadow-lg);font-family:var(--sans);font-size:.92rem}
 .rpanel[hidden]{display:none}
+.fpick{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:4px 14px;border:1px solid var(--rule-2);border-radius:12px;background:transparent;color:inherit;cursor:pointer;text-align:start}
+.fpick b{flex:1;font-size:1.1rem;font-weight:400;line-height:1.7}
+.fpick small{color:var(--dim);font-size:.78rem}
+.fpick .icon{width:16px;height:16px;transition:transform .2s}
+.fpick[aria-expanded="true"] .icon{transform:rotate(180deg)}
+.flist{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-height:238px;margin-top:8px;padding:2px;overflow:auto;overscroll-behavior:contain}
+.flist[hidden],.fown[hidden]{display:none}
+.flist button{display:block;min-height:58px;padding:2px 10px 7px;border:1px solid var(--rule);border-radius:12px;background:transparent;color:inherit;cursor:pointer;text-align:start}
+.flist button:hover{border-color:var(--accent)}
+.flist button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-wash)}
+.flist b{display:block;font-size:1.12rem;font-weight:400;line-height:2;white-space:nowrap}
+.flist small{display:block;font:400 .7rem/1.3 'Vazirmatn',system-ui,sans-serif;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fown{margin:8px 0 0;padding:10px 12px;border:1px dashed var(--rule-2);border-radius:12px;font-size:.84rem;line-height:1.75}
+.fown button{display:block;height:36px;margin-top:8px;padding:0 14px;border:0;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-weight:600;cursor:pointer}
 .rpanel h2{margin:0 0 12px;font-family:var(--display);font-weight:600;font-size:1.45rem;line-height:1.1}
 .rpanel .row{margin:0 0 14px}
 .rpanel .row>span{display:block;margin-bottom:6px;font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
@@ -720,24 +756,25 @@ mark.hl.pulse{animation:hlpulse 1.6s ease 2}
 .termcard .tl a{color:var(--teal)}
 .termcard .tip{margin-top:8px;font-size:.76rem;color:var(--dim)}
 .termcard kbd{padding:1px 6px;border:1px solid var(--rule-2);border-radius:5px;font:600 .72rem var(--sans)}
-/* link preview: hold Command or Ctrl over a link in the text (learn.js) */
-.peek{position:fixed;z-index:88;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--rule-2);border-radius:16px;background:var(--surface);
+/* link preview: hold Command or Ctrl over a link in the text (learn.js). Not ".peek": that is the site bar coming back into view. */
+.linkwin{position:fixed;z-index:88;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--rule-2);border-radius:16px;background:var(--surface);
   color:var(--ink);box-shadow:var(--shadow-lg);font-family:var(--sans);animation:chat-in .16s ease-out}
-.peek[hidden]{display:none}
-.peek header{display:flex;align-items:center;gap:12px;padding:8px 14px;border-bottom:1px solid var(--rule)}
-.peek header>div{flex:1;min-width:0}
-.peek small,.peek b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.peek small{font-size:.72rem;color:var(--dim)}
-.peek b{font-size:.95rem;font-weight:700;line-height:1.6}
-.peek .go{flex:none;font-size:.82rem;color:var(--teal);text-underline-offset:3px}
-.peek .x{flex:none;width:34px;height:34px;border:0;border-radius:9px;background:transparent;cursor:pointer;color:var(--ink-2)}
-.peek .x:hover{background:var(--accent-wash)}
-.peek .pk{position:relative;flex:1;min-height:0;background:var(--bg)}
-.peek .typing{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
-.peek iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .15s}
-.peek iframe.on{opacity:1}
-@media(prefers-reduced-motion:reduce){.peek{animation:none}.peek iframe{transition:none}}
-@media print{.peek{display:none!important}}
+.linkwin[hidden]{display:none}
+.linkwin header{display:flex;align-items:center;gap:12px;padding:8px 14px;border-bottom:1px solid var(--rule)}
+.linkwin header>div{flex:1;min-width:0}
+.linkwin small,.linkwin b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.linkwin small{font-size:.72rem;color:var(--dim)}
+.linkwin b{font-size:.95rem;font-weight:700;line-height:1.6}
+.linkwin .go{flex:none;font-size:.82rem;color:var(--teal);text-underline-offset:3px}
+.linkwin .x{flex:none;width:34px;height:34px;border:0;border-radius:9px;background:transparent;cursor:pointer;color:var(--ink-2)}
+.linkwin .x:hover{background:var(--accent-wash)}
+.linkwin .pk{position:relative;flex:1;min-height:0;background:var(--bg)}
+.linkwin .pk p{margin:0;padding:24px;text-align:center;color:var(--dim)}
+.linkwin .typing{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+.linkwin iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .15s}
+.linkwin iframe.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.linkwin{animation:none}.linkwin iframe{transition:none}}
+@media print{.linkwin{display:none!important}}
 /* the page inside that window: only its text */
 html[data-peek]{scroll-padding-top:14px;overscroll-behavior:contain}
 html[data-peek] body>.skip,html[data-peek] .bar,html[data-peek] .mnav,html[data-peek] .hero,html[data-peek] .art-label,html[data-peek] .side,html[data-peek] .mini-toc,
@@ -745,8 +782,7 @@ html[data-peek] .focus-head,html[data-peek] .fa-pending,html[data-peek] .hear,ht
 html[data-peek] .page,html[data-peek] .cpage,html[data-peek] main.wrap{display:block;padding:10px 20px 40px!important}
 html[data-peek] .prose{font-size:calc(1rem * var(--read-scale,1))}
 html[data-peek] .prose h2{margin-top:1.2em;padding-top:0;border-top:0}
-html[data-peek] :is(h2,h3,h4,p):target{scroll-margin-top:14px}
-html[data-peek] p.gterm:target{background:var(--accent-wash);border-radius:8px;box-shadow:0 0 0 8px var(--accent-wash)}
+html[data-peek] p.gterm.peek-at{background:var(--accent-wash);border-radius:8px;box-shadow:0 0 0 8px var(--accent-wash)}
 p.gterm{scroll-margin-top:calc(var(--bar-h) + 30px)}
 p.gterm:target{background:var(--accent-wash);box-shadow:0 0 0 8px var(--accent-wash);border-radius:4px}
 .sx{position:fixed;inset:0;z-index:95;display:flex;justify-content:center;align-items:flex-start;padding:10vh 12px 12px;background:rgba(5,10,16,.45);
@@ -847,16 +883,24 @@ body.sx-open{overflow:hidden}
 #ai-settings .keyrow button{margin-top:6px;padding:0 14px;border:1px solid var(--rule-2);border-radius:10px;background:transparent;cursor:pointer;color:inherit}
 .ai-msg{min-height:1.4em;font-weight:600}
 /* The AI panel floats over the page. It must never change the layout: the text keeps its width and the reader keeps their place. */
-.chat{position:fixed;z-index:78;right:16px;bottom:16px;width:min(400px,calc(100vw - 32px));max-height:min(600px,calc(100vh - var(--bar-h) - 28px));max-height:min(600px,calc(100dvh - var(--bar-h) - 28px));
-  display:flex;flex-direction:column;border:1px solid var(--rule-2);border-radius:18px;background:var(--glass);color:var(--ink);box-shadow:var(--shadow-lg);font-family:var(--sans);overflow:hidden;
-  -webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);animation:chat-in .16s ease-out}
-.chat.tall{width:min(560px,calc(100vw - 32px));max-height:calc(100vh - var(--bar-h) - 28px);max-height:calc(100dvh - var(--bar-h) - 28px)}
+.chat{position:fixed;z-index:78;right:14px;bottom:14px;width:min(330px,calc(100vw - 28px));max-height:min(430px,calc(100vh - var(--bar-h) - 28px));max-height:min(430px,calc(100dvh - var(--bar-h) - 28px));
+  display:flex;flex-direction:column;border:1px solid var(--rule-2);border-radius:16px;background:var(--glass);color:var(--ink);box-shadow:var(--shadow-lg);font-family:var(--sans);overflow:hidden;
+  -webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);animation:chat-in .16s ease-out}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.chat{background:color-mix(in srgb,var(--surface) 94%,transparent)}}
+@media(prefers-reduced-transparency:reduce){.chat{background:var(--surface)}}
+.chat.tall{width:min(520px,calc(100vw - 28px));max-height:calc(100vh - var(--bar-h) - 28px);max-height:calc(100dvh - var(--bar-h) - 28px)}
 .chat.tall .msgs{min-height:50vh}
+/* folded away to its title bar */
+.chat.mini{width:auto;max-height:none}
+.chat.mini .msgs,.chat.mini form,.chat.mini footer,.chat.mini .grow{display:none}
+.chat.mini header{border-bottom:0;cursor:pointer}
+.chat.mini.busy .sign{animation:ai-think 1.2s ease-in-out infinite}
+.chat.mini.ready .sign::after{content:"";position:absolute;top:-2px;inset-inline-end:-3px;width:8px;height:8px;border-radius:50%;background:var(--brick);box-shadow:0 0 0 2px var(--surface)}
+@keyframes ai-think{50%{opacity:.35}}
 @keyframes chat-in{from{opacity:0;transform:translateY(8px)}}
 @media(prefers-reduced-motion:reduce){.chat{animation:none}}
 .chat[hidden]{display:none}
-@media(max-width:600px){.chat,.chat.tall{left:0;right:0;bottom:0;width:auto;max-height:none}.chat{height:62vh;height:62dvh;border-radius:18px 18px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.25);transition:height .25s ease}.chat.tall{height:92vh;height:92dvh}.chat header{padding-top:18px;position:relative}.chat header::before{content:"";position:absolute;top:7px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:var(--rule-2)}body.chat-open .dock{display:none}}
-.chat .grow{display:inline-grid;place-items:center;width:34px;height:34px;border:0;border-radius:9px;background:transparent;cursor:pointer;color:var(--dim)}
+@media(max-width:600px){.chat:not(.mini),.chat.tall{left:0;right:0;bottom:0;width:auto;max-height:none}.chat:not(.mini){max-height:46vh;max-height:46dvh;border-radius:16px 16px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.25)}.chat.tall:not(.mini){height:92vh;height:92dvh;max-height:none}body.chat-open .dock{display:none}}
 .hl-bar.docked{position:fixed;left:50%;right:auto;top:auto!important;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);padding:8px}
 .hl-bar.docked button{height:42px}
 .chat .setup{margin-top:14px;padding:14px;border:1px solid var(--rule-2);border-radius:14px;background:var(--surface)}
@@ -866,18 +910,18 @@ body.sx-open{overflow:hidden}
 .chat .setup input{flex:1}
 .chat .setup button{height:40px;padding:0 14px;border:0;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-weight:600;cursor:pointer}
 .chat .setup .msg{margin:6px 0 0;font-size:.82rem;color:var(--dim)}
-html[data-focus] .chat{max-height:min(600px,calc(100vh - 32px))}
-body.docked .chat:not(.moved){bottom:128px;max-height:min(600px,calc(100vh - var(--bar-h) - 140px))}
-@media(max-width:600px){html[data-focus] .chat,body.docked .chat:not(.moved){bottom:0;max-height:none}}
-.chat header{display:flex;align-items:center;gap:8px;padding:12px 12px 12px 16px;border-bottom:1px solid var(--rule)}
+body.docked .chat:not(.moved){bottom:128px;max-height:min(430px,calc(100vh - var(--bar-h) - 140px))}
+@media(max-width:600px){body.docked .chat:not(.moved){bottom:0}}
+.chat header{display:flex;align-items:center;gap:2px;padding:5px 6px 5px 12px;border-bottom:1px solid var(--rule)}
 @media(min-width:601px){.chat header{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}.chat.drag header{cursor:grabbing}}
-.chat header>div{flex:1;min-width:0}
-.chat header .kicker{display:block;color:var(--accent);font-size:.64rem}
-.chat header b{display:block;font-family:var(--display);font-size:1.2rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.chat header select{height:34px;padding:0 8px;border:1px solid var(--rule-2);border-radius:9px;background:var(--bg);color:var(--ink);font:inherit;font-size:.84rem}
-.chat header .x{width:36px;height:36px;border:0;border-radius:9px;background:transparent;cursor:pointer;color:var(--ink-2);font-size:1.05rem}
-.chat header .x:hover,.chat header .grow:hover{background:var(--accent-wash)}
-.chat .msgs{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding:16px;display:flex;flex-direction:column;gap:12px}
+.chat .sign{position:relative;display:grid;margin-inline-end:7px;color:var(--accent)}
+.chat .sign .icon{width:17px;height:17px}
+.chat header b{flex:1;min-width:0;font-size:.88rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat.mini header b{margin-inline-end:8px}
+.chat header button{flex:none;display:grid;place-items:center;width:30px;height:30px;padding:0;border:0;border-radius:8px;background:transparent;cursor:pointer;color:var(--ink-2)}
+.chat header button .icon{width:15px;height:15px}
+.chat header button:hover{background:var(--accent-wash)}
+.chat .msgs{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding:10px 12px;display:flex;flex-direction:column;gap:10px}
 .chat .m{max-width:92%;padding:10px 14px;border-radius:14px;font-size:.93rem;line-height:1.55;overflow-wrap:anywhere}
 .chat .m p{margin:0 0 .6em}.chat .m p:last-child{margin:0}
 .chat .m ul,.chat .m ol{margin:.2em 0 .6em;padding-left:1.3em}
@@ -892,25 +936,30 @@ body.docked .chat:not(.moved){bottom:128px;max-height:min(600px,calc(100vh - var
 .chat .handoff{display:flex;flex-wrap:wrap;gap:8px}
 .chat .handoff p{flex-basis:100%;margin:0 0 4px}
 .chat .handoff .btn{min-height:38px;padding:0 14px;color:var(--ink);border-color:var(--rule-2);background:var(--surface)}
-.chat .empty p{color:var(--ink-2);font-size:.93rem}
-.chat .empty .fine{font-size:.84rem;color:var(--dim)}
+.chat .empty p{margin:0 0 10px;color:var(--ink-2);font-size:.86rem;line-height:1.7}
+.chat .empty .fine{margin:9px 0 0;font-size:.76rem;line-height:1.7;color:var(--ink-2)}
 .chat .empty a{color:var(--teal)}
-.chat .sugg{display:flex;flex-direction:column;gap:8px;margin-top:12px}
-.chat .sugg button{text-align:left;padding:10px 12px;border:1px solid var(--rule-2);border-radius:12px;background:var(--surface);cursor:pointer;color:inherit;font:inherit;font-size:.9rem}
+.chat .sugg{display:flex;flex-wrap:wrap;gap:6px}
+.chat .sugg button{height:30px;padding:0 11px;border:1px solid var(--rule-2);border-radius:999px;cursor:pointer;color:inherit;font:500 .8rem var(--sans);white-space:nowrap}
 .chat .sugg button:hover{border-color:var(--accent)}
-.chat form{position:relative;padding:10px 12px;border-top:1px solid var(--rule)}
+.chat form{padding:0 10px 6px}
+.chat .ask{position:relative}
 .chat .quote{display:flex;gap:8px;align-items:flex-start;margin:0 0 8px;padding:8px 10px;border-left:3px solid var(--accent);background:var(--accent-wash);border-radius:6px;
   font:italic .86rem/1.45 var(--serif);color:var(--ink-2)}
 .chat .quote[hidden]{display:none}
 .chat .quote span{flex:1}
 .chat .quote button{border:0;background:none;cursor:pointer;color:var(--dim)}
-.chat textarea{width:100%;min-height:46px;max-height:160px;resize:none;padding:11px 52px 11px 12px;border:1px solid var(--rule-2);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-size:.95rem;line-height:1.4}
-.chat .send{position:absolute;right:20px;bottom:17px;width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:10px;background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.chat textarea{display:block;unicode-bidi:plaintext;text-align:start;width:100%;height:38px;min-height:38px;max-height:130px;resize:none;padding:8px 12px;padding-inline-end:42px;border:1px solid var(--rule-2);border-radius:12px;color:var(--ink);font:inherit;font-size:.9rem;line-height:20px}
+.chat textarea:focus{outline:2px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:0;border-color:var(--accent)}
+.chat .send{position:absolute;inset-inline-end:5px;bottom:5px;width:28px;height:28px;display:grid;place-items:center;border:0;border-radius:9px;background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.chat .send .icon{width:15px;height:15px}
 .chat.busy .send{background:var(--ink)}
 .chat.busy .send svg{display:none}
 .chat.busy .send::before{content:"";width:12px;height:12px;border-radius:2px;background:var(--bg)}
-.chat footer{display:flex;justify-content:space-between;gap:8px;padding:0 14px 10px;font-size:.74rem;color:var(--dim)}
-.chat footer button,.chat footer a{padding:0;border:0;background:none;cursor:pointer;color:var(--teal);font:inherit;text-decoration:underline}
+.chat footer{display:flex;align-items:center;gap:10px;padding:0 12px 8px;font-size:.73rem;color:var(--ink-2)}
+.chat footer .mode{height:24px;max-width:9em;field-sizing:content;margin-inline-start:-4px;padding:0 2px;border:0;border-radius:6px;color:inherit;font:600 .76rem var(--sans);cursor:pointer}
+.chat footer .eng{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat footer>button,.chat footer>a{flex:none;padding:0;border:0;background:none;cursor:pointer;color:var(--teal);font:inherit;text-decoration:underline;text-underline-offset:3px}
 .typing{display:inline-flex;gap:4px}
 .typing i{width:6px;height:6px;border-radius:50%;background:var(--dim);animation:typing 1s infinite ease-in-out}
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
@@ -922,9 +971,9 @@ body.docked .chat:not(.moved){bottom:128px;max-height:min(600px,calc(100vh - var
 
 
 /* chat, second pass: readable answers, Persian, follow-ups, phones */
-.chat textarea,.chat header select{background:color-mix(in srgb,var(--bg) 62%,transparent)}
-.chat .sugg button,.chat .follow button,.chat .handoff .btn{background:color-mix(in srgb,var(--surface) 55%,transparent)}
-.chat .m{font-family:'Space Grotesk','Vazirmatn',system-ui,sans-serif;font-size:.97rem;line-height:1.6}
+.chat textarea,.chat footer .mode{background:color-mix(in srgb,var(--bg) 50%,transparent)}
+.chat .sugg button,.chat .follow button,.chat .handoff .btn{background:color-mix(in srgb,var(--surface) 50%,transparent)}
+.chat .m{font-family:'Space Grotesk','Vazirmatn',system-ui,sans-serif;font-size:.9rem;line-height:1.6}
 .chat .m :dir(rtl),.chat .m[dir="rtl"]{font-family:'Vazirmatn','Space Grotesk',system-ui,sans-serif;line-height:1.95}
 .chat .m ul:dir(rtl),.chat .m ol:dir(rtl){padding-left:0;padding-right:1.3em}
 .chat .m blockquote:dir(rtl){border-left:0;border-right:3px solid var(--accent);padding-left:0;padding-right:10px}
@@ -934,25 +983,18 @@ body.docked .chat:not(.moved){bottom:128px;max-height:min(600px,calc(100vh - var
 .chat .m .acts{margin-top:6px}
 .chat .follow{display:flex;gap:6px;overflow-x:auto;margin:10px -2px 0;padding:0 2px 4px;scrollbar-width:none}
 .chat .follow::-webkit-scrollbar{display:none}
-.chat .follow button{flex:none;height:32px;padding:0 12px;border:1px solid var(--rule-2);border-radius:999px;background:var(--surface);color:var(--ink);
-  font:500 .82rem 'Space Grotesk','Vazirmatn',sans-serif;cursor:pointer;white-space:nowrap}
+.chat .follow button{flex:none;height:28px;padding:0 10px;border:1px solid var(--rule-2);border-radius:999px;background:var(--surface);color:var(--ink);
+  font:500 .78rem 'Space Grotesk','Vazirmatn',sans-serif;cursor:pointer;white-space:nowrap}
 .chat .follow button:hover{border-color:var(--accent)}
 .chat .follow button[data-act="retry"]{border-color:var(--accent);color:var(--accent)}
-.chat footer{align-items:center;flex-wrap:wrap}
-.chat .depth{display:inline-flex;padding:2px;border:1px solid var(--rule);border-radius:999px}
+.chat .depth{flex:none;display:inline-flex;padding:2px;border:1px solid var(--rule);border-radius:999px}
 .chat .depth[hidden]{display:none}
-.chat .depth button{height:24px;padding:0 10px;border:0;border-radius:999px;background:none;color:var(--dim);font:600 .72rem var(--sans);cursor:pointer;text-decoration:none}
+.chat .depth button{height:20px;padding:0 8px;border:0;border-radius:999px;background:none;color:var(--ink-2);font:600 .7rem var(--sans);cursor:pointer;text-decoration:none}
 .chat .depth button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
-.chat .eng{flex-basis:100%;order:3;opacity:.8}
-.chat textarea{font-size:16px}
 @media(max-width:600px){
-  .chat header{padding:16px 10px 8px 14px}
-  .chat header .kicker{display:none}
-  .chat header b{font-size:1.1rem}
-  .chat header select{height:32px;font-size:16px;max-width:9.5em}
-  .chat .msgs{padding:12px 14px}
-  .chat .setup select,.chat .setup input{font-size:16px}
-  .chat .quote{margin-bottom:6px}
+  .chat textarea,.chat footer .mode,.chat .setup select,.chat .setup input{font-size:16px} /* smaller, and iPhones zoom the page */
+  .chat header button{width:38px;height:38px}
+  .chat .sugg button,.chat .follow button{height:34px}
 }
 
 
@@ -965,11 +1007,32 @@ html[lang="fa"] em,html[lang="fa"] i,html[lang="fa"] cite{font-style:normal}
 html[lang="fa"] em{font-weight:600}
 /* Persian typefaces in the reader settings: Vazirmatn (default), Naskh (a book face), the device's own */
 html[lang="fa"][data-font="readable"]{--read-font:'Vazirmatn','Atkinson Hyperlegible',sans-serif}
-html[lang="fa"][data-font="naskh"]{--read-font:'Noto Naskh Arabic','Vazirmatn',serif}
 html[lang="fa"][data-font="sans"]{--read-font:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif}
+/* the Persian typefaces of the reading settings (FA_FONTS in site.js, @font-face in fonts/fonts.css); Vazirmatn fills any gap */
+html[lang="fa"][data-font="naskh"]{--read-font:'Noto Naskh Arabic','Vazirmatn',serif}
+html[lang="fa"][data-font="nazli"]{--read-font:'Nazli','Vazirmatn',serif}
+html[lang="fa"][data-font="homa"]{--read-font:'Homa','Vazirmatn',sans-serif}
+html[lang="fa"][data-font="amiri"]{--read-font:'Amiri','Vazirmatn',serif}
+html[lang="fa"][data-font="markazi"]{--read-font:'Markazi Text','Vazirmatn',serif}
+html[lang="fa"][data-font="parastoo"]{--read-font:'Parastoo','Vazirmatn',serif}
+html[lang="fa"][data-font="sahel"]{--read-font:'Sahel','Vazirmatn',sans-serif}
+html[lang="fa"][data-font="samim"]{--read-font:'Samim','Vazirmatn',sans-serif}
+html[lang="fa"][data-font="shabnam"]{--read-font:'Shabnam','Vazirmatn',sans-serif}
+html[lang="fa"][data-font="scheherazade"]{--read-font:'Scheherazade New','Vazirmatn',serif}
+html[lang="fa"][data-font="kfgqpc"]{--read-font:'KFGQPC Naskh','Vazirmatn',serif}
+html[lang="fa"][data-font="notosans"]{--read-font:'Noto Sans Arabic','Vazirmatn',sans-serif}
+html[lang="fa"][data-font="kahroba"]{--read-font:'Kahroba Own','Vazirmatn',serif}
+html[lang="fa"][data-font="rooznameh"]{--read-font:'Rooznameh Own','Vazirmatn',serif}
+html[lang="fa"][data-font="nastaliq"]{--read-font:'IranNastaliq Own','Vazirmatn',serif}
+/* English inside Persian text: one typeface with every accent, in front of whichever Persian typeface is chosen */
+html[lang="fa"] .prose:not([lang="en"]){--display:'Literata Letters','Vazirmatn',Tahoma,sans-serif;--serif:'Literata Letters',var(--read-font,'Vazirmatn'),'Vazirmatn',Tahoma,sans-serif;--sans:'Literata Letters','Vazirmatn',system-ui,sans-serif;
+  font-family:'Literata Letters',var(--read-font,'Vazirmatn'),'Vazirmatn',Tahoma,sans-serif}
+html[lang="fa"] .prose:not([lang="en"]) h3{font-family:var(--display)} /* headings stay in Vazirmatn */
+html[lang="fa"] .entry{font-family:'Literata Letters',var(--read-font,'Vazirmatn'),'Vazirmatn',Tahoma,sans-serif}
 html[lang="fa"][data-lead="compact"]{--read-lead:1.8}
 html[lang="fa"][data-lead="airy"]{--read-lead:2.3}
 html[lang="fa"] .prose{font-size:calc(1.06rem * var(--read-scale,1));line-height:var(--read-lead,2)}
+html[lang="fa"][data-font="nastaliq"] .prose:not([lang="en"]){line-height:calc(var(--read-lead,2)*1.22)} /* Nastaliq needs more room between lines */
 html[lang="fa"] .prose[lang="en"]{font-family:var(--read-font,'Source Serif 4',Georgia,serif);line-height:var(--read-lead,1.74)}
 html[lang="fa"] .prose h2{font-weight:800;font-size:clamp(1.55rem,2.8vw,2.05rem);line-height:1.45}
 html[lang="fa"] .prose h3{font-weight:700;font-size:1.2rem;line-height:1.6}
@@ -1039,18 +1102,15 @@ html[dir="rtl"] .nb-item{border-left:1px solid var(--rule);border-right:4px soli
 html[dir="rtl"] .nb-item.c-green{border-right-color:#35B56A}html[dir="rtl"] .nb-item.c-blue{border-right-color:#4E8FE0}html[dir="rtl"] .nb-item.c-pink{border-right-color:#D9589C}
 html[dir="rtl"] .nb-ai{border-right-color:var(--teal)}
 html[dir="rtl"] .rv-grade span{margin-right:0;margin-left:6px}
-html[dir="rtl"] .chat{right:auto;left:16px}
-@media(max-width:600px){html[dir="rtl"] .chat{left:0;right:0}}
-html[dir="rtl"] .chat .sugg button{text-align:right}
+html[dir="rtl"] .chat{right:auto;left:14px}
+@media(max-width:600px){html[dir="rtl"] .chat:not(.mini){left:0;right:0}}
+html[dir="rtl"] .chat header{padding:5px 12px 5px 6px}
 html[dir="rtl"] .chat .quote{border-left:0;border-right:3px solid var(--accent)}
-html[dir="rtl"] .chat .send{right:auto;left:20px}
-html[dir="rtl"] .chat textarea{padding:11px 12px 11px 52px}
 html[dir="rtl"] .mnav{right:auto;left:8px}
 html[dir="rtl"] .resume-card .go svg{transform:scaleX(-1)}
 html[dir="rtl"] .qa{border-left:0;border-right:2px solid var(--rule-2);padding:2px 16px 2px 0}
 html[dir="rtl"] .blk.mist ul{padding:0 1.2em 0 0}
-html[dir="rtl"] .termcard .tt span{font-family:'Cormorant Garamond',serif;font-size:1rem}
-html[dir="rtl"] .sx-item b span{font-family:'Cormorant Garamond',serif}
+html[dir="rtl"] .termcard .tt span,html[dir="rtl"] .sx-item b span{font-family:'Literata',Georgia,serif;font-size:.82rem}
 html[dir="rtl"] .hl-bar.docked{transform:translateX(50%);left:auto;right:50%}
 
 @media print{.bar,.dock,.listen,.side,.pager,.foot,.hear,.mini-toc,.readbar,.rpanel,.toast,.leftchip{display:none!important}.hero{min-height:0;color:#000;background:none}.hero::after,.hero img{display:none}
