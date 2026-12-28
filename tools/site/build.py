@@ -80,6 +80,9 @@ LANG = "en"
 # The chapters that have Persian narration (guide/fa/audio/tracks.js), by number, and whether
 # there are any. Persian pages of the other chapters play the English narration and say so.
 FA_TRACKS = {}
+# Narrated chapters whose text was revised after the recording was made: (language, chapter). Their page and their
+# read-along page say so. Remove a chapter here once its new recording is in.
+OLDER_RECORDING = {("fa", 2)}
 FA_AUDIO = False
 FA_DIGITS = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
 
@@ -1077,6 +1080,8 @@ def build_chapter(ch, chapters, md, art, svgs_later, C):
                        for s in sections)
         readalong_attrs = (f'data-readalong="listen/{ch.slug}.html" data-epub="epub/{ch.slug}/files.json" '
                            if chapter_sync(ch) else "")
+        older = (f'<span class="older">{L("The recording reads the earlier text of this chapter.", "صدا متنِ قبلیِ این فصل را می‌خواند.")}</span>'
+                 if (LANG, ch.num) in OLDER_RECORDING else "")
         # one slim row: play, what it is, and a small menu (save, download, read along, EPUB, the sections)
         listen_card = (f'<section class="listen" data-audio="{audio_dir(root, ch.track)}{ch.track["file"]}" data-size="{track_bytes(ch.track)}" {readalong_attrs}data-thumb="{art.src(ch.art, root, 640)}" '
                        f'data-title="{attr(ch.label + ": " + ch.title)}" data-sections="{attr(json.dumps(sections, ensure_ascii=False))}" '
@@ -1084,7 +1089,7 @@ def build_chapter(ch, chapters, md, art, svgs_later, C):
                        f'<button class="play" type="button" aria-label="{L("Play the narrated chapter", "پخش روایت صوتی فصل")}">{icon("play", "icon i-play")}'
                        f'<svg class="icon i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" stroke="none"/></svg></button>'
                        f'<div class="lt"><b>{L("Listen to this chapter", "شنیدنِ این فصل")}</b>'
-                       f'<span>{minutes_label(ch.track["duration"])} · {L("narrated", ch_audio(ch, "روایت‌شده", "روایت به انگلیسی"))}<span class="resume"></span></span></div>'
+                       f'<span>{minutes_label(ch.track["duration"])} · {L("narrated", ch_audio(ch, "روایت‌شده", "روایت به انگلیسی"))}<span class="resume"></span></span>{older}</div>'
                        f'<button class="more" type="button" aria-expanded="false" aria-haspopup="true" '
                        f'aria-label="{L("Sections, download and more", "بخش‌ها، دریافت و بیشتر")}" title="{L("Sections, download and more", "بخش‌ها، دریافت و بیشتر")}">'
                        f'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/>'
@@ -4017,7 +4022,8 @@ def build_readalong(ch, sync, art, stamp):
     page_body = head + (
         f'<main id="main" class="wrap readalong" style="padding-top:26px;padding-bottom:90px">'
         f'<p class="ra-note">{L("The text follows the narration: the line being read is highlighted. Tap a line to listen from there.", "متن همراهِ روایت پیش می‌رود و خطی که خوانده می‌شود رنگی است. روی هر خط بزنید تا از همان‌جا بشنوید.")}'
-        f' {html.escape(credit)}{L(" Lines read by Jane have a colored rule beside them, and lines read by Adam Stone a dotted one.", " خط‌هایی که صدای دوم می‌خواند، در کنارشان خطی رنگی دارند.") if sync.get("narration") else ""}</p>'
+        f' {html.escape(credit)}{L(" Lines read by Jane have a colored rule beside them, and lines read by Adam Stone a dotted one.", " خط‌هایی که صدای دوم می‌خواند، در کنارشان خطی رنگی دارند.") if sync.get("narration") else ""}'
+        f'{L(" The recording reads the earlier text of this chapter; the new text is on the chapter page.", " این صدا متنِ قبلیِ فصل را می‌خواند؛ متنِ تازه در صفحهٔ خودِ فصل است.") if (LANG, ch.num) in OLDER_RECORDING else ""}</p>'
         f'<div class="ra-bar" role="region" aria-label="{L("Player", "پخش‌کننده")}">'
         f'<audio controls preload="metadata" src="{root}{audio_at}{audio}"></audio>'
         f'<div class="ra-tools"><label>{L("Speed", "سرعت")} <select class="ra-rate">'

@@ -1,7 +1,7 @@
 # Persian chapters: writing rules
 
 For anyone (person or AI) who writes or revises a Persian chapter. `python3 tools/fa/check.py 07` lists what a chapter still
-needs. The examples come from the new chapter 2, the first chapter revised this way (it goes live together with its new recording).
+needs. The examples come from the new chapter 2, the first chapter revised this way.
 
 ## 1. One sentence, one meaning
 
@@ -43,6 +43,8 @@ term's first mention, and the voice does not read it. «خط تقسیم‌شده
 it stands in the text. To choose a certain place, add words from the text there after ` @ `: «گمان @ گمان (دوکسا) جدا»: "opinion".
 Two wordings of one term are separated by ` || `; the first one found is used.
 `tools/site/build.py` prints a note for a term it cannot find. Take the English from the English edition of the same chapter.
+Then read each name in its sentence on the built page: a word can have an everyday meaning too, and that use may come first
+(«تحلیلی شبیهِ همین ارائه داد» is "an analysis", not "analytic").
 
 ## 6. Words the voice can get wrong
 
@@ -50,10 +52,28 @@ Two wordings of one term are separated by ` || `; the first one found is used.
 Known cases for every chapter are in `voice_words.txt`. In the narration file mark all of them; on the page only where a reader could
 stumble too.
 
-## 7. Order of work for a chapter
+## 7. Claims that say no more than the evidence
 
-1. Revise the text (rules 1–4), keeping headings, links, tables and quiz as they are.
+Simple words are no reason to overstate. When you revise a chapter, look for these:
+
+- **Alike is not the same, and earlier is not a source.** Say what two ideas share and where they differ. «شبیهِ»، «نزدیک به» instead of
+  «همان است». A likeness alone does not show that one thinker took it from another.
+- **"First" and "greatest" need a source.** Usually «یکی از قدیمی‌ترین … که می‌شناسیم» is what we know.
+- **An objection is not a refutation.** Say what the defenders answer. Rejecting an argument is not rejecting its conclusion.
+- **Name the reading when readers disagree**, in one short sentence, not in every sentence: «این برداشتِ رایج است»، «به گفتهٔ …».
+- **A study is what it was**: how many groups, which countries, what was asked.
+- **The quiz answer, the timeline and the picture caption** claim no more than the text does. Change them together.
+- **Check the source yourself** before you use it, page by page. References go to the end of the chapter, in «منبعِ نکته‌های مورد اختلاف»,
+  not into the sentences.
+
+One caution where a reader could really be misled is enough. A chapter full of cautions is harder to read and no more accurate.
+
+## 8. Order of work for a chapter
+
+1. Revise the text (rules 1–4 and 7), keeping headings, links, tables and quiz as they are.
 2. Write the same changes into `guide/fa/audio/narration/NN-*.txt`, then run `guide/fa/audio/tools/check_narration.py NN`.
 3. Add the English names (rule 5) and run `tools/fa/check.py NN`.
 4. Record it with `eleven_narrate.py --edition v2` (`--patch NN` re-records only what changed) and listen to the marked words.
-5. Publish text and recording together: the narrated chapters are locked by `tools/site/frozen.py`.
+5. Publish text and recording together: the narrated chapters are locked by `tools/site/frozen.py` (`--update` after a change the
+   owner asked for). If the text goes first, list the chapter in `OLDER_RECORDING` in `tools/site/build.py`: its page then says that
+   the recording reads the earlier text.
