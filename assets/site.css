@@ -256,6 +256,8 @@ html[dir="rtl"] .pill{left:auto;right:16px}
   padding:5px 11px;font-family:var(--sans);font-size:.78rem;font-weight:500;letter-spacing:0;color:var(--dim);cursor:pointer}
 .hear:hover{color:var(--accent);border-color:var(--accent)}
 .hear .icon{width:15px;height:15px}
+.hear i{font-style:normal}
+@media(max-width:560px){.hear i{display:none}}  /* the headphones already say it */
 .prose a{color:var(--teal);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;
   text-decoration-color:color-mix(in srgb,var(--teal) 38%,transparent)}
 .prose a:hover{text-decoration-color:currentColor}
@@ -316,6 +318,17 @@ html[dir="rtl"] .pill{left:auto;right:16px}
 @media(max-width:600px){.prose .inthis ul{columns:1}}
 .prose figure.diagram{margin:2em 0;padding:18px;border:1px solid var(--rule);border-radius:12px;background:var(--surface);overflow-x:auto;text-align:center}
 .prose figure.diagram svg{height:auto}
+.prose .dg-more{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 14px;margin:-1.3em 0 2em;font-family:var(--sans);font-size:.86rem;line-height:1.7;color:var(--dim)}
+.prose .dg-more[hidden],.prose .dg-more [hidden]{display:none}
+.prose .dg-more button{min-height:36px;padding:0 14px;border:1px solid var(--rule-2);border-radius:999px;background:transparent;color:var(--accent);font:inherit;font-weight:500;cursor:pointer}
+.prose .dg-more button:hover{border-color:var(--accent)}
+.dg-full{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--surface);color:var(--ink)}
+.dg-full[open]{display:flex;flex-direction:column}
+.dg-full::backdrop{background:rgba(5,10,16,.5)}
+.dg-top{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;border-bottom:1px solid var(--rule);font-family:var(--sans);font-size:.9rem;color:var(--dim)}
+.dg-top .x{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--ink);font-size:1.15rem;cursor:pointer}
+.dg-top .x:hover{color:var(--accent)}
+.dg-view{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:20px;text-align:center}
 @media(min-width:1120px){.page .prose figure.diagram.wide{margin-right:-246px}}
 html[data-theme="dark"] .dg-light,html:not([data-theme="dark"]) .dg-dark{display:none}
 /* ---------------------------------------------------------------- reader settings */
@@ -1073,6 +1086,8 @@ html[dir="rtl"] .side .left{padding-left:0;padding-right:16px}
 @media(max-width:820px){.hero:has(+ .art-label) .plate{display:none}}
 @media(max-width:600px){.hero-in{padding-bottom:30px}}
 html[dir="rtl"] .prose:not([dir="ltr"]) ul,html[dir="rtl"] .prose:not([dir="ltr"]) ol{padding-left:0;padding-right:1.35em}
+/* a list right inside an answer keeps the answer's margin on the far side */
+html[dir="rtl"] .prose:not([dir="ltr"]) details>ul,html[dir="rtl"] .prose:not([dir="ltr"]) details>ol{padding-left:18px}
 html[dir="rtl"] .prose:not([dir="ltr"]) blockquote{padding:.15em 1.3em .15em 0;border-left:0;border-right:3px solid var(--accent)}
 html[dir="rtl"] .prose:not([dir="ltr"]) blockquote.quote{border:0;padding:0;text-align:right}
 html[dir="rtl"] .prose:not([dir="ltr"]) .callout{border-left:1px solid var(--rule-2);border-right:4px solid var(--accent)}

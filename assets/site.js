@@ -1192,6 +1192,49 @@
     setTimeout(close, 9000);
   }
 
+  /* ------------------------------------------------------------ diagrams */
+  // A diagram wider than the column is moved sideways, and on a phone its labels are small. A line under it says so and opens
+  // the diagram alone on the screen at its full size, to be moved with a finger, the mouse or the arrow keys.
+  function shownSvg(fig) {
+    return Array.prototype.filter.call(fig.querySelectorAll("svg"), function (s) { return s.getBoundingClientRect().width > 0; })[0];
+  }
+  function openDiagram(fig) {
+    var svg = shownSvg(fig);
+    if (!svg || !window.HTMLDialogElement) return;
+    var d = document.createElement("dialog"), copy = svg.cloneNode(true);
+    d.className = "dg-full";
+    d.setAttribute("aria-label", T("Diagram", "نمودار"));
+    d.innerHTML = '<div class="dg-top"><span>' + T("Move the diagram to see all of it.", "نمودار را بکشید تا همهٔ آن را ببینید.") + '</span><button type="button" class="x" aria-label="' +
+      T("Close", "بستن") + '">✕</button></div><div class="dg-view" tabindex="0"></div>';
+    copy.style.cssText = "width:" + Math.round(svg.viewBox.baseVal.width) + "px;max-width:none;height:auto";
+    var view = d.querySelector(".dg-view");
+    view.appendChild(copy);
+    document.body.appendChild(d);
+    d.showModal();  // on a Persian page the view starts at its right edge by itself
+    d.querySelector(".x").onclick = function () { d.close(); };
+    d.addEventListener("click", function (e) { if (e.target === d) d.close(); });
+    d.addEventListener("close", function () { d.remove(); });
+  }
+  document.querySelectorAll(".prose figure.diagram").forEach(function (fig) {
+    if (!fig.querySelector("svg") || !window.HTMLDialogElement) return;
+    var line = document.createElement("p");
+    line.className = "dg-more"; line.hidden = true;
+    line.innerHTML = "<span>" + T("The diagram is wider than the screen: move it sideways.", "نمودار از صفحه پهن‌تر است؛ آن را به چپ و راست بکشید.") +
+      '</span><button type="button">' + T("Enlarge", "بزرگ ببینید") + "</button>";
+    line.querySelector("button").onclick = function () { openDiagram(fig); };
+    fig.after(line);
+    var check = function () {
+      var svg = shownSvg(fig);
+      if (!svg) return;
+      var wide = fig.scrollWidth > fig.clientWidth + 2, scale = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
+      line.hidden = !wide && scale > 0.8;
+      line.firstChild.hidden = !wide;
+      if (wide) fig.tabIndex = 0; else fig.removeAttribute("tabindex");
+    };
+    check();
+    if (window.ResizeObserver) new ResizeObserver(check).observe(fig); else addEventListener("resize", check);
+  });
+
   /* ------------------------------------------------------------ progress on the start and contents pages */
   var progressAll = readProgress();
   document.querySelectorAll(".card[data-slug]").forEach(function (c) {

@@ -1032,8 +1032,10 @@ def build_chapter(ch, chapters, md, art, svgs_later, C):
         slug, inner = m.group(1), m.group(2)
         hear = ""
         if slug in at:
-            hear = (f'<button class="hear" type="button" data-at="{at[slug]}" title="{L("Listen from this section", ch_audio(ch, "شنیدن از این بخش", "شنیدن از این بخش (انگلیسی)"))}">'
-                    f'{icon("phones")}<span>{L("Listen", "شنیدن")}</span></button>')
+            older = (LANG, ch.num) in OLDER_RECORDING  # the button must not promise the text below it
+            hear = (f'<button class="hear" type="button" data-at="{at[slug]}" title="{L("Listen from this section", ch_audio(ch, "شنیدن از این بخش", "شنیدن از این بخش (انگلیسی)"))}'
+                    f'{L(" (the earlier text)", " (متنِ قبلی)") if older else ""}">'
+                    f'{icon("phones")}<span>{L("<i>Listen to the </i>earlier text", "<i>شنیدنِ </i>متنِ قبلی") if older else L("Listen", "شنیدن")}</span></button>')
         return f'<h2 id="{slug}"><span class="ht">{inner}</span>{hear}</h2>'
     body = re.sub(r'<h2 id="([^"]+)">(.*?)</h2>', h2, body)
     if ch.num == 17:
