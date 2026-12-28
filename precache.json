@@ -21,6 +21,7 @@
   "assets/account.js",
   "assets/pwa-config.js",
   "assets/pwa-core.js",
+  "assets/auth.css",
   "assets/pwa-db.js",
   "assets/pwa.js",
   "assets/pwa.css",

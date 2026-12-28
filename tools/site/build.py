@@ -613,7 +613,7 @@ def chapter_menu(root):
 
 
 def shell(*, root, title, desc, body, current="", hero_img=None, extra_head="", bar="solid", reader=False, focus=False,
-          alt=None, bilingual=False, chapter_nav="", extra_scripts="", kids=False, safe="", levels=None):
+          alt=None, bilingual=False, chapter_nav="", extra_scripts="", kids=False, safe="", levels=None, body_class=""):
     if kids or safe:  # the children's and games sections have their own shell: no sign-in, notes, AI or adult search
         return safe_shell(section=safe or "kids", root=root, title=title, desc=desc, body=body, current=current,
                           extra_head=extra_head, alt=alt, extra_scripts=extra_scripts, levels=levels)
@@ -678,7 +678,7 @@ def shell(*, root, title, desc, body, current="", hero_img=None, extra_head="", 
 {preload}{extra_head}
 <script>{BOOT}</script>
 </head>
-<body>
+<body{f' class="{attr(body_class)}"' if body_class else ""}>
 <a class="skip" href="#main">{L("Skip to content", "رفتن به متن")}</a>
 <header class="bar {bar}{" has-chsw" if chapter_nav else ""}">
   <a class="brand" href="{h}" aria-label="{site_name()}, {L("home", "صفحهٔ نخست")}">{LOGO}<span><b>{site_name()}</b><small>{L("Guide · Map · Audio", "راهنما · نقشه · صوت")}</small></span></a>{chapter_nav}
@@ -2977,30 +2977,38 @@ def deeper_box(ch, C, root):
 
 def build_account(art):
     root = up(1)
-    head = hero(art, "ch01", root, kicker=L("My study", "مطالعهٔ من"), title=L("Your progress, notes and AI companion", "پیشرفت، یادداشت‌ها و همراهِ هوشمندِ شما"), cls="band",
-                lede=L("Sign in with Google to carry everything between your devices, and to use your own Claude or ChatGPT key with the study companion.",
-                       "با حساب گوگل وارد شوید تا همه‌چیز میان دستگاه‌هایتان جابه‌جا شود، و بتوانید کلیدِ Claude یا ChatGPT خودتان را برای همراهِ مطالعه به کار ببرید."))
-    return (f'{head}<main id="main" class="wrap account-page"><section class="acc-card"><h2>{L("Passkeys and the installed app", "کلیدِ عبور و نسخهٔ نصب‌شده")}</h2>'
-            f'<p><a href="../app/">{L("Use a passkey, set reminders, or keep device notes", "ورود با کلیدِ عبور، تنظیمِ یادآوری یا نگه‌داشتنِ یادداشتِ دستگاه")}</a></p></section><div id="account">'
-            f'<div data-slot="error"></div>'
-            f'<section class="acc-card"><span class="kicker">{L("Account", "حساب")}</span><h2>{L("Sign in", "ورود")}</h2><div data-slot="signin"></div></section>'
-            f'<section class="acc-card"><span class="kicker">{L("Your study", "مطالعهٔ شما")}</span><h2>{L("Where you are", "کجا هستید")}</h2><div id="resume"></div>'
-            f'<div class="acc-tiles" data-slot="study"></div></section>'
-            f'<section class="acc-card" id="ai"><span class="kicker">{L("Study companion", "همراهِ مطالعه")}</span><h2>{L("AI assistant", "دستیار هوشمند")}</h2>'
-            + L(f'<p>On every chapter and concept page, the {icon("ai")} button (or the <b>Explain</b> button that appears when you select text) '
-                f'opens a small box you can move anywhere. The companion in it has read the page. It can explain, quiz you, question you Socratically, or argue the other side: '
-                f'choose behind the {icon("ai")} in the box.</p>',
-                f'<p>در هر فصل و صفحهٔ مفهوم، دکمهٔ {icon("ai")} (یا دکمهٔ <b>توضیح</b> که هنگامِ انتخابِ متن ظاهر می‌شود) '
-                f'کادرِ کوچکی را باز می‌کند که می‌توانید هر جا خواستید بگذارید. همراهی که در آن است صفحه را خوانده است. می‌تواند توضیح دهد، از شما آزمون بگیرد، به شیوهٔ سقراطی پرسش کند، '
-                f'یا از طرفِ مقابل دفاع کند: با زدنِ {icon("ai")} درونِ کادر انتخاب کنید.</p>')
-            + f'<div id="ai-settings"></div></section>'
-            f'<section class="acc-card"><span class="kicker">{L("Your data", "داده‌های شما")}</span><h2>{L("Export or delete", "برون‌بری یا حذف")}</h2>'
-            + L('<p>Everything is stored in this browser and, when you are signed in, in a private app folder in your Google Drive that only this site can open. '
-                'Google Drive sync talks to Google directly; optional passkey sync uses our study server.</p>',
-                '<p>همه‌چیز در همین مرورگر ذخیره می‌شود و، وقتی وارد شده باشید، در پوشه‌ای خصوصی در گوگل‌درایوِ شما که فقط این سایت می‌تواند بازش کند. '
-                'همگام‌سازیِ گوگل‌درایو مستقیم با گوگل است؛ همگام‌سازیِ اختیاری با کلیدِ عبور از سرورِ مطالعهٔ ما استفاده می‌کند.</p>')
-            + f'<div class="acc-actions"><button type="button" class="btn" data-act="export">{icon("download")} {L("Download everything (.json)", "دریافتِ همه‌چیز (.json)")}</button>'
-            f'<button type="button" class="btn" data-act="wipe">{L("Delete from this browser", "حذف از این مرورگر")}</button></div></section>'
+    return (f'<main id="main" class="auth-page"><div id="account">'
+            f'<section class="auth-card" aria-labelledby="auth-title">'
+            f'<a class="auth-brand" href="{home(root)}" aria-label="Epis">{LOGO}<span>Epis</span></a>'
+            f'<div id="auth-welcome"><h1 id="auth-title">{L("Sign in", "ورود")}</h1>'
+            f'<p class="auth-intro">{L("Keep your study in sync.", "مطالعه‌تان را در دستگاه‌های مختلف ادامه دهید.")}</p></div>'
+            f'<div data-slot="error" role="alert"></div><div data-slot="signin"></div>'
+            f'<div id="passkey-signed-out">'
+            f'<button type="button" class="auth-button" id="passkey-login">{icon("user")} {L("Continue with a passkey", "ادامه با کلید عبور")}</button>'
+            f'<details class="auth-create"><summary>{L("Create a passkey account", "ساخت حساب با کلید عبور")}</summary>'
+            f'<form id="passkey-form"><label for="passkey-name">{L("Your name", "نام شما")}</label>'
+            f'<input id="passkey-name" name="name" autocomplete="nickname" maxlength="80" required>'
+            f'<button type="submit" class="auth-button primary" id="passkey-create">{L("Create account", "ساخت حساب")}</button></form></details></div>'
+            f'<div id="passkey-signed-in" hidden><p id="passkey-user"></p><div class="acc-actions">'
+            f'<button type="button" class="btn primary" id="passkey-sync">{L("Sync now", "همگام‌سازی")}</button>'
+            f'<button type="button" class="btn" id="passkey-logout">{L("Sign out", "خروج")}</button></div>'
+            f'<details class="auth-create"><summary>{L("Account settings", "تنظیمات حساب")}</summary>'
+            f'<button type="button" class="btn" id="passkey-delete">{L("Delete server account", "حذف حساب از سرور")}</button></details></div>'
+            f'<p class="app-status" id="passkey-status" role="status" aria-live="polite"></p>'
+            f'<details class="auth-info" id="auth-sync-info"><summary>{L("How sync works", "دربارهٔ همگام‌سازی")}</summary>'
+            f'<p>{L("Google saves your study data and AI keys in a private folder in your Google Drive. Epis cannot access your other Drive files.", "گوگل، داده‌های مطالعه و کلیدهای هوش مصنوعی را در پوشه‌ای خصوصی در گوگل‌درایوِ شما ذخیره می‌کند. Epis به دیگر فایل‌های درایو دسترسی ندارد.")}</p>'
+            f'<p>{L("Passkeys use our study server for notes, progress, reviews and reading settings. Photos, recordings, location and AI keys stay on your device. These are separate accounts; use one sync method per device.", "حسابِ کلید عبور، یادداشت‌ها، پیشرفت، مرورها و تنظیمات خواندن را روی سرور مطالعهٔ ما همگام می‌کند. عکس، صدا، موقعیت و کلیدهای هوش مصنوعی روی دستگاه می‌مانند. این دو حساب جدا هستند؛ در هر دستگاه از یک روش همگام‌سازی استفاده کنید.")}</p></details>'
+            f'<a class="auth-guest" href="{home(root)}guide/">{L("Continue reading", "ادامهٔ مطالعه")}</a></section>'
+            f'<div class="auth-footer"><a href="{home(root)}privacy.html">{L("Privacy", "حریم خصوصی")}</a>'
+            f'<a href="{home(root)}terms.html">{L("Terms", "شرایط استفاده")}</a>'
+            f'<a href="{root}{"account/" if LANG == "fa" else "fa/account/"}" lang="{L("fa", "en")}" data-set-site-lang="{L("fa", "en")}">{L("فارسی", "English")}</a></div>'
+            f'<div id="account-dashboard" hidden><section class="acc-card"><h2>{L("Your study", "مطالعهٔ شما")}</h2>'
+            f'<div id="resume"></div><div class="acc-tiles" data-slot="study"></div>'
+            f'<p><a href="../app/">{L("App and device settings", "تنظیمات برنامه و دستگاه")}</a></p></section>'
+            f'<details class="acc-card" id="ai"><summary>{L("AI companion", "همراه هوشمند")}</summary><div id="ai-settings"></div></details>'
+            f'<details class="acc-card"><summary>{L("Manage local data", "مدیریت داده‌های دستگاه")}</summary>'
+            f'<div class="acc-actions"><button type="button" class="btn" data-act="export">{L("Download backup (.json)", "دریافت پشتیبان (.json)")}</button>'
+            f'<button type="button" class="btn" data-act="wipe">{L("Delete from this browser", "حذف از این مرورگر")}</button></div></details></div>'
             f'</div></main>')
 
 
@@ -3042,7 +3050,7 @@ def build_offline_list():
               "assets/data/terms.json", "assets/data/search.json", "assets/data/questions.json",
               "assets/data/terms-fa.json", "assets/data/search-fa.json", "assets/data/questions-fa.json",
               "assets/favicon.svg", "assets/fonts/fonts.css", "manifest.webmanifest", "fa/manifest.webmanifest", "assets/icon-192.png",
-              "assets/pwa.css", "assets/pwa.js", "assets/pwa-db.js", "assets/pwa-core.js", "assets/pwa-config.js", "assets/vendor/simplewebauthn.js"]
+              "assets/auth.css", "assets/pwa.css", "assets/pwa.js", "assets/pwa-db.js", "assets/pwa-core.js", "assets/pwa-config.js", "assets/vendor/simplewebauthn.js"]
     for base in ("", "fa/"):
         paths += sorted(f"{base}guide/{p.name}" for p in (ROOT / base / "guide").glob("[01][0-9]-*.html"))
         paths += sorted(f"{base}concepts/{p.name}" for p in (ROOT / base / "concepts").glob("*.html"))
@@ -4220,7 +4228,8 @@ def build_language(art, md, C, tracks):
               f'<a href="{home(r0)}guide/">{L("The guide", "راهنما")}</a></p></main>')
     page("account/index.html", root=r1, title=L("My study", "مطالعهٔ من"),
          desc=L("Sign in, sync your notes and progress, and set up the AI study companion.", "ورود، همگام‌سازیِ یادداشت‌ها و پیشرفت، و راه‌اندازیِ همراهِ هوشمندِ مطالعه."),
-         body=build_account(art), current="account", bar="clear")
+         body=build_account(art), current="account", body_class="auth-screen", extra_head=f'<link rel="stylesheet" href="{av(r1, "auth.css")}">',
+         extra_scripts=f'<script src="{av(r1, "vendor/simplewebauthn.js")}" defer></script>')
     write_learning_data(C)
     site_kids.build(sys.modules[__name__], art, md)
     site_play.build(sys.modules[__name__], art, md)
@@ -4271,7 +4280,7 @@ def main():
                   "manifest.webmanifest", "fa/manifest.webmanifest", "assets/icon-192.png", "assets/icon-512.png",
                   "assets/fonts/fonts.css", "assets/site.css", "assets/site.js", "assets/notes.js", "assets/learn.js",
                   "assets/ai-config.js", "assets/ai.js", "assets/account.js", "assets/pwa-config.js", "assets/pwa-core.js",
-                  "assets/pwa-db.js", "assets/pwa.js", "assets/pwa.css", "assets/vendor/simplewebauthn.js"]
+                  "assets/auth.css", "assets/pwa-db.js", "assets/pwa.js", "assets/pwa.css", "assets/vendor/simplewebauthn.js"]
     core_paths += sorted(p.relative_to(ROOT).as_posix() for p in (ASSETS / "fonts").glob("*.woff2"))
     write(ROOT / "precache.json", json.dumps(core_paths, ensure_ascii=False, indent=2) + "\n")
     write(ROOT / "offline.json", json.dumps(build_offline_list(), indent=0) + "\n")

@@ -6,7 +6,7 @@
   var T = function (en,fa) { return FA ? fa : en; };
   var API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? location.origin + '/epis-api/v1' : window.EpisPWAConfig.api;
   var core = window.EpisPWACore, db = window.EpisDB;
-  var host = document.getElementById('epis-app');
+  var host = document.getElementById('epis-app'), authHost = document.getElementById('account');
   var installed = function () { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; };
   var stateKey = 'epis-passkey-session', syncing = false, applying = false, syncAgain = false, syncTimer, backupTimer;
   var studyKeys = ['epis-notes','epis-progress','epis-review','epis-reader','epistemology-theme','epis-shade','epis-prefs-ts'];
@@ -99,16 +99,18 @@
   window.addEventListener('online',sync);
   document.addEventListener('visibilitychange',function () { if (!document.hidden) { badge(); sync(); } });
   function paintAccount() {
-    if (!host) return;
-    var a = account();
-    document.getElementById('passkey-signed-in').hidden = !a;
-    document.getElementById('passkey-signed-out').hidden = !!a;
-    document.getElementById('passkey-user').textContent = a ? T('Signed in as ','وارد شده با نامِ ') + a.user.name : '';
+    var a = account(), signedIn = document.getElementById('passkey-signed-in'), signedOut = document.getElementById('passkey-signed-out'), user = document.getElementById('passkey-user');
+    if (signedIn) signedIn.hidden = !a;
+    if (signedOut) signedOut.hidden = !!a || !!googleActive();
+    if (user) user.textContent = a ? a.user.name : '';
+    emit('epis:passkey');
   }
   async function signIn(create) {
     if (googleActive()) throw new Error(T('Sign out of Google Drive sync first.','ابتدا از حسابِ گوگل‌درایو خارج شوید.'));
     if (!window.PublicKeyCredential || !window.SimpleWebAuthnBrowser || !isSecureContext) throw new Error(T('Passkeys need a secure, supported browser.','کلیدِ عبور به مرورگرِ امن و پشتیبانی‌شده نیاز دارد.'));
-    var name = document.getElementById('passkey-name').value.trim();
+    var input = document.getElementById('passkey-name');
+    var name = input ? input.value.trim() : '';
+    if (create && input && !input.reportValidity()) return;
     if (create && !name) throw new Error(T('Enter a name for this account.','نامی برای این حساب بنویسید.'));
     var kind = create ? 'register':'login';
     status('passkey-status',T('Follow the passkey prompt on your device…','درخواستِ کلیدِ عبور را روی دستگاه دنبال کنید…'));
@@ -171,12 +173,16 @@
     var btn=document.getElementById('app-install'); if (btn) btn.hidden=false;
   });
   window.addEventListener('appinstalled',function () { status('install-status',T('Epis is installed.','Epis نصب شد.')); });
-  if (host) {
+  if (host || authHost) {
     paintAccount();
     if (installed()) status('install-status',T('You are using the installed app.','نسخهٔ نصب‌شده را به کار می‌برید.'));
-    document.getElementById('reminder-hour').value=value('epis-reminder-hour') || '18';
+    var hour = document.getElementById('reminder-hour');
+    if (hour) hour.value=value('epis-reminder-hour') || '18';
     function action(id,work,output) {
-      document.getElementById(id).addEventListener('click',async function () {
+      var control = document.getElementById(id);
+      if (!control) return;
+      control.addEventListener('click',async function (event) {
+        if (control.type === 'submit') event.preventDefault();
         var btn=this; btn.disabled=true;
         try { await work(); }
         catch (e) { status(output,e.name==='NotAllowedError' ? T('Cancelled or not allowed. You can try again when ready.','لغو شد یا اجازه داده نشد. هر وقت آماده بودید دوباره امتحان کنید.') : e.message,true); }
@@ -219,8 +225,11 @@
       applyState({v:1,notes:parse('epis-notes',{}),progress:parse('epis-progress',{}),review:parse('epis-review',{}),prefs:{ts:+(data['epis-prefs-ts'] || 0),reader:parse('epis-reader',{}),theme:data['epistemology-theme'],shade:data['epis-shade']}});
       status('backup-status',T('Device backup restored.','پشتیبانِ دستگاه بازیابی شد.')); changed();
     },'backup-status');
-    deviceNotebook(action);
+    if (host) deviceNotebook(action);
+    var form = document.getElementById('passkey-form');
+    if (form) form.addEventListener('submit',function (event) { event.preventDefault(); document.getElementById('passkey-create').click(); });
   }
+  document.addEventListener('epis:account',paintAccount);
   function deviceNotebook(action) {
     var photo=null,audio=null,position=null,recorder=null,stream=null,recordTimer,urls=[];
     var text=document.getElementById('device-text'),photoInput=document.getElementById('device-photo'),recordButton=document.getElementById('device-record');

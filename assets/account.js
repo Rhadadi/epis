@@ -249,6 +249,18 @@
   }
   function render() {
     var u = user(), st = status(), c = counts();
+    var passkey;
+    try { passkey = JSON.parse(localStorage.getItem("epis-passkey-session") || "null"); } catch (_) {}
+    var connected = !!(u || passkey);
+    var dashboard = document.getElementById("account-dashboard");
+    if (dashboard) {
+      dashboard.hidden = !connected;
+      document.getElementById("auth-title").textContent = connected ? T("Your study", "مطالعهٔ شما") : T("Sign in", "ورود");
+      host.querySelector(".auth-intro").hidden = connected;
+      document.getElementById("auth-sync-info").hidden = connected;
+      document.getElementById("passkey-signed-out").hidden = connected;
+      document.body.classList.toggle("auth-connected", connected);
+    }
     var card = u
       ? '<div class="acc-user">' + (u.picture ? '<img alt="" referrerpolicy="no-referrer" src="' + esc(u.picture) + '">' : "") +
         "<div><b>" + esc(u.name || u.email) + "</b><span>" + esc(u.email || "") + "</span></div></div>" +
@@ -258,18 +270,8 @@
         '<div class="acc-actions">' + (token() ? '<button type="button" class="btn primary" data-act="sync">' + T("Sync now", "همگام‌سازی") + '</button>'
           : '<button type="button" class="btn primary" data-act="renew">' + T("Reconnect to sync", "اتصالِ دوباره برای همگام‌سازی") + '</button>') +
         '<button type="button" class="btn" data-act="signout">' + T("Sign out", "خروج") + '</button></div>'
-      : '<p>' + T("Sign in to keep your reading progress, highlights and notes, review deck, reading settings and AI keys in your own Google Drive, " +
-        "so they follow you to any device. Without signing in, everything still works, but stays in this browser only.",
-        "وارد شوید تا پیشرفتِ خواندن، نشانه‌گذاری‌ها و یادداشت‌ها، دستهٔ مرور، تنظیماتِ خواندن و کلیدهای هوش مصنوعی در گوگل‌درایوِ خودتان نگه داشته شوند " +
-        "و در هر دستگاهی همراهتان باشند. بی‌ورود هم همه‌چیز کار می‌کند، ولی فقط در همین مرورگر می‌ماند.") + "</p>" +
-        '<button type="button" class="gbtn" data-act="signin"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.1C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>' + T("Sign in with Google", "ورود با حساب گوگل") + '</button>' +
-        '<p class="acc-fine">' + T("Google asks for permission to see your name and email, and to use a private app folder in your Drive. " +
-        "The site can't see any of your other files, and there is no server of ours in between.",
-        "گوگل اجازه می‌خواهد نام و ایمیلتان را ببیند و از پوشه‌ای خصوصی در درایوتان استفاده کند. " +
-        "این سایت هیچ‌یک از دیگر پرونده‌هایتان را نمی‌بیند و هیچ سروری از ما در این میان نیست.") +
-        ' <a href="' + HOME + 'privacy.html">' + T("Privacy policy", "سیاستِ حریم خصوصی") + '</a> · <a href="' + HOME + 'terms.html">' +
-        T("Terms of service", "شرایطِ استفاده") + "</a></p>";
-    host.querySelector("[data-slot=signin]").innerHTML = card;
+      : '<button type="button" class="gbtn" data-act="signin"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.1C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>' + T("Continue with Google", "ادامه با گوگل") + '</button>';
+    host.querySelector("[data-slot=signin]").innerHTML = passkey && !u ? "" : card;
     host.querySelector("[data-slot=study]").innerHTML =
       '<a class="acc-tile" href="' + HOME + 'notes/"><b>' + N(c.hl) + "</b><span>" + T("highlights and notes", "نشانه‌گذاری و یادداشت") + "</span><em>" + T("Open your notebook →", "باز کردنِ دفترچه ←") + "</em></a>" +
       '<a class="acc-tile" href="' + HOME + 'review/"><b>' + N(c.due) + "</b><span>" + T("questions due for review", "پرسشِ آمادهٔ مرور") + "</span><em>" + N(c.deck) + T(" in your deck →", " در دستهٔ شما ←") + "</em></a>" +
@@ -297,6 +299,6 @@
       location.reload();
     }
   });
-  ["epis:account", "epis:notes", "epis:review", "epis:synced"].forEach(function (ev) { document.addEventListener(ev, render); });
+  ["epis:account", "epis:passkey", "epis:notes", "epis:review", "epis:synced"].forEach(function (ev) { document.addEventListener(ev, render); });
   render();
 })();

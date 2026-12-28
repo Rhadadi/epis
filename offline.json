@@ -68,6 +68,7 @@
 "manifest.webmanifest",
 "fa/manifest.webmanifest",
 "assets/icon-192.png",
+"assets/auth.css",
 "assets/pwa.css",
 "assets/pwa.js",
 "assets/pwa-db.js",
