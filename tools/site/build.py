@@ -2957,9 +2957,11 @@ def build_account(art):
             f'<div class="acc-tiles" data-slot="study"></div></section>'
             f'<section class="acc-card" id="ai"><span class="kicker">{L("Study companion", "همراهِ مطالعه")}</span><h2>{L("AI assistant", "دستیار هوشمند")}</h2>'
             + L(f'<p>On every chapter and concept page, the {icon("ai")} button (or the <b>Explain</b> button that appears when you select text) '
-                f'opens a companion that has read the page. It can explain, quiz you, question you Socratically, or argue the other side.</p>',
+                f'opens a small box you can move anywhere. The companion in it has read the page. It can explain, quiz you, question you Socratically, or argue the other side: '
+                f'choose behind the {icon("ai")} in the box.</p>',
                 f'<p>در هر فصل و صفحهٔ مفهوم، دکمهٔ {icon("ai")} (یا دکمهٔ <b>توضیح</b> که هنگامِ انتخابِ متن ظاهر می‌شود) '
-                f'همراهی را باز می‌کند که صفحه را خوانده است. می‌تواند توضیح دهد، از شما آزمون بگیرد، به شیوهٔ سقراطی پرسش کند، یا از طرفِ مقابل دفاع کند.</p>')
+                f'کادرِ کوچکی را باز می‌کند که می‌توانید هر جا خواستید بگذارید. همراهی که در آن است صفحه را خوانده است. می‌تواند توضیح دهد، از شما آزمون بگیرد، به شیوهٔ سقراطی پرسش کند، '
+                f'یا از طرفِ مقابل دفاع کند: با زدنِ {icon("ai")} درونِ کادر انتخاب کنید.</p>')
             + f'<div id="ai-settings"></div></section>'
             f'<section class="acc-card"><span class="kicker">{L("Your data", "داده‌های شما")}</span><h2>{L("Export or delete", "برون‌بری یا حذف")}</h2>'
             + L('<p>Everything is stored in this browser and, when you are signed in, in a private app folder in your Google Drive that only this site can open. '
