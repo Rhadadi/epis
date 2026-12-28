@@ -1787,7 +1787,7 @@
       "chapter": 3,
       "chapterTitle": "منطق و کالبدشناسیِ استدلال",
       "url": "fa/guide/03-logic-and-arguments.html#validity-and-soundness",
-      "minutes": 3,
+      "minutes": 4,
       "deep": {
         "url": "fa/deeper/03-logic-and-arguments/validity-and-soundness.html",
         "minutes": 13,
@@ -1801,7 +1801,7 @@
       "chapter": 3,
       "chapterTitle": "منطق و کالبدشناسیِ استدلال",
       "url": "fa/guide/03-logic-and-arguments.html#strength-and-cogency",
-      "minutes": 3,
+      "minutes": 4,
       "deep": {
         "url": "fa/deeper/03-logic-and-arguments/strength-and-cogency.html",
         "minutes": 4,
@@ -1815,7 +1815,7 @@
       "chapter": 3,
       "chapterTitle": "منطق و کالبدشناسیِ استدلال",
       "url": "fa/guide/03-logic-and-arguments.html#propositional-logic",
-      "minutes": 6,
+      "minutes": 7,
       "deep": {
         "url": "fa/deeper/03-logic-and-arguments/propositional-logic.html",
         "minutes": 4,
@@ -1899,7 +1899,7 @@
       "chapter": 3,
       "chapterTitle": "منطق و کالبدشناسیِ استدلال",
       "url": "fa/guide/03-logic-and-arguments.html#paradoxes-as-stress-tests",
-      "minutes": 2,
+      "minutes": 3,
       "deep": {
         "url": "fa/deeper/03-logic-and-arguments/paradoxes-as-stress-tests.html",
         "minutes": 4,
@@ -1913,7 +1913,7 @@
       "chapter": 3,
       "chapterTitle": "منطق و کالبدشناسیِ استدلال",
       "url": "fa/guide/03-logic-and-arguments.html#reconstructing-real-arguments",
-      "minutes": 8,
+      "minutes": 10,
       "deep": {
         "url": "fa/deeper/03-logic-and-arguments/reconstructing-real-arguments.html",
         "minutes": 4,
@@ -1955,7 +1955,7 @@
       "chapter": 3,
       "chapterTitle": "منطق و کالبدشناسیِ استدلال",
       "url": "fa/guide/03-logic-and-arguments.html#check-your-understanding",
-      "minutes": 5,
+      "minutes": 6,
       "language": "fa"
     },
     "03/further-reading": {
