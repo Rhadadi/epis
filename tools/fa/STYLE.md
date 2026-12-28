@@ -73,7 +73,9 @@ One caution where a reader could really be misled is enough. A chapter full of c
 1. Revise the text (rules 1–4 and 7), keeping headings, links, tables and quiz as they are.
 2. Write the same changes into `guide/fa/audio/narration/NN-*.txt`, then run `guide/fa/audio/tools/check_narration.py NN`.
 3. Add the English names (rule 5) and run `tools/fa/check.py NN`.
-4. Record it with `eleven_narrate.py --edition v2` (`--patch NN` re-records only what changed) and listen to the marked words.
+4. Record it and listen to the marked words: with Google's voices (`google_narrate.py`, on GitHub through
+   `guide/fa/audio/google/request.json`; about a tenth of the price), or with `eleven_narrate.py --edition v2` (`--patch NN`
+   re-records only what changed).
 5. Publish text and recording together: the narrated chapters are locked by `tools/site/frozen.py` (`--update` after a change the
    owner asked for). If the text goes first, list the chapter in `OLDER_RECORDING` in `tools/site/build.py`: its page then says that
    the recording reads the earlier text.

@@ -1,0 +1,40 @@
+name: Narrate with Google voices
+
+# Makes voice samples or a chapter's narration with Google's Gemini TTS (guide/fa/audio/tools/google_narrate.py).
+# Runs when guide/fa/audio/google/request.json changes. The key is the repository secret GEMINI_API_KEY.
+# The results go to the branch google-narration, in a folder named after the request's id; nothing here changes the site.
+on:
+  push:
+    paths:
+      - guide/fa/audio/google/request.json
+
+permissions:
+  contents: write
+
+concurrency:
+  group: narrate-google
+  cancel-in-progress: false
+
+jobs:
+  narrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            guide/fa/audio/tools
+            guide/fa/audio/narration
+            guide/fa/audio/google
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests numpy
+      - run: command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg)
+      - name: Make the samples, or send the chapter to Google
+        run: bash guide/fa/audio/google/run.sh start
+      - name: Collect the chapter from Google (up to 5 hours)
+        run: bash guide/fa/audio/google/run.sh collect

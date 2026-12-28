@@ -2560,7 +2560,7 @@ def fa_engines():
 
 def fa_engines_phrase():
     """«ElevenLabs با دو راوی برای فصلِ ۱؛ مدلِ گویا بزرگ برای فصل‌های ۲ و ۳»."""
-    names = {"ElevenLabs": "ElevenLabs با دو راوی", "Gooya": "مدلِ فارسیِ «گویا بزرگ»"}
+    names = {"ElevenLabs": "ElevenLabs با دو راوی", "Google": "صداهای Gemini از گوگل", "Gooya": "مدلِ فارسیِ «گویا بزرگ»"}
     engines = fa_engines()
     if len(engines) == 1:
         return names.get(next(iter(engines)), next(iter(engines)))
@@ -2591,6 +2591,9 @@ def fa_voices_credit():
                     'با همان عنوان‌ها، نقل‌قول‌ها و اصطلاح‌ها. ')
         if all(sync[n].get("heading_pauses") for n in eleven):
             out += 'پس از هر عنوان مکثی در صدا گذاشته شده است، تا عنوان به جملهٔ بعد نچسبد. '
+    if engines.get("Google"):
+        out += (f'روایتِ فارسیِ {fa_chapters_phrase(engines["Google"])} را صداهای ساختگیِ '
+                '<a href="https://ai.google.dev/gemini-api/docs/speech-generation">Gemini از گوگل</a> خوانده‌اند. ')
     if gooya:
         out += ((f"روایتِ فارسیِ {fa_chapters_phrase(gooya)} را " if eleven else "نسخهٔ صوتیِ فارسی را ") + FA_GOOYA_CREDIT)
     return out
@@ -3787,6 +3790,12 @@ def narration_credit(sync):
                 "نقل‌قول‌ها و پرسش‌های آزمونک را می‌خواند، و در گفت‌وگوها نقشِ «ب» را دارد.",
                 ["صدای ساختگیِ مردانه (ElevenLabs)", "صدای ساختگیِ زنانه (ElevenLabs)"],
                 "روایت: صداهای ساختگیِ ElevenLabs.")
+    if n.get("engine") == "Google":
+        two = len(set((n.get("voices") or {}).values())) > 1
+        return ("روایت با " + ("دو صدای ساختگیِ" if two else "صدای ساختگیِ") + " Gemini از گوگل"
+                + ("؛ صدای دوم یک‌درمیان بخش‌ها را می‌خواند، و نقل‌قول‌ها و پرسش‌های آزمونک را." if two else "."),
+                [f"صدای ساختگیِ {v} (Google Gemini)" for v in dict.fromkeys((n.get("voices") or {}).values())],
+                "روایت: صداهای ساختگیِ Gemini از گوگل.")
     return ("روایت با صدایی ساختگی، با مدلِ متن‌به‌گفتارِ فارسیِ «گویا بزرگ ۱٫۵» (Chatterbox، آموزش‌دیده برای فارسی).",
             ["صدای ساختگی (گویا بزرگ ۱٫۵)"],
             "روایت: مدلِ «گویا بزرگ ۱٫۵»، مجوزِ CC BY-NC 4.0 (فقط استفادهٔ غیرتجاری).")
