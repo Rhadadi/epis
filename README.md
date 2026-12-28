@@ -37,6 +37,10 @@ Other features:
   **Explain**. With your own Claude or ChatGPT key it answers on the page; without one it prepares the
   question for the free ChatGPT or Claude website (or uses a free endpoint, see `tools/free-chat-worker/`)
 - Responsive layout for desktop, tablet and phone
+- [Install and device tools](https://epis.duckdns.org/app/) (also in Persian at `/fa/app/`): Home Screen installation,
+  offline reading, passkey sign-in and study sync, optional daily push reminders with review badges, and a device-only
+  notebook for photos, voice recordings and optional approximate location. Device permissions are requested on use.
+  iPhone/iPad push and badges require a supported installed Home Screen app and notification permission.
 - Keyboard-friendly controls and reduced-motion support
 - Self-hosted fonts and no third-party requests, so the site also works offline
 
@@ -84,3 +88,7 @@ tools/site/                           the generator and the artwork scripts
 
 After editing the guide, the concept data or the artwork list, rebuild the pages
 with `python3 tools/site/build.py`; see [`tools/site/README.md`](tools/site/README.md).
+
+The optional passkey/reminder service is deployed separately on the home server. Its setup, storage,
+tests and rollback instructions are in [`tools/pwa-server/README.md`](tools/pwa-server/README.md).
+Google Drive sync continues to talk directly to Google; the passkey service is a separate opt-in account.

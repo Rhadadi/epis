@@ -10,16 +10,26 @@
 
 const CACHE = "epis-v1";
 const AUDIO = "epis-audio-v1";
+const CORE = "epis-core-v2";
 const BASE = new URL("./", self.location).href;
 
-self.addEventListener("install", () => self.skipWaiting());
+self.addEventListener("install", event => event.waitUntil((async () => {
+  const list = await (await fetch(BASE + "precache.json", {cache:"no-store"})).json();
+  const cache = await caches.open(CORE);
+  await Promise.all(list.map(async path => {
+    const response = await fetch(BASE + path, {cache:"reload"});
+    if (!response.ok) throw new Error("App shell unavailable");
+    await cache.put(BASE + path, response);
+  }));
+  await self.skipWaiting();
+})()));
 self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim()));
 
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
-  if (!url.href.startsWith(BASE)) return;
+  if (!url.href.startsWith(BASE) || /\/(?:api|epis-api)\//.test(url.pathname)) return;
   if (/\.mp3$/i.test(url.pathname)) { event.respondWith(audio(req, url)); return; }
   if (req.headers.has("range") || /\.epub$/i.test(url.pathname)) return;
   if (/\.(jpe?g|png|webp|svg|woff2)$/i.test(url.pathname)) event.respondWith(cacheFirst(req, url));
@@ -54,19 +64,15 @@ async function networkFirst(req) {
   const cache = await caches.open(CACHE);
   try {
     const res = await fetch(req);
-    if (res.ok && res.type === "basic") cache.put(req, res.clone());
+    if (res.ok && res.type === "basic") { try { await cache.put(req, res.clone()); } catch (_) { /* a full cache must not break online reading */ } }
     return res;
   } catch (err) {
-    const hit = await cache.match(req, { ignoreSearch: true });
+    const hit = await cache.match(req, { ignoreSearch: true }) || await (await caches.open(CORE)).match(req, { ignoreSearch:true });
     if (hit) return hit;
     if (req.mode === "navigate") {
-      return new Response(
-        '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
-        '<title>Offline</title><body style="font:18px/1.6 Georgia,serif;max-width:32rem;margin:15vh auto;padding:0 20px;color:#1B2730;background:#F6F3EC">' +
-        "<h1>You are offline</h1><p>This page hasn't been saved on this device yet. Open the reading settings (Aa) " +
-        "and choose <b>Save the whole guide for offline reading</b> next time you are online.</p>" +
-        '<p><a href="' + BASE + '">Go to the start page</a></p></body>',
-        { status: 503, headers: { "Content-Type": "text/html; charset=utf-8" } });
+      const fa = new URL(req.url).pathname.includes("/fa/");
+      const page = fa ? "fa/offline.html" : "offline.html";
+      return await (await caches.open(CORE)).match(BASE + page) || new Response("Offline", {status:503});
     }
     throw err;
   }
@@ -74,11 +80,11 @@ async function networkFirst(req) {
 
 async function cacheFirst(req, url) {
   const cache = await caches.open(CACHE);
-  const hit = await cache.match(req);
+  const hit = await cache.match(req) || await (await caches.open(CORE)).match(req, {ignoreSearch:true});
   if (hit) return hit;
   try {
     const res = await fetch(req);
-    if (res.ok && res.type === "basic") cache.put(req, res.clone());
+    if (res.ok && res.type === "basic") { try { await cache.put(req, res.clone()); } catch (_) { /* a full cache must not break online reading */ } }
     return res;
   } catch (err) {
     // Artwork comes in several widths; offline, any saved width will do.
@@ -95,28 +101,71 @@ async function cacheFirst(req, url) {
 
 self.addEventListener("message", (event) => {
   if (event.data && event.data.type === "save-offline" && event.ports[0]) event.waitUntil(saveAll(event.ports[0]));
+  if (event.data && event.data.type === "cache-page") {
+    let url;
+    try { url=new URL(event.data.url); } catch (_) { return; }
+    if (!url.href.startsWith(BASE) || !/\/$|\.html$/.test(url.pathname)) return;
+    event.waitUntil((async () => {
+      try { const res=await fetch(url.href); if (res.ok && res.type === "basic") await (await caches.open(CACHE)).put(url.href,res); } catch (_) {}
+    })());
+  }
 });
 
 async function saveAll(port) {
   try {
-    const list = await (await fetch(BASE + "offline.json", { cache: "no-store" })).json();
-    const cache = await caches.open(CACHE);
-    const queue = list.slice();
-    let n = 0;
+    const response = await fetch(BASE + "offline.json", {cache:"no-store"});
+    if (!response.ok) throw new Error("Offline list unavailable");
+    const list = await response.json();
+    const cache = await caches.open(CACHE), queue = list.slice();
+    let n = 0, failed = 0;
     const worker = async () => {
       while (queue.length) {
-        const path = queue.shift();
+        const path = queue.shift(), url = new URL(path, BASE);
+        if (!url.href.startsWith(BASE) || /\.(mp3|mp4|wav|m4a)$/i.test(url.pathname)) { failed++; continue; }
         try {
-          const res = await fetch(BASE + path, { cache: "no-cache" });
-          if (res.ok) await cache.put(BASE + path, res);
-        } catch (e) { /* skip this one */ }
-        n += 1;
-        if (n % 8 === 0 || n === list.length) port.postMessage({ n, of: list.length });
+          const res = await fetch(url.href, {cache:"no-cache"});
+          if (!res.ok) throw new Error("Download failed");
+          await cache.put(url.href, res);
+        } catch (_) { failed++; }
+        n++;
+        if (n % 8 === 0 || n === list.length) port.postMessage({n,of:list.length,failed});
       }
     };
-    await Promise.all([worker(), worker(), worker(), worker()]);
-    port.postMessage({ done: true });
-  } catch (err) {
-    port.postMessage({ error: String(err) });
-  }
+    await Promise.all([worker(),worker(),worker(),worker()]);
+    if (failed) port.postMessage({error:"Some files were not saved. Retry when connected.",failed});
+    else port.postMessage({done:true,n,of:list.length});
+  } catch (_) { port.postMessage({error:"Could not save the offline copy. Check connection and storage."}); }
 }
+
+function notificationURL(value) {
+  try {
+    const url = new URL(value || "review/", BASE);
+    return url.href.startsWith(BASE) && url.origin === new URL(BASE).origin ? url.href : BASE;
+  } catch (_) { return BASE; }
+}
+self.addEventListener("push", event => {
+  event.waitUntil((async () => {
+    let data = {};
+    try { data = event.data ? event.data.json() : {}; } catch (_) { /* show a safe default */ }
+    const count = Number.isInteger(data.badge) && data.badge > 0 ? Math.min(data.badge,9999) : 0;
+    await self.registration.showNotification(String(data.title || "Mastering Epistemology").slice(0,120), {
+      body:String(data.body || "Your study reminder is ready.").slice(0,300),
+      icon:BASE + "assets/icon-192.png", badge:BASE + "assets/icon-192.png",
+      tag:"epis-study", data:{url:notificationURL(data.url)}
+    });
+    try {
+      if (count && self.navigator.setAppBadge) await self.navigator.setAppBadge(count);
+      else if (self.navigator.clearAppBadge) await self.navigator.clearAppBadge();
+    } catch (_) { /* notification delivery is independent of badge support */ }
+  })());
+});
+self.addEventListener("notificationclick", event => {
+  event.notification.close();
+  event.waitUntil((async () => {
+    const url = notificationURL(event.notification.data && event.notification.data.url);
+    const tabs = await self.clients.matchAll({type:"window",includeUncontrolled:true});
+    const tab = tabs.find(client => client.url.startsWith(BASE));
+    if (tab) { await tab.navigate(url); await tab.focus(); }
+    else await self.clients.openWindow(url);
+  })());
+});

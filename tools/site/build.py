@@ -43,6 +43,7 @@ from pathlib import Path
 from markdown_it import MarkdownIt
 from PIL import Image
 from reading_path import build_catalogue as build_reading_catalogue, page_body as reading_path_body
+import pwa as pwa_pages
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "kids"))
 import site_kids  # noqa: E402  the children's section (tools/kids/)
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "play"))
@@ -639,6 +640,7 @@ def shell(*, root, title, desc, body, current="", hero_img=None, extra_head="", 
                  f'<a href="{h}reading-path/">{icon("map")}<span>{L("My reading path", "مسیر مطالعهٔ من")}</span></a>'
                  f'<a href="{h}notes/">{icon("pen")}<span>{L("Notebook", "دفترچه")}</span></a>'
                  f'<a href="{h}review/">{icon("review")}<span>{L("Review questions", "مرور پرسش‌ها")}</span></a>'
+                 f'<a href="{h}app/">{icon("download")}<span>{L("Install and device tools", "نصب و ابزارهای دستگاه")}</span></a>'
                  f'<a href="{h}guide/download.html"{cur("download")}>{icon("download")}<span>{L("Download", "دریافت")}</span></a>'
                  f'<span class="sep"></span>{reader_item}'
                  f'<button id="theme" type="button"><i class="ico" aria-hidden="true"></i><span class="tl">{L("Theme", "پوسته")}</span></button></div></div>')
@@ -654,18 +656,23 @@ def shell(*, root, title, desc, body, current="", hero_img=None, extra_head="", 
 <html{attrs} data-theme="light"{" data-bilingual" if bilingual else ""}>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{esc(full_title)}</title>
 <meta name="description" content="{attr(desc)}">
 <meta name="theme-color" content="#F6F3EC">
 <meta property="og:title" content="{attr(full_title)}">
 <meta property="og:description" content="{attr(desc)}">
 <link rel="icon" href="{root}assets/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="{root}assets/icon-192.png">
-<link rel="manifest" href="{root}manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="192x192" href="{root}assets/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="{L("Epistemology", "معرفت‌شناسی")}">
+<link rel="manifest" href="{root}{"fa/" if LANG == "fa" else ""}manifest.webmanifest">
 {alt_link}
 <link rel="stylesheet" href="{av(root, "fonts/fonts.css")}">
 <link rel="stylesheet" href="{av(root, "site.css")}">
+<link rel="stylesheet" href="{av(root, "pwa.css")}">
 {preload}{extra_head}
 <script>{BOOT}</script>
 </head>
@@ -681,12 +688,16 @@ def shell(*, root, title, desc, body, current="", hero_img=None, extra_head="", 
   {f'<span class="sep"></span>' if alt else ""}{f'<a href="{alt}" data-set-site-lang="{L("fa", "en")}" lang="{L("fa", "en")}">{icon("globe")}<span>{L("فارسی", "English")}</span></a>' if alt else ""}</nav>
 {body}
 {footer(root)}
+<script src="{av(root, "pwa-config.js")}" defer></script>
+<script src="{av(root, "pwa-core.js")}" defer></script>
+<script src="{av(root, "pwa-db.js")}" defer></script>
 <script src="{av(root, "site.js")}" defer></script>
 <script src="{av(root, "notes.js")}" defer></script>
 <script src="{av(root, "learn.js")}" defer></script>
 <script src="{av(root, "ai-config.js")}" defer></script>
 <script src="{av(root, "account.js")}" defer></script>
 <script src="{av(root, "ai.js")}" defer></script>
+<script src="{av(root, "pwa.js")}" defer></script>
 {extra_scripts}
 </body>
 </html>
@@ -774,15 +785,19 @@ def safe_shell(*, section, root, title, desc, body, current="", extra_head="", a
 <html{attrs} data-theme="light" data-games>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="{csp}">
 <meta name="referrer" content="no-referrer">
 <title>{esc(full_title)}</title>
 <meta name="description" content="{attr(desc)}">
 <meta name="theme-color" content="#111111">
 <link rel="icon" href="{root}assets/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="{root}assets/icon-192.png">
-<link rel="manifest" href="{root}manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="192x192" href="{root}assets/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="{L("Epistemology", "معرفت‌شناسی")}">
+<link rel="manifest" href="{root}{"fa/" if LANG == "fa" else ""}manifest.webmanifest">
 {alt_link}
 <link rel="stylesheet" href="{av(root, "fonts/fonts.css")}">
 <link rel="stylesheet" href="{av(root, "site.css")}">
@@ -2061,10 +2076,10 @@ def about_site(root):
         (L("Optional Google sign-in", "ورودِ اختیاری با حساب گوگل"),
          L("Sign in with Google to keep your progress, notes, review deck and settings in sync across your devices. The site uses your name, "
            "email and picture only to show who is signed in, and saves your study data in a private app folder in your own Google Drive; "
-           "it cannot see your other files. There is no server of ours, no ads and no tracking.",
+           "it cannot see your other files. Google Drive sync talks to Google directly. Passkey sync is a separate option. There are no ads or trackers.",
            "با حساب گوگل وارد شوید تا پیشرفت، یادداشت‌ها، دستهٔ مرور و تنظیماتتان در همهٔ دستگاه‌هایتان هماهنگ بماند. سایت نام، ایمیل و "
            "تصویرتان را فقط برای نشان دادنِ حسابِ واردشده به کار می‌برد و داده‌های مطالعه را در پوشه‌ای خصوصی در گوگل‌درایوِ خودتان ذخیره "
-           "می‌کند؛ پرونده‌های دیگرتان را نمی‌بیند. هیچ سروری از ما، هیچ تبلیغ و هیچ ردیابی‌ای در کار نیست.")),
+           "می‌کند؛ پرونده‌های دیگرتان را نمی‌بیند. این همگام‌سازی مستقیم با گوگل است. حسابِ کلیدِ عبور گزینه‌ای جداست. تبلیغ یا ردیابی در کار نیست.")),
     ]
     cards = "".join(f'<div class="about-item"><h3>{t}</h3><p>{p}</p></div>' for t, p in items)
     links = (f'<p class="about-links"><a href="{h}privacy.html">{L("Privacy policy", "سیاستِ حریم خصوصی")}</a>'
@@ -2282,7 +2297,7 @@ def legal_page(art, root, kicker, title, sections, rel):
     head = hero(art, "ch18", root, kicker=kicker, title=title, cls="band")
     toc = "".join(f'<li><a href="#s{i}">{h}</a></li>' for i, (h, _) in enumerate(sections, 1))
     body = "".join(f'<h2 id="s{i}">{h}</h2>{html_}' for i, (h, html_) in enumerate(sections, 1))
-    policy_date = ("7 October 2026", "۷ اکتبر ۲۰۲۶ (۱۵ مهر ۱۴۰۵)") if rel == "privacy.html" else POLICY_DATE
+    policy_date = ("28 December 2026", "۲۸ دسامبر ۲۰۲۶ (۷ دی ۱۴۰۵)") if rel == "privacy.html" else POLICY_DATE
     date = L(f"Last updated: {policy_date[0]}", f"آخرین به‌روزرسانی: {policy_date[1]}")
     note = ("" if LANG == "en" else
             f'<p class="note">این ترجمهٔ فارسیِ متنِ انگلیسی است؛ اگر میانِ دو متن اختلافی باشد، <a href="../{rel}" lang="en">متنِ انگلیسی</a> '
@@ -2299,11 +2314,11 @@ def build_privacy(art):
         (L("Who we are", "ما که هستیم"),
          L(f"<p><b>{SITE}</b> (<a href=\"{LIVE}\">{LIVE}</a>, in English and Persian) is a free, open-source guide to epistemology and critical "
            f"thinking: sixteen chapters, a concept map, an audio edition, and optional study tools. It is a static website hosted on GitHub Pages. "
-           f"We run no server of our own, and we (the site's author) never receive your personal data. The source code is public on "
+           f"Reading needs no account. Optional passkey sync and push reminders use our study server; the data involved is described below. The source code is public on "
            f"<a href=\"{REPO}\">GitHub</a>, so you can check everything this page says.</p>",
            f"<p><b>{SITE_FA}</b> (<a href=\"{LIVE}fa/\">{LIVE}fa/</a>، به فارسی و انگلیسی) راهنمایی رایگان و متن‌باز دربارهٔ معرفت‌شناسی و تفکرِ نقادانه است: "
            f"شانزده فصل، نقشهٔ مفاهیم، نسخهٔ صوتی و ابزارهای اختیاریِ مطالعه. این سایتی ایستا است که روی GitHub Pages میزبانی می‌شود. "
-           f"ما هیچ سروری نداریم و ما (نویسندهٔ سایت) هرگز داده‌های شخصیِ شما را دریافت نمی‌کنیم. کدِ منبع در "
+           f"خواندن به حساب نیاز ندارد. همگام‌سازی با کلیدِ عبور و یادآوریِ اختیاری از سرورِ مطالعهٔ ما استفاده می‌کنند؛ داده‌های مربوط در ادامه توضیح داده شده‌اند. کدِ منبع در "
            f"<a href=\"{REPO}\">گیت‌هاب</a> عمومی است، پس می‌توانید درستیِ همهٔ آنچه در این صفحه آمده را خودتان وارسی کنید.</p>")),
         (L("In short", "به‌طورِ خلاصه"),
          L("<ul><li>You can use the whole site without an account.</li>"
@@ -2317,7 +2332,7 @@ def build_privacy(art):
            "می‌تواند بازش کند. این داده‌ها نه برای ما فرستاده می‌شوند و نه برای کسِ دیگری.</li>"
            "<li>ما داده‌های شخصی را نمی‌فروشیم، اجاره نمی‌دهیم، با کسی در میان نمی‌گذاریم و برای تبلیغ به کار نمی‌بریم.</li></ul>")),
         (L("What stays in your browser", "آنچه در مرورگرِ شما می‌ماند"),
-         L("<p>So that you can pick up where you left off, the site stores these in your browser's local storage: your reading progress, "
+         L("<p>So that you can pick up where you left off, the site stores these in your browser's local storage and local database: your reading progress, "
            "highlights and notes, your review deck, your reading and theme settings, your AI study companion settings and chats, and, if you choose "
            "to save them, chapters and audio for offline use. This data stays on your device. You can remove it at any time by clearing this "
            "site's data in your browser settings.</p>"
@@ -2329,6 +2344,14 @@ def build_privacy(art):
            "تنظیماتِ مرورگر، حذف می‌شوند.</p>"
            "<p>پرسش‌نامهٔ مسیرِ مطالعه نیز پرسش، پاسخ‌ها، مسیر و گام‌های تکمیل‌شده را در همین مرورگر نگه می‌دارد. این داده‌ها با گوگل‌درایو "
            "همگام نمی‌شوند. برای حذفشان، در صفحهٔ مسیرِ مطالعه «Forget this path» را بزنید.</p>")),
+        (L("Passkey accounts and reminders (optional)", "حساب با کلیدِ عبور و یادآوری (اختیاری)"),
+         L("<p>Creating a passkey account sends your chosen name, a public passkey credential and study data (notes, progress, review schedule and reading preferences) to our study server. The server merges those study records across devices signed in to that account. It does not receive your face, fingerprint, device passcode, private passkey, Google token or AI keys. Authentication sessions last up to 30 days; signing out revokes the current session when connected.</p>"
+           "<p>If you enable reminders, the server also stores this device’s push subscription, chosen reminder hour, time zone and language. Push messages go through your browser or operating system’s push provider. Reminders are opt-in and can be disabled in Install and device tools. That page also lets you delete the passkey account and its study data and subscriptions from the server. Passkey accounts are separate from Google Drive sync. No study data is sold or used for advertising.</p>",
+           "<p>ساختنِ حساب با کلیدِ عبور، نامِ انتخابی، کلیدِ عمومیِ عبور و داده‌های مطالعه (یادداشت‌ها، پیشرفت، برنامهٔ مرور و تنظیماتِ خواندن) را به سرورِ مطالعهٔ ما می‌فرستد. سرور این داده‌ها را میانِ دستگاه‌های واردشده به همان حساب ادغام می‌کند. تصویرِ چهره، اثرِ انگشت، رمزِ دستگاه، کلیدِ خصوصیِ عبور، توکنِ گوگل یا کلیدهای هوش مصنوعی دریافت نمی‌شوند. نشستِ ورود حداکثر ۳۰ روز معتبر است؛ خروج در حالتِ متصل نشستِ جاری را باطل می‌کند.</p>"
+           "<p>اگر یادآوری را فعال کنید، سرور اشتراکِ اعلانِ این دستگاه، ساعتِ انتخابی، منطقهٔ زمانی و زبان را نیز نگه می‌دارد. پیام‌ها از سرویسِ اعلانِ مرورگر یا سیستم‌عامل عبور می‌کنند. یادآوری اختیاری است و از «نصب و ابزارهای دستگاه» خاموش می‌شود. از همان صفحه می‌توانید حساب، داده‌های مطالعه و اشتراک‌های اعلانِ آن را از سرور حذف کنید. حسابِ کلیدِ عبور از گوگل‌درایو جداست. داده‌های مطالعه فروخته نمی‌شوند و برای تبلیغ به کار نمی‌روند.</p>")),
+        (L("Camera, microphone and location", "دوربین، میکروفن و موقعیت"),
+         L("<p>The device notebook uses the camera or a selected photo, microphone recording and optional approximate location only when you request them. Photos, recordings and location remain in this device’s local database and are excluded from both study-sync services. You can delete each device note with its attachments. Browser or device storage can be cleared or evicted, so keep your own copies of important attachments. The app does not track your location in the background.</p>",
+           "<p>دفترچهٔ دستگاه فقط به درخواستِ شما از دوربین یا عکسِ انتخاب‌شده، ضبطِ میکروفن و موقعیتِ تقریبی استفاده می‌کند. عکس، ضبط و موقعیت در پایگاهِ دادهٔ محلیِ همین دستگاه می‌مانند و با هیچ‌یک از دو سرویسِ مطالعه همگام نمی‌شوند. هر یادداشت را با پیوست‌هایش می‌توانید حذف کنید. حافظهٔ مرورگر یا دستگاه ممکن است پاک یا تخلیه شود؛ از پیوست‌های مهم نسخهٔ جداگانه نگه دارید. برنامه موقعیتتان را در پس‌زمینه دنبال نمی‌کند.</p>")),
         (L("Google sign-in (optional)", "ورود با حساب گوگل (اختیاری)"),
          L(f"<p>Signing in (on {signin}) lets your study data follow you to other browsers and devices. Sign-in uses Google's OAuth 2.0 in your "
            "browser and asks for these permissions:</p><ul>"
@@ -2950,7 +2973,8 @@ def build_account(art):
     head = hero(art, "ch01", root, kicker=L("My study", "مطالعهٔ من"), title=L("Your progress, notes and AI companion", "پیشرفت، یادداشت‌ها و همراهِ هوشمندِ شما"), cls="band",
                 lede=L("Sign in with Google to carry everything between your devices, and to use your own Claude or ChatGPT key with the study companion.",
                        "با حساب گوگل وارد شوید تا همه‌چیز میان دستگاه‌هایتان جابه‌جا شود، و بتوانید کلیدِ Claude یا ChatGPT خودتان را برای همراهِ مطالعه به کار ببرید."))
-    return (f'{head}<main id="main" class="wrap account-page"><div id="account">'
+    return (f'{head}<main id="main" class="wrap account-page"><section class="acc-card"><h2>{L("Passkeys and the installed app", "کلیدِ عبور و نسخهٔ نصب‌شده")}</h2>'
+            f'<p><a href="../app/">{L("Use a passkey, set reminders, or keep device notes", "ورود با کلیدِ عبور، تنظیمِ یادآوری یا نگه‌داشتنِ یادداشتِ دستگاه")}</a></p></section><div id="account">'
             f'<div data-slot="error"></div>'
             f'<section class="acc-card"><span class="kicker">{L("Account", "حساب")}</span><h2>{L("Sign in", "ورود")}</h2><div data-slot="signin"></div></section>'
             f'<section class="acc-card"><span class="kicker">{L("Your study", "مطالعهٔ شما")}</span><h2>{L("Where you are", "کجا هستید")}</h2><div id="resume"></div>'
@@ -2963,9 +2987,9 @@ def build_account(art):
             + f'<div id="ai-settings"></div></section>'
             f'<section class="acc-card"><span class="kicker">{L("Your data", "داده‌های شما")}</span><h2>{L("Export or delete", "برون‌بری یا حذف")}</h2>'
             + L('<p>Everything is stored in this browser and, when you are signed in, in a private app folder in your Google Drive that only this site can open. '
-                'There is no server of ours.</p>',
+                'Google Drive sync talks to Google directly; optional passkey sync uses our study server.</p>',
                 '<p>همه‌چیز در همین مرورگر ذخیره می‌شود و، وقتی وارد شده باشید، در پوشه‌ای خصوصی در گوگل‌درایوِ شما که فقط این سایت می‌تواند بازش کند. '
-                'ما هیچ سروری نداریم.</p>')
+                'همگام‌سازیِ گوگل‌درایو مستقیم با گوگل است؛ همگام‌سازیِ اختیاری با کلیدِ عبور از سرورِ مطالعهٔ ما استفاده می‌کند.</p>')
             + f'<div class="acc-actions"><button type="button" class="btn" data-act="export">{icon("download")} {L("Download everything (.json)", "دریافتِ همه‌چیز (.json)")}</button>'
             f'<button type="button" class="btn" data-act="wipe">{L("Delete from this browser", "حذف از این مرورگر")}</button></div></section>'
             f'</div></main>')
@@ -2986,7 +3010,9 @@ def build_review(art):
 
 MANIFEST = {
     "name": SITE, "short_name": "Epistemology", "description": "A complete guide to knowledge, evidence, and critical thinking.",
-    "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#F6F3EC", "theme_color": "#0A1620",
+    "id": "./", "lang": "en", "dir": "ltr", "start_url": "./?source=pwa", "scope": "./", "display": "standalone",
+    "categories": ["education", "books"], "prefer_related_applications": False,
+    "shortcuts": [{"name": "Read the guide", "url": "./guide/"}, {"name": "Review questions", "url": "./review/"}, {"name": "Notebook", "url": "./notes/"}], "background_color": "#F6F3EC", "theme_color": "#0A1620",
     "icons": [{"src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png"},
               {"src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png"},
               {"src": "assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}],
@@ -2996,7 +3022,7 @@ MANIFEST = {
 def build_offline_list():
     """Everything "Save the whole guide for offline reading" fetches, relative to the site root."""
     pages = ["", "index.html", "guide/", "guide/index.html", "concepts/", "credits.html", "guide/audio/", "guide/audio/index.html", "guide/download.html",
-             "guide/audio/about.html", "notes/", "review/", "account/"]
+             "guide/audio/about.html", "notes/", "review/", "account/", "app/", "offline.html"]
     paths = list(pages) + ["fa/" + p for p in pages]
     paths += ["map/", "map/index.html", "fa/map/", "fa/map/index.html", "assets/map.js", "assets/data/map-cards.json", "assets/data/map-cards-fa.json", "assets/data/map-passages.json", "assets/data/map-passages-fa.json", "guide/audio/tracks.js"] + (["guide/fa/audio/tracks.js"] if FA_AUDIO else [])
     paths += ["reading-path/", "reading-path/index.html", "fa/reading-path/", "fa/reading-path/index.html",
@@ -3006,7 +3032,8 @@ def build_offline_list():
               "assets/site.css", "assets/site.js", "assets/notes.js", "assets/learn.js", "assets/ai-config.js", "assets/account.js", "assets/ai.js",
               "assets/data/terms.json", "assets/data/search.json", "assets/data/questions.json",
               "assets/data/terms-fa.json", "assets/data/search-fa.json", "assets/data/questions-fa.json",
-              "assets/favicon.svg", "assets/fonts/fonts.css", "manifest.webmanifest", "assets/icon-192.png"]
+              "assets/favicon.svg", "assets/fonts/fonts.css", "manifest.webmanifest", "fa/manifest.webmanifest", "assets/icon-192.png",
+              "assets/pwa.css", "assets/pwa.js", "assets/pwa-db.js", "assets/pwa-core.js", "assets/pwa-config.js", "assets/vendor/simplewebauthn.js"]
     for base in ("", "fa/"):
         paths += sorted(f"{base}guide/{p.name}" for p in (ROOT / base / "guide").glob("[01][0-9]-*.html"))
         paths += sorted(f"{base}concepts/{p.name}" for p in (ROOT / base / "concepts").glob("*.html"))
@@ -3018,6 +3045,8 @@ def build_offline_list():
     paths += sorted(f"assets/art/{p.name}" for p in ART_DIR.glob("*-640.jpg"))
     paths += sorted(f"assets/art/{p.name}" for p in ART_DIR.glob("*-dot.jpg"))
     paths += sorted(f"assets/art/{p.name}" for p in ART_DIR.glob("*-1200.jpg"))
+    paths += sorted(p.relative_to(ROOT).as_posix() for p in (ASSETS / "fonts").glob("**/*.woff2"))
+    paths += sorted(p.relative_to(ROOT).as_posix() for p in DIAGRAMS.glob("*.svg"))
     return list(dict.fromkeys(paths))
 
 
@@ -4170,6 +4199,16 @@ def build_language(art, md, C, tracks):
          desc=L(f"The terms for using {SITE}.", f"شرایطِ استفاده از {SITE_FA}."), body=build_terms(art), bar="clear")
     page("review/index.html", root=r1, title=L("Review questions", "مرور پرسش‌ها"),
          desc=L("Spaced review of the guide's self-check questions.", "مرورِ فاصله‌دارِ پرسش‌های خودآزماییِ راهنما."), body=build_review(art), current="account", bar="clear")
+    page("app/index.html", root=r1, title=L("Install and device tools", "نصب و ابزارهای دستگاه"),
+         desc=L("Install Epis, read offline, and manage optional passkey sync, reminders and device notes.", "نصب، خواندنِ بی‌اینترنت، همگام‌سازی با کلیدِ عبور، یادآوری و یادداشت‌های دستگاه."),
+         body=pwa_pages.body(L), current="account",
+         extra_scripts=f'<script src="{av(r1, "vendor/simplewebauthn.js")}" defer></script>')
+    page("offline.html", root=r0, title=L("You are offline", "به اینترنت وصل نیستید"),
+         desc=L("Open saved study pages.", "باز کردنِ صفحه‌های ذخیره‌شدهٔ مطالعه."),
+         body=f'<main id="main" class="wrap app-page"><h1>{L("You are offline", "به اینترنت وصل نیستید")}</h1>'
+              f'<p>{L("This page has not been saved on this device. Open a saved page, or save the guide next time you are online.", "این صفحه روی این دستگاه ذخیره نشده است. صفحه‌ای ذخیره‌شده را باز کنید، یا پس از اتصال راهنما را ذخیره کنید.")}</p>'
+              f'<p><a href="{home(r0)}app/">{L("Offline and device tools", "ابزارهای بی‌اینترنت و دستگاه")}</a> · '
+              f'<a href="{home(r0)}guide/">{L("The guide", "راهنما")}</a></p></main>')
     page("account/index.html", root=r1, title=L("My study", "مطالعهٔ من"),
          desc=L("Sign in, sync your notes and progress, and set up the AI study companion.", "ورود، همگام‌سازیِ یادداشت‌ها و پیشرفت، و راه‌اندازیِ همراهِ هوشمندِ مطالعه."),
          body=build_account(art), current="account", bar="clear")
@@ -4187,6 +4226,7 @@ def build_language(art, md, C, tracks):
 
 def main():
     global LANG, FA_AUDIO, FA_TRACKS
+    write(ASSETS / "pwa-core.js", (TOOLS.parent / "pwa-server" / "sync.cjs").read_text(encoding="utf-8"))
     art = Art()
     print("artwork")
     art.derive()
@@ -4213,6 +4253,18 @@ def main():
     (ROOT / ".nojekyll").write_text("", encoding="utf-8")
     print("offline")
     write(ROOT / "manifest.webmanifest", json.dumps(MANIFEST, indent=2) + "\n")
+    fa_manifest = dict(MANIFEST, id="../", name=SITE_FA, short_name="معرفت‌شناسی", lang="fa", dir="rtl", scope="../", start_url="./?source=pwa",
+                       description="راهنمای معرفت، شواهد و تفکر نقادانه.",
+                       icons=[dict(i, src="../" + i["src"]) for i in MANIFEST["icons"]],
+                       shortcuts=[{"name":"خواندنِ راهنما", "url":"./guide/"}, {"name":"مرور پرسش‌ها", "url":"./review/"}])
+    write(ROOT / "fa" / "manifest.webmanifest", json.dumps(fa_manifest, ensure_ascii=False, indent=2) + "\n")
+    core_paths = ["", "fa/", "app/", "fa/app/", "guide/", "fa/guide/", "offline.html", "fa/offline.html",
+                  "manifest.webmanifest", "fa/manifest.webmanifest", "assets/icon-192.png", "assets/icon-512.png",
+                  "assets/fonts/fonts.css", "assets/site.css", "assets/site.js", "assets/notes.js", "assets/learn.js",
+                  "assets/ai-config.js", "assets/ai.js", "assets/account.js", "assets/pwa-config.js", "assets/pwa-core.js",
+                  "assets/pwa-db.js", "assets/pwa.js", "assets/pwa.css", "assets/vendor/simplewebauthn.js"]
+    core_paths += sorted(p.relative_to(ROOT).as_posix() for p in (ASSETS / "fonts").glob("*.woff2"))
+    write(ROOT / "precache.json", json.dumps(core_paths, ensure_ascii=False, indent=2) + "\n")
     write(ROOT / "offline.json", json.dumps(build_offline_list(), indent=0) + "\n")
     done = sum(1 for c in fa_chapters.values() if not c.fallback)
     print(f"done: {len(chapters)} chapters ({done} translated into Persian), {len(pages)} concept pages")

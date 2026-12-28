@@ -1,0 +1,46 @@
+{
+  "name": "تسلط بر معرفت‌شناسی",
+  "short_name": "معرفت‌شناسی",
+  "description": "راهنمای معرفت، شواهد و تفکر نقادانه.",
+  "id": "../",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./?source=pwa",
+  "scope": "../",
+  "display": "standalone",
+  "categories": [
+    "education",
+    "books"
+  ],
+  "prefer_related_applications": false,
+  "shortcuts": [
+    {
+      "name": "خواندنِ راهنما",
+      "url": "./guide/"
+    },
+    {
+      "name": "مرور پرسش‌ها",
+      "url": "./review/"
+    }
+  ],
+  "background_color": "#F6F3EC",
+  "theme_color": "#0A1620",
+  "icons": [
+    {
+      "src": "../assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "../assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "../assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

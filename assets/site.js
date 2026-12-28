@@ -830,16 +830,23 @@
   window.EPIS_LANG.ownFont = ownFont;
   if (FA && OWN_FONTS[doc.dataset.font]) ownFont(doc.dataset.font);
   function applyReader(r) { hold(function () { setReader(r); }); }
-  function setReader(r) {
+  function setReader(r, persist) {
     if (r.scale && r.scale !== 1) doc.style.setProperty("--read-scale", r.scale); else doc.style.removeProperty("--read-scale");
     doc.style.removeProperty("--read-lead");
     if (leadName(r.lead) !== "normal") doc.dataset.lead = leadName(r.lead); else delete doc.dataset.lead;
     if (r.width) doc.dataset.width = r.width; else delete doc.dataset.width;
     if (fontOf(r)) doc.dataset.font = fontOf(r); else delete doc.dataset.font;
-    store("epis-reader", JSON.stringify(r));
-    store("epis-prefs-ts", String(Date.now()));
-    document.dispatchEvent(new Event("epis:prefs"));
+    if (persist !== false) {
+      store("epis-reader", JSON.stringify(r));
+      store("epis-prefs-ts", String(Date.now()));
+      document.dispatchEvent(new Event("epis:prefs"));
+    }
   }
+  document.addEventListener("epis:sync-prefs", function (event) {
+    var prefs=event.detail || {};
+    applyTheme(prefs.theme || "system", false, prefs.shade || "");
+    hold(function () { setReader(prefs.reader || {}, false); });
+  });
   var article = document.querySelector("article[data-slug]");
   var readerBtn = document.getElementById("reader");
   var panel = null;
@@ -1021,7 +1028,9 @@
   });
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
     window.addEventListener("load", function () {
-      navigator.serviceWorker.register(ROOT + "sw.js", { scope: ROOT }).catch(function () { /* offline support is optional */ });
+      navigator.serviceWorker.register(ROOT + "sw.js", { scope: ROOT, updateViaCache: "none" }).then(function () {
+        return navigator.serviceWorker.ready;
+      }).then(function (reg) { reg.active.postMessage({type:"cache-page",url:location.href.split("#")[0]}); }).catch(function () { /* offline support is optional */ });
     });
   }
 

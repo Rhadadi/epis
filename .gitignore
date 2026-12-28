@@ -2,6 +2,8 @@ node_modules/
 .venv/
 __pycache__/
 assets/diagrams/.jobs.json
+tools/pwa-server/data/
+tools/pwa-server/*.log
 
 # kids narration cache (generated audio segments)
 tools/kids/.eleven-kids/

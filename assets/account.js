@@ -1,6 +1,7 @@
 /* Mastering Epistemology — Google sign-in and sync.
 
-   There is no server. Signing in with Google gives this page a short-lived
+   This Google Drive integration talks directly to Google. The optional passkey
+   study service is separate. Signing in with Google gives this page a short-lived
    access token (OAuth 2.0 for client-side apps) with one data permission:
    drive.appdata, a private folder in the reader's own Google Drive that only
    this site can see. Progress, notes, the review deck, reading settings,

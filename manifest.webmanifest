@@ -2,9 +2,31 @@
   "name": "Mastering Epistemology",
   "short_name": "Epistemology",
   "description": "A complete guide to knowledge, evidence, and critical thinking.",
-  "start_url": "./",
+  "id": "./",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./?source=pwa",
   "scope": "./",
   "display": "standalone",
+  "categories": [
+    "education",
+    "books"
+  ],
+  "prefer_related_applications": false,
+  "shortcuts": [
+    {
+      "name": "Read the guide",
+      "url": "./guide/"
+    },
+    {
+      "name": "Review questions",
+      "url": "./review/"
+    },
+    {
+      "name": "Notebook",
+      "url": "./notes/"
+    }
+  ],
   "background_color": "#F6F3EC",
   "theme_color": "#0A1620",
   "icons": [
