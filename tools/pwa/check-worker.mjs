@@ -32,12 +32,12 @@ const self={location:new URL(BASE+'sw.js'),addEventListener:(name,fn)=>handlers[
   navigator:{setAppBadge:async n=>badges.push(n),clearAppBadge:async()=>badges.push(0)},
   registration:{showNotification:async(title,opts)=>notifications.push({title,...opts})},
   clients:{claim:async()=>{},matchAll:async()=>[],openWindow:async url=>clicks.push(url)}};
-const context=vm.createContext({self,caches,fetch,URL,Response,Request,console,setTimeout,clearTimeout});
+const context=vm.createContext({self,caches,fetch,URL,Response,Request,AbortController,console,setTimeout,clearTimeout});
 vm.runInContext(readFileSync(new URL('../../sw.js',import.meta.url),'utf8'),context);
 async function waitEvent(name,extra={}) {let pending;handlers[name]({...extra,waitUntil:p=>pending=p});await pending;}
 async function request(url,headers={},navigate=false) {
   const req=new Request(BASE+url,{headers});if(navigate)Object.defineProperty(req,'mode',{value:'navigate'});
-  let response;handlers.fetch({request:req,respondWith:p=>response=p});return response?await response:null;
+  let response;handlers.fetch({request:req,respondWith:p=>response=p,waitUntil:p=>p.catch(()=>{})});return response?await response:null;
 }
 await waitEvent('install');
 await waitEvent('activate');

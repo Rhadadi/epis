@@ -1,0 +1,55 @@
+{
+  "checkedAt": "2026-12-28T14:16:53.338Z",
+  "api": "https://booksumm.duckdns.org/epis-api/v1",
+  "version": "1.0.0",
+  "checks": [
+    "HTTPS health",
+    "CORS allowlist",
+    "unauthenticated access denied",
+    "WebAuthn registration",
+    "WebAuthn authentication",
+    "per-account sync isolation",
+    "study merge",
+    "session revocation"
+  ],
+  "limits": [
+    "Protocol fixture, not a physical iPhone Face ID check",
+    "No real device push subscription or APNs delivery tested",
+    "Physical camera, microphone and location permissions were not exercised",
+    "Home Screen installation and app-switcher behaviour require a real iPhone or iPad check"
+  ],
+  "site": "https://epis.duckdns.org/",
+  "browser_checks": [
+    "Chromium: IndexedDB device note survived reload",
+    "Chromium: all 999 offline-list entries saved successfully",
+    "Chromium: saved Persian chapter opened with network emulation disabled",
+    "Chromium: Persian layout and dark-mode menu at 393 CSS pixels; no horizontal overflow",
+    "Safari: Persian app page and open study menu rendered correctly"
+  ],
+  "strict_site_checks": {
+    "pages": 850,
+    "references": 99865,
+    "frozen_narrated_files_unchanged": 156,
+    "broken_links": 0
+  },
+  "service_worker_checks": [
+    "precache",
+    "bilingual offline fallback",
+    "cached assets",
+    "private API exclusion",
+    "saved-audio byte ranges",
+    "partial-save errors",
+    "push handler",
+    "badge handler",
+    "safe notification navigation"
+  ],
+  "server": {
+    "host": "configured lenovo server",
+    "service": "epis-study",
+    "version": "1.0.0",
+    "storage": "persistent named volume",
+    "caddy_backup": "C:\\caddy\\Caddyfile.bak-epis-pwa-20261228-091445",
+    "existing_site_http_status": 200
+  },
+  "temporary_production_test_accounts_deleted": true
+}

@@ -33,7 +33,7 @@ self.addEventListener("fetch", (event) => {
   if (/\.mp3$/i.test(url.pathname)) { event.respondWith(audio(req, url)); return; }
   if (req.headers.has("range") || /\.epub$/i.test(url.pathname)) return;
   if (/\.(jpe?g|png|webp|svg|woff2)$/i.test(url.pathname)) event.respondWith(cacheFirst(req, url));
-  else event.respondWith(networkFirst(req));
+  else event.respondWith(networkFirst(req, event));
 });
 
 // A saved chapter comes from the audio cache, whole or in the byte range asked for; any other
@@ -60,22 +60,34 @@ async function audio(req, url) {
   });
 }
 
-async function networkFirst(req) {
+async function fetchBounded(req, milliseconds = 20000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), milliseconds);
+  try { return await fetch(req, {signal:controller.signal}); }
+  finally { clearTimeout(timer); }
+}
+
+async function networkFirst(req, event) {
   const cache = await caches.open(CACHE);
-  try {
-    const res = await fetch(req);
-    if (res.ok && res.type === "basic") { try { await cache.put(req, res.clone()); } catch (_) { /* a full cache must not break online reading */ } }
+  const hit = await cache.match(req, {ignoreSearch:true}) || await (await caches.open(CORE)).match(req, {ignoreSearch:true});
+  const network = (async () => {
+    const res = await fetchBounded(req);
+    if (res.ok && res.type === "basic") { try { await cache.put(req,res.clone()); } catch (_) {} }
     return res;
+  })();
+  if (event) event.waitUntil(network.then(() => {}).catch(() => {}));
+  let timer;
+  try {
+    // A slow or disconnected network must not hold a saved chapter hostage.
+    return hit ? await Promise.race([network,new Promise(resolve => { timer=setTimeout(() => resolve(hit),2500); })]) : await network;
   } catch (err) {
-    const hit = await cache.match(req, { ignoreSearch: true }) || await (await caches.open(CORE)).match(req, { ignoreSearch:true });
     if (hit) return hit;
     if (req.mode === "navigate") {
-      const fa = new URL(req.url).pathname.includes("/fa/");
-      const page = fa ? "fa/offline.html" : "offline.html";
+      const page = new URL(req.url).pathname.includes("/fa/") ? "fa/offline.html" : "offline.html";
       return await (await caches.open(CORE)).match(BASE + page) || new Response("Offline", {status:503});
     }
     throw err;
-  }
+  } finally { clearTimeout(timer); }
 }
 
 async function cacheFirst(req, url) {
@@ -83,7 +95,7 @@ async function cacheFirst(req, url) {
   const hit = await cache.match(req) || await (await caches.open(CORE)).match(req, {ignoreSearch:true});
   if (hit) return hit;
   try {
-    const res = await fetch(req);
+    const res = await fetchBounded(req);
     if (res.ok && res.type === "basic") { try { await cache.put(req, res.clone()); } catch (_) { /* a full cache must not break online reading */ } }
     return res;
   } catch (err) {
@@ -123,7 +135,7 @@ async function saveAll(port) {
         const path = queue.shift(), url = new URL(path, BASE);
         if (!url.href.startsWith(BASE) || /\.(mp3|mp4|wav|m4a)$/i.test(url.pathname)) { failed++; continue; }
         try {
-          const res = await fetch(url.href, {cache:"no-cache"});
+          const res = await fetchBounded(new Request(url.href, {cache:"no-cache"}));
           if (!res.ok) throw new Error("Download failed");
           await cache.put(url.href, res);
         } catch (_) { failed++; }

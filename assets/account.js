@@ -213,13 +213,13 @@
   paintNav();
   document.addEventListener("epis:account", paintNav);
 
-  // Once per browser session, quietly renew an expired sign-in so syncing just works.
-  if (signedIn()) {
+  // Renew only from the account page while online; never navigate away from offline reading.
+  if (signedIn() && navigator.onLine) {
     if (token()) sync();
     else {
       var tried = false;
       try { tried = sessionStorage.getItem("epis-renewed") === "1"; } catch (e) { tried = true; }
-      if (!tried && !/oauth-callback/.test(location.pathname)) {
+      if (!tried && document.getElementById("account") && !/oauth-callback/.test(location.pathname)) {
         try { sessionStorage.setItem("epis-renewed", "1"); } catch (e) { /* ignore */ }
         signIn({ silent: true });
       }

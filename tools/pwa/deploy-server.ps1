@@ -35,16 +35,22 @@ if (-not $ready) { throw 'Study service did not become ready; Caddy has not been
 $path = 'C:\caddy\Caddyfile'
 $original = [IO.File]::ReadAllText($path)
 $initialHash = (Get-FileHash $path -Algorithm SHA256).Hash
-$needle = "`treverse_proxy 127.0.0.1:9010"
-if ($original.Contains('/epis-api/*')) {
+$site=[regex]::Match($original,'(?ms)^booksumm\.duckdns\.org\s*\{.*?^\}')
+if (-not $site.Success) { throw 'Expected Booksumm host block not found. Caddy left unchanged.' }
+if ($site.Value.Contains('/epis-api/*')) {
     Write-Output 'Study service updated; existing Epis route retained.'
     exit 0
 }
-if (-not $original.Contains('booksumm.duckdns.org') -or ([regex]::Matches($original,[regex]::Escape($needle))).Count -ne 1) {
+$proxyPattern='(?m)^([ \t]*)reverse_proxy[ \t]+127\.0\.0\.1:9010[ \t]*\r?$'
+$proxies=[regex]::Matches($site.Value,$proxyPattern)
+if ($proxies.Count -ne 1) {
     throw 'Expected booksumm proxy not found exactly once. Existing Caddy configuration left unchanged.'
 }
-$route = "`thandle_path /epis-api/* {`r`n`t`treverse_proxy 127.0.0.1:9031`r`n`t}`r`n"
-$candidate = $original.Replace($needle,$route+$needle)
+$proxy=$proxies[0]
+$indent=$proxy.Groups[1].Value
+$route = $indent+"handle_path /epis-api/* {`r`n"+$indent+"`treverse_proxy 127.0.0.1:9031`r`n"+$indent+"}`r`n"
+$hostBlock=$site.Value.Insert($proxy.Index,$route)
+$candidate=$original.Remove($site.Index,$site.Length).Insert($site.Index,$hostBlock)
 $encoding = New-Object Text.UTF8Encoding($false)
 $candidatePath = 'C:\caddy\Caddyfile.epis-candidate'
 [IO.File]::WriteAllText($candidatePath,$candidate,$encoding)
