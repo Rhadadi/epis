@@ -1035,7 +1035,7 @@ def build_chapter(ch, chapters, md, art, svgs_later, C):
         body = re.sub(r'<h2 id="([^"]{1,3})"><span class="ht">([^<]{1,3})</span></h2>', r'<h2 id="\1" class="glossary-letter">\2</h2>', body)
     body = re.sub(r"^<p>", '<p class="lede">', body, count=1)
     if ch.num <= 16:
-        body = link_terms(body)
+        body = english_terms(ch, link_terms(body))
     else:
         def gterm(m):
             key = html.unescape(strip_tags(m.group(1)))
@@ -2746,6 +2746,111 @@ def link_terms(body):
     return "".join(out)
 
 
+# Persian chapters: the English name of each key term (tools/site/fa_terms.json, {chapter: {"terms": {...}, "headings": {...}}}).
+EN_TERMS_FILE = ROOT / "tools" / "site" / "fa_terms.json"
+EN_TERMS = json.loads(EN_TERMS_FILE.read_text(encoding="utf-8")) if EN_TERMS_FILE.exists() else {}
+VOWELS = re.compile("[\u064b-\u0652\u0670]")  # short vowels: the texts write them unevenly, so matching ignores them
+EN_SKIP = {"h1", "h2", "h3", "h4", "h5", "h6", "summary", "button", "figure", "svg", "script", "style", "code", "pre"}
+EN_BREAK = {"p", "li", "td", "th", "div", "table", "ul", "ol", "aside", "section"}
+
+
+def english_terms(ch, body, notes=True):
+    """After the first mention of a key term in a Persian chapter, show its English name in brackets.
+
+    Only the built page changes. The chapter's own text stays as it was recorded, and the voice never reads the English."""
+    data = EN_TERMS.get(f"{ch.num:02d}")
+    if LANG != "fa" or ch.fallback or not data:
+        return body
+    parts = re.split(r"(<[^>]+>)", body)
+    chars, where, kind = [], [], []  # kind: 2 in bold, 0 inside a quotation, 1 elsewhere
+    skip = strong = quote = 0
+    for i, part in enumerate(parts):
+        if part.startswith("<"):
+            tag = re.match(r"<(/?)\s*([a-zA-Z0-9]+)", part)
+            if not tag or part.endswith("/>"):
+                continue
+            step, name = (-1 if tag.group(1) else 1), tag.group(2).lower()
+            if name in ("strong", "b"):
+                strong += step
+            elif name in EN_SKIP:
+                skip += step
+            elif name == "blockquote":
+                quote += step
+            if name in EN_SKIP or name in EN_BREAK:
+                chars.append("\n"); where.append(None); kind.append(1)
+        elif not skip:
+            for j, c in enumerate(part):
+                if not VOWELS.match(c):
+                    chars.append(c); where.append((i, j)); kind.append(2 if strong else 0 if quote else 1)
+    text = "".join(chars)
+
+    def find(term, near):
+        start = text.find(near) if near else 0
+        first = None
+        if start < 0:
+            return None
+        for m in re.compile(r"(?<![\w\u200c])" + re.escape(term) + r"(\u0654|ند|ی)?(\u200c(اند|ای|ها|های|هایی|اش|شان))?(?![\w\u200c\u0654])").finditer(text, start):
+            i, j = m.start(), m.end()
+            if near:
+                return j - 1
+            if min(kind[i:i + len(term)]) == 2 and (kind[i - 1] != 2 or text[i - 1] == "«") and (kind[j] != 2 or text[j] in "».:؟،"):
+                return j - 1  # the term on its own in bold: where the chapter introduces it
+            if first is None and kind[i]:
+                first = j - 1
+        return first
+
+    def spot(k):
+        """The place just after character k: past its vowel sign, a closing quote and any closing tags."""
+        i, j = where[k][0], where[k][1] + 1
+        while True:
+            while j < len(parts[i]) and (VOWELS.match(parts[i][j]) or parts[i][j] in "»”"):
+                j += 1
+            if j == len(parts[i]) and i + 2 < len(parts) and re.match(r"</(a|strong|em|b|i|span)>$", parts[i + 1]):
+                i, j = i + 2, 0
+                continue
+            return i, j
+
+    puts, used, heads = {}, set(), dict(data.get("headings", {}))
+    for key, en in data["terms"].items():
+        ways = [way.partition(" @ ") for way in key.split(" || ")]  # a term may be worded in more than one way
+        k = next((k for k in (find(term, near) for term, _, near in ways) if k is not None), None)
+        if k is None:
+            heads.setdefault(ways[0][0], en)  # perhaps it is only a heading
+            continue
+        used.add(en.lower())
+        i, j = spot(k)
+        rest = parts[i][j:] + "".join(x if not x.startswith("<") else "" for x in parts[i + 1:i + 12])
+        name = f'<bdi lang="en" dir="ltr">{html.escape(en, quote=False)}</bdi>'
+        cls = "en nb" if len(en) < 25 else "en"  # a short name stays on one line
+        inside = re.match(r"\s*\(([^()]{0,160})", rest)
+        if inside and re.search("[A-Za-z]{2}", inside.group(1)):
+            continue  # the text already gives it
+        if inside and "(" in parts[i][j:]:  # join the brackets that are already there
+            puts.setdefault((i, j + parts[i][j:].index("(") + 1), f'<span class="{cls}">{name}، </span>')
+        else:
+            puts.setdefault((i, j), f'<span class="{cls}"> ({name})</span>')
+    for (i, j), extra in sorted(puts.items(), reverse=True):
+        parts[i] = parts[i][:j] + extra + parts[i][j:]
+    body = "".join(parts)
+
+    seen = set()
+
+    def heading(m):
+        fa = VOWELS.sub("", html.unescape(strip_tags(m.group(2)))).strip()
+        en = heads.get(fa)
+        if not en:
+            return m.group(0)
+        seen.add(fa)
+        if en.lower() in used:
+            return m.group(0)
+        return f'{m.group(1)}{m.group(2)}{m.group(3)}<span class="en"> (<bdi lang="en" dir="ltr">{html.escape(en, quote=False)}</bdi>)</span>{m.group(4)}'
+    body = re.sub(r'(<h[23] id="[^"]*">(?:<span class="ht">)?)(.*?)((?:</span>)?)(<button.*?</button></h2>|</h[23]>)', heading, body, flags=re.S)
+    for fa in heads:
+        if notes and fa not in seen:
+            print(f"  note: fa/{ch.slug}: no place for the English name of: {fa} = {heads[fa]}")
+    return body
+
+
 def collect_sections(ch, body):
     """Search entries for a chapter's sections, and its self-check questions."""
     P = lang_prefix()
@@ -2940,6 +3045,7 @@ code{font-family:monospace;font-size:0.9em}
 
 
 EPUB_CSS_FA = """html,body{direction:rtl}
+.en{font-size:.84em;color:#6b5f50;font-weight:normal;font-style:normal}
 body{line-height:1.9}
 th,td{text-align:right}
 blockquote{font-style:normal}
@@ -2987,6 +3093,7 @@ def build_epub(chapters, art):
         body = re.sub(r"<!--MERMAID:\w+-->",
                       L(f'<p class="note">This diagram is in the web edition: <a href="{LIVE}guide/{ch.href}">{html.escape(ch.title)}</a>.</p>',
                         f'<p class="note">این نمودار در نسخهٔ وب آمده است: <a href="{LIVE}fa/guide/{ch.href}">{html.escape(ch.title)}</a>.</p>'), body)
+        body = english_terms(ch, body, notes=False) if ch.num <= 16 else body
         pic = ""
         if (ART_DIR / f"{ch.art}-640.jpg").exists():
             images.append(ch.art)

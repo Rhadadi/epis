@@ -921,7 +921,7 @@
     if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName) || e.target.isContentEditable || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === "Escape") {
       if (panel && !panel.hidden) { togglePanel(false); if (readerBtn) readerBtn.focus(); }
-      else if (focused()) setFocus(false);
+      else if (focused() && !document.body.classList.contains("chat-open") && !document.querySelector(".peek:not([hidden])")) setFocus(false);
     } else if ((e.key === "f" || e.key === "F") && article && !document.getElementById("player")) {
       e.preventDefault(); setFocus(!focused());
     } else if ((e.key === "a" || e.key === "A") && readerBtn) {

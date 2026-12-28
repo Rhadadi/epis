@@ -22,6 +22,8 @@ This repository is *Mastering Epistemology*, a bilingual guide published at http
   request unless asked.
 - **Never edit** the narrated chapters (`guide/NN-*.md`, `guide/fa/`, audio). `python3 tools/site/frozen.py`
   must pass.
+- **Persian chapters:** read `tools/fa/STYLE.md` before writing or revising one; `python3 tools/fa/check.py NN` lists what a chapter
+  still needs. The English names of key terms are in `tools/site/fa_terms.json`, never in the chapter text.
 - **Never commit secrets** (API keys, tokens, OAuth secrets). Use environment variables.
 - **No invented citations:** every cited source needs word-for-word evidence checked by `tools/deeper/prov2.py`.
 - **Check before every commit:** `tools/deeper/check.sh` (strict build, frozen check, link check).

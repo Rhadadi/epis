@@ -1,6 +1,7 @@
 /* Mastering Epistemology — learning aids.
 
    - Term cards: hover (or focus) a dotted term in a chapter to see its definition.
+   - Link preview: hold Command or Ctrl over a link in the text to read its page in a window on top of this one.
    - Search: the search button or "/" searches chapters, glossary and concepts.
    - Self-checks: after opening an answer, mark it "Got it" or "Not yet".
    - Review (review/): brings questions back on a spaced schedule.
@@ -53,7 +54,8 @@
         if (t.c) links.push('<a href="' + ROOT + "map/#" + esc(t.c) + '">' + T("On the map", "روی نقشه") + '</a>');
         var other = t.f || t.e;
         card.innerHTML = '<div class="tt"><b>' + esc(t.t) + "</b>" + (other ? '<span lang="' + OTHER + '" dir="auto">' + esc(other) + "</span>" : "") + "</div>" +
-          '<p>' + (t.d || "") + "</p>" + (links.length ? '<div class="tl">' + links.join("") + "</div>" : "");
+          '<p>' + (t.d || "") + "</p>" + (links.length ? '<div class="tl">' + links.join("") + "</div>" : "") +
+          (peekURL(a) ? '<p class="tip">' + T("Hold ", "کلیدِ ") + "<kbd>" + KEYNAME + "</kbd>" + T(" over any link to read its page here.", " را روی هر پیوند نگه دارید تا صفحه‌اش همین‌جا باز شود.") + "</p>" : "");
         card.hidden = false;
         var r = a.getBoundingClientRect(), w = card.offsetWidth, h = card.offsetHeight;
         var top = r.bottom + 8 + h > window.innerHeight ? r.top - h - 8 : r.bottom + 8;
@@ -74,6 +76,98 @@
   }
   document.addEventListener("focusin", function (e) { if (e.target.matches && e.target.matches("a[data-term]") && e.target.getAttribute("data-term")) showCard(e.target); });
   document.addEventListener("focusout", function (e) { if (e.target.matches && e.target.matches("a[data-term]")) hideCard(); });
+
+  /* ------------------------------------------------------------ link preview
+     Hold Command (Mac) or Ctrl over a link in the text, and the page it leads to opens in a small window
+     on top, at the right section. The page underneath does not move. Escape, ✕ or a click on the page
+     puts it away; "Open page" goes there. The window shows the real page without its bars (html[data-peek]
+     in site.css) and without scripts, so it does not count as reading progress. */
+  var KEYNAME = /Mac|iPhone|iPad/.test(navigator.platform || "") ? "⌘" : "Ctrl";
+  var peek = null, peekFor = null, peekT = 0, overLink = null;
+  function peekURL(a) {
+    if (!a || !a.getAttribute("href") || a.hasAttribute("download") || a.closest(".bar, .mnav, .foot, .peek, .rpanel, .sx")) return null;
+    var u; try { u = new URL(a.href, location.href); } catch (e) { return null; }
+    return u.origin === location.origin && u.href.indexOf(ROOT) === 0 &&
+      /^(fa\/)?(guide\/\d\d-|concepts\/|deeper\/).*(\/|\.html)$/.test(u.href.split(/[?#]/)[0].slice(ROOT.length)) ? u : null;
+  }
+  function soon(a) { clearTimeout(peekT); if (peekURL(a)) peekT = setTimeout(function () { openPeek(a); }, 170); }
+  function closePeek() {
+    if (!peek || peek.hidden) return;
+    peek.hidden = true;
+    peek.querySelector(".pk").innerHTML = "";
+    peekFor = null;
+  }
+  function openPeek(a) {
+    var u = peekURL(a);
+    if (!u || (peek && !peek.hidden && peekFor === a)) return;
+    if (!peek) {
+      peek = el("div", "peek", '<header><div><small></small><b></b></div><a class="go">' + T("Open page", "باز کردنِ صفحه") + '</a>' +
+        '<button type="button" class="x" aria-label="' + T("Close", "بستن") + '">✕</button></header><div class="pk"></div>');
+      peek.setAttribute("role", "dialog");
+      peek.setAttribute("aria-label", T("Link preview", "پیش‌نمایشِ پیوند"));
+      document.body.appendChild(peek);
+      peek.querySelector(".x").addEventListener("click", closePeek);
+    }
+    clearTimeout(showT);
+    if (card) card.hidden = true;
+    cardFor = null;
+    peekFor = a;
+    peek.querySelector("small").textContent = "";
+    peek.querySelector("b").textContent = a.textContent.trim();
+    peek.querySelector(".go").href = u.href;
+    var box = peek.querySelector(".pk"), f = el("iframe");
+    box.innerHTML = '<span class="typing"><i></i><i></i><i></i></span>';
+    f.setAttribute("sandbox", "allow-same-origin allow-popups allow-popups-to-escape-sandbox");
+    f.title = T("Link preview", "پیش‌نمایشِ پیوند");
+    f.addEventListener("load", function () { dressPeek(f); });
+    f.src = u.origin + u.pathname + "?peek" + u.hash; // the "?peek" lets a link to a section of this same page load too
+    box.appendChild(f);
+    peek.hidden = false;
+    var r = a.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    var under = vh - r.bottom - 22, over = r.top - 82, below = under >= Math.min(380, over);
+    var w = Math.min(600, vw - 24), h = Math.max(220, Math.min(480, below ? under : over));
+    peek.style.width = w + "px";
+    peek.style.height = h + "px";
+    peek.style.top = Math.max(8, Math.min(vh - h - 8, below ? r.bottom + 10 : r.top - h - 10)) + "px";
+    peek.style.left = Math.max(12, Math.min(vw - w - 12, FA ? r.right - w : r.left)) + "px";
+  }
+  function dressPeek(f) {
+    var d; try { d = f.contentDocument; } catch (e) { return; }
+    if (!d || !d.body || !d.body.children.length || !peek) return;
+    var from = document.documentElement, to = d.documentElement;
+    ["data-theme", "data-shade", "data-font", "data-lead", "data-lang"].forEach(function (n) {
+      if (from.hasAttribute(n)) to.setAttribute(n, from.getAttribute(n)); else to.removeAttribute(n);
+    });
+    to.style.cssText = from.style.cssText; // the reader's text size
+    to.setAttribute("data-peek", "");
+    d.querySelectorAll("a[href]").forEach(function (x) { if (x.origin !== location.origin) { x.target = "_blank"; x.rel = "noopener"; } });
+    var id = ""; try { id = decodeURIComponent(f.contentWindow.location.hash.slice(1)); } catch (e) { /* none */ }
+    var at = id && d.getElementById(id), h1 = d.querySelector(".hero h1");
+    var page = h1 ? h1.textContent.trim() : d.title, sect = at && /^H[1-4]$/.test(at.tagName) ? (at.querySelector(".ht") || at).textContent.trim() : "";
+    peek.querySelector("small").textContent = sect ? page : "";
+    peek.querySelector("b").textContent = sect || page;
+    peek.querySelector(".go").href = f.contentWindow.location.href.replace("?peek", "");
+    if (at) at.scrollIntoView(); else f.contentWindow.scrollTo(0, 0);
+    d.addEventListener("keydown", function (e) { if (e.key === "Escape") closePeek(); });
+    f.classList.add("on");
+  }
+  if (matchMedia("(hover: hover)").matches) {
+    document.addEventListener("mouseover", function (e) {
+      overLink = e.target.closest ? e.target.closest("a[href]") : null;
+      if (!overLink) clearTimeout(peekT);
+      else if ((e.metaKey || e.ctrlKey) && !e.buttons) soon(overLink);
+    });
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Meta" || e.key === "Control") { if (!e.repeat && overLink) soon(overLink); return; }
+    clearTimeout(peekT); // Command-C, Command-F and the rest are not a request for a preview
+    if (e.key === "Escape" && peek && !peek.hidden) { e.preventDefault(); closePeek(); }
+  });
+  document.addEventListener("keyup", function (e) { if (e.key === "Meta" || e.key === "Control") clearTimeout(peekT); });
+  window.addEventListener("blur", function () { clearTimeout(peekT); });
+  document.addEventListener("click", function (e) {
+    if (peek && !peek.hidden && !e.metaKey && !e.ctrlKey && !(e.target.closest && e.target.closest(".peek"))) closePeek();
+  });
 
   /* ------------------------------------------------------------ search */
   var modal = null, input = null, list = null, results = [], active = 0;

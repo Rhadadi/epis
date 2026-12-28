@@ -1,0 +1,59 @@
+# Persian chapters: writing rules
+
+For anyone (person or AI) who writes or revises a Persian chapter. `python3 tools/fa/check.py 07` lists what a chapter still
+needs. The examples come from the new chapter 2, the first chapter revised this way (it goes live together with its new recording).
+
+## 1. One sentence, one meaning
+
+Persian is normally printed without the short vowels, so read every sentence once **with the vowel marks removed**. If it can
+be read in two ways, rewrite it: name the subject again, split the sentence, or change the word order.
+
+| Before | After |
+|---|---|
+| گفت حواس ما را کاملاً فریب می‌دهند (or: حواسِ ما را؟) | گفت حواس کاملاً ما را فریب می‌دهند |
+| سبزی در خودِ چمن نیست (greenness, or herbs?) | رنگِ سبز در خودِ چمن نیست |
+
+## 2. After an abstract claim, an example
+
+An abstract sentence is followed at once by something the reader can see.
+
+- Before: «هر چیزی که به نظرِ کسی درست بیاید، برای خودِ او واقعاً درست است.»
+- After: «حقیقت برای همه یکی نیست. یک باد می‌وزد؛ من سردم می‌شود و شما نه. نسبی‌گرا می‌گوید این باد برای من واقعاً سرد است و برای
+  شما واقعاً سرد نیست، و هیچ‌کداممان اشتباه نمی‌کنیم.»
+
+Do not pack two steps into one sentence. «گمانِ درستی که این‌طور بسته شده باشد معرفت است و سرِ جایش می‌ماند» became: first the picture
+(statues that run away if you do not tie them), then what it stands for (a true belief we drop at the first doubt), then the result
+(once we know why it is true, it is knowledge).
+
+## 3. Everyday words
+
+If a word would sound odd in a conversation, use the ordinary one: پاره → نوشته، جمله؛ پروراند → مطرح کرد؛ فرزانه → خردمند؛ وارسی → بررسی؛
+بی‌آنکه → بدونِ اینکه؛ پدید آمد → به وجود آمد؛ کوشید → سعی کرد. The longer list is in `check.py`. A technical term stays, with a plain
+explanation the first time.
+
+## 4. No source codes in the text
+
+B18, 97a or 1094b24 mean nothing to most readers. Name the author and the work in the sentence. Put the exact place at the end of the
+chapter, in «منبعِ نقل‌قول‌ها» under «برای مطالعهٔ بیشتر», with one line that says how to read such numbers.
+
+## 5. English names of key terms
+
+Do not type them into the chapter. Add them to `tools/site/fa_terms.json`: the site shows the English in brackets after the
+term's first mention, and the voice does not read it. «خط تقسیم‌شده»: "Divided Line". The key is the Persian term without vowel marks, as
+it stands in the text. To choose a certain place, add words from the text there after ` @ `: «گمان @ گمان (دوکسا) جدا»: "opinion".
+Two wordings of one term are separated by ` || `; the first one found is used.
+`tools/site/build.py` prints a note for a term it cannot find. Take the English from the English edition of the same chapter.
+
+## 6. Words the voice can get wrong
+
+برده is *barde* (slave) or *borde* (taken). Where a word has two pronunciations, write the vowel that settles it: بَرده، کِشتی، دَور، جِرم، خِرَد، گِرد.
+Known cases for every chapter are in `voice_words.txt`. In the narration file mark all of them; on the page only where a reader could
+stumble too.
+
+## 7. Order of work for a chapter
+
+1. Revise the text (rules 1–4), keeping headings, links, tables and quiz as they are.
+2. Write the same changes into `guide/fa/audio/narration/NN-*.txt`, then run `guide/fa/audio/tools/check_narration.py NN`.
+3. Add the English names (rule 5) and run `tools/fa/check.py NN`.
+4. Record it with `eleven_narrate.py --edition v2` (`--patch NN` re-records only what changed) and listen to the marked words.
+5. Publish text and recording together: the narrated chapters are locked by `tools/site/frozen.py`.

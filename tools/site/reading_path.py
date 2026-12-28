@@ -107,7 +107,8 @@ def build_persian_catalogue(root, chapters, fa_heads, fa_deep=None):
         match = re.search(r'<h2 id="' + re.escape(slug) + r'">(.*?)(?=<h2 id=|</article>)', content, re.S)
         if not match:
             raise ValueError(f'Persian reading-path anchor missing: {sid}')
-        plain = re.sub(r'<[^>]*>', ' ', match[1])
+        text = re.sub(r'<span class="en[^"]*">.*?</span>', '', match[1], flags=re.S)  # not the added English names
+        plain = re.sub(r'<[^>]*>', ' ', text)
         section['minutes'] = max(1, math.ceil(len(plain.split()) / 200))
         section['language'] = 'en' if ch.fallback else 'fa'
         if 'deep' in section:

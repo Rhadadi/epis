@@ -282,7 +282,8 @@
     var sel = panel.querySelector("select");
     sel.value = chat().mode || "explain";
     sel.addEventListener("change", function () { var c = chat(); c.mode = sel.value; saveChat(c); paint(); });
-    panel.querySelector(".x").addEventListener("click", close);
+    panel.querySelector(".x").addEventListener("click", function () { close(); });
+    dragBy(panel.querySelector("header"));
     panel.querySelector(".grow").addEventListener("click", function () { panel.classList.toggle("tall"); });
     panel.addEventListener("change", function (e) {
       if (e.target.matches(".setup select[name=prov]")) paint();
@@ -290,7 +291,6 @@
     var ta = panel.querySelector("textarea");
     ta.addEventListener("keydown", function (e) {
       if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); submit(); }
-      if (e.key === "Escape") close();
     });
     ta.addEventListener("input", function () { ta.style.height = "auto"; ta.style.height = Math.min(160, ta.scrollHeight) + "px"; });
     panel.querySelector("form").addEventListener("submit", function (e) { e.preventDefault(); if (abort) { abort.abort(); } else submit(); });
@@ -336,8 +336,32 @@
     paint();
     fitKeyboard();
     // On phones, don't pop the keyboard up over the answer; tap the box to type.
-    if (!matchMedia("(pointer: coarse)").matches) setTimeout(function () { panel.querySelector("textarea").focus(); }, 50);
+    if (!matchMedia("(pointer: coarse)").matches) setTimeout(function () { panel.querySelector("textarea").focus({ preventScroll: true }); }, 50);
   }
+  // Drag the panel by its header when it covers the lines you are reading (not on phones, where it is a sheet).
+  function dragBy(head) {
+    var from = null;
+    head.addEventListener("pointerdown", function (e) {
+      if (e.button || window.innerWidth <= 600 || e.target.closest("button, select")) return;
+      var r = panel.getBoundingClientRect();
+      from = { x: e.clientX - r.left, y: e.clientY - r.top };
+      head.setPointerCapture(e.pointerId);
+      panel.classList.add("drag");
+    });
+    head.addEventListener("pointermove", function (e) {
+      if (!from) return;
+      panel.classList.add("moved");
+      panel.style.right = panel.style.bottom = "auto";
+      panel.style.left = Math.max(8, Math.min(window.innerWidth - panel.offsetWidth - 8, e.clientX - from.x)) + "px";
+      panel.style.top = Math.max(8, Math.min(window.innerHeight - panel.offsetHeight - 8, e.clientY - from.y)) + "px";
+    });
+    ["pointerup", "pointercancel"].forEach(function (ev) { head.addEventListener(ev, function () { from = null; panel.classList.remove("drag"); }); });
+  }
+  function toCorner() { // back to its corner
+    panel.classList.remove("moved");
+    panel.style.left = panel.style.top = panel.style.right = panel.style.bottom = "";
+  }
+  window.addEventListener("resize", function () { if (panel && panel.classList.contains("moved")) toCorner(); });
   // iPhone and Android keyboards cover fixed panels; lift the sheet above the keyboard instead.
   function fitKeyboard() {
     var vv = window.visualViewport;
@@ -350,12 +374,23 @@
     window.visualViewport.addEventListener("resize", fitKeyboard);
     window.visualViewport.addEventListener("scroll", fitKeyboard);
   }
-  function close() {
-    if (!panel) return;
+  function close(keepFocus) {
+    if (!panel || panel.hidden) return;
     panel.hidden = true;
+    toCorner();
     document.body.classList.remove("chat-open");
-    if (launcher) { launcher.setAttribute("aria-expanded", "false"); launcher.focus(); }
+    if (!launcher) return;
+    launcher.setAttribute("aria-expanded", "false");
+    if (!keepFocus) launcher.focus({ preventScroll: true });
   }
+  // Easy to put away: Escape, or a click anywhere on the page. Selecting text on the page keeps it open.
+  document.addEventListener("click", function (e) {
+    if (!panel || panel.hidden || !e.target.isConnected) return;
+    if (e.target.closest(".chat, #ask, .hl-bar, .hl-pop, .termcard, .peek")) return;
+    var sel = window.getSelection && window.getSelection();
+    if (sel && !sel.isCollapsed) return;
+    close(true);
+  });
   var FOLLOW = FA ? [["ساده‌تر", "این را ساده‌تر و با یک مثالِ روزمره توضیح بده."],
     ["یک مثال", "یک مثالِ واقعی و ملموس بزن."],
     ["قوی‌ترین اعتراض", "قوی‌ترین اعتراض به این چیست و بهترین پاسخ به آن کدام است؟"],
@@ -526,6 +561,7 @@
   };
   if (launcher) launcher.addEventListener("click", function () { if (panel && !panel.hidden) close(); else open(); });
   document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && panel && !panel.hidden && !e.defaultPrevented) { close(); return; }
     if ((e.key === "i" || e.key === "I") && launcher && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); open(); }
   });
   document.addEventListener("epis:account", paint);

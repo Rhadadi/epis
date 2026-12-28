@@ -65,7 +65,7 @@
     var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
       acceptNode: function (n) {
         var p = n.parentElement;
-        if (!p || p.closest("button, figure.diagram, script, style, .hl-ui, .mynotes")) return NodeFilter.FILTER_REJECT;
+        if (!p || p.closest("button, figure.diagram, script, style, .hl-ui, .mynotes, .en")) return NodeFilter.FILTER_REJECT;
         return NodeFilter.FILTER_ACCEPT;
       }
     });
