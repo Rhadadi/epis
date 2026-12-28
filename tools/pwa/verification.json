@@ -22,7 +22,7 @@
   "browser_checks": [
     "Chromium: IndexedDB device note survived reload",
     "Chromium: all 999 offline-list entries saved successfully",
-    "Chromium: saved Persian chapter opened with network emulation disabled",
+    "Chromium: saved Persian chapter opened while the network was emulated offline",
     "Chromium: Persian layout and dark-mode menu at 393 CSS pixels; no horizontal overflow",
     "Safari: Persian app page and open study menu rendered correctly"
   ],
