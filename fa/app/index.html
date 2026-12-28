@@ -18,7 +18,7 @@
 <link rel="alternate" hreflang="en" href="../../app/">
 <link rel="stylesheet" href="../../assets/fonts/fonts.css?v=1e5d2cb5dd">
 <link rel="stylesheet" href="../../assets/site.css?v=73a494fd59">
-<link rel="stylesheet" href="../../assets/pwa.css?v=f8171a9eff">
+<link rel="stylesheet" href="../../assets/pwa.css?v=f981c7d8e8">
 
 <script>(function(){var d=document.documentElement,g=function(k){try{return localStorage.getItem(k)}catch(e){return null}};var p=g("epistemology-theme")||"system",sh=g("epis-shade")||"";var k=p==="dark"||(p==="system"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);if(sh==="sepia")k=false;if(sh==="black")k=true;d.setAttribute("data-theme",k?"dark":"light");d.setAttribute("data-theme-preference",p);if(sh)d.setAttribute("data-shade",sh);if(d.lang==="fa"||(g("epistemology-lang")==="fa"&&d.getAttribute("data-bilingual")!==null))d.setAttribute("data-lang","fa");try{var r=JSON.parse(g("epis-reader")||"{}");if(r.scale)d.style.setProperty("--read-scale",r.scale);var L=r.lead;if(typeof L==="number")L=L<1.7?"compact":L>1.8?"airy":"";if(L&&L!=="normal")d.setAttribute("data-lead",L);if(r.width)d.setAttribute("data-width",r.width);var f=d.lang==="fa"?(r.fa!==undefined?r.fa:/^(naskh|sans)$/.test(r.font||"")?r.font:""):/^(sans|readable)$/.test(r.font||"")?r.font:"";if(f)d.setAttribute("data-font",f)}catch(e){}if(g("epis-focus")==="1"&&/\/guide\/\d\d-[^\/.]+(\.html)?$/.test(location.pathname))d.setAttribute("data-focus","")})();</script>
 </head>
@@ -38,7 +38,7 @@
 <p class="app-lede">راهنما را نصب کنید، نسخه‌ای برای خواندنِ بی‌اینترنت نگه دارید و ابزارهای دلخواهتان را انتخاب کنید. خواندنِ همهٔ مطالب به حساب نیاز ندارد.</p>
 <div class="app-grid" id="epis-app">
 <section class="app-card" aria-labelledby="install-title"><h2 id="install-title">افزودن به صفحهٔ اصلی</h2>
-<p id="install-help">در آیفون یا آیپد، سایت را در Safari باز کنید، «اشتراک‌گذاری» و سپس «افزودن به صفحهٔ اصلی» را بزنید. اگر «Open as Web App» نمایش داده شد، روشنش کنید. سپس برنامه را از نمادِ تازه باز کنید.</p>
+<div id="install-help"><p>در آیفون یا آیپد:</p><ol class="app-steps"><li>در Safari، منوی صفحه را کنارِ نشانیِ سایت باز کنید و Share را بزنید. اگر خودِ دکمهٔ Share پیداست، همان را بزنید.</li><li>Add to Home Screen را بزنید، Open as Web App را روشن بگذارید و Add را بزنید.</li><li>از آن به بعد، برنامه را از نمادِ تازه‌اش باز کنید.</li></ol></div>
 <div class="app-actions"><button type="button" id="app-install" class="primary" hidden>نصبِ Epis</button></div><p class="app-status" id="install-status" role="status" aria-live="polite"></p>
 <p class="app-help">نسخهٔ نصب‌شده بدونِ نوارِ نشانیِ Safari باز می‌شود و در فهرستِ برنامه‌های باز جای خودش را دارد.</p></section>
 <section class="app-card" aria-labelledby="offline-title"><h2 id="offline-title">خواندنِ بی‌اینترنت</h2>
@@ -51,12 +51,16 @@
 <div id="passkey-signed-out"><label for="passkey-name">نام برای حسابِ تازه</label><input id="passkey-name" autocomplete="nickname" maxlength="80">
 <div class="app-actions"><button type="button" id="passkey-create" class="primary" >ساختنِ حساب با کلیدِ عبور</button><button type="button" id="passkey-login" class="" >ورود با کلیدِ عبور</button></div></div>
 <div id="passkey-signed-in" hidden><p id="passkey-user"></p><div class="app-actions"><button type="button" id="passkey-sync" class="primary" >همگام‌سازی اکنون</button><button type="button" id="passkey-logout" class="" >خروج</button><button type="button" id="passkey-delete" class="" >حذفِ حساب از سرور</button></div></div>
-<p class="app-status" id="passkey-status" role="status" aria-live="polite"></p><p class="app-help">این حساب از همگام‌سازیِ گوگل‌درایو جداست. روی هر دستگاه از یک حساب برای همگام‌سازی استفاده کنید. کلیدِ عبور را در مدیرِ رمزهایی نگه دارید که روی دستگاه‌های دیگرتان هم در دسترس است.</p>
+<p class="app-status" id="passkey-status" role="status" aria-live="polite"></p><p class="app-help">این حساب از همگام‌سازیِ گوگل‌درایو جداست. اگر اینجا با گوگل وارد شده باشید، مطالعه‌تان در گوگل‌درایو می‌ماند و کلیدِ عبور فقط برای یادآوری به کار می‌رود. کلیدِ عبور را در مدیرِ رمزهایی نگه دارید که روی دستگاه‌های دیگرتان هم در دسترس است.</p>
 </section>
 <section class="app-card" aria-labelledby="reminder-title"><h2 id="reminder-title">یادآوریِ مطالعه</h2>
-<p>زمانی برای یادآوریِ روزانه انتخاب کنید. در آیفون و آیپد، ابتدا نسخهٔ نصب‌شده روی صفحهٔ اصلی را باز کنید (iOS 16.4 یا بالاتر). برای فعال کردنِ یادآوری با کلیدِ عبور وارد شوید.</p>
-<label for="reminder-hour">ساعت، در منطقهٔ زمانیِ کنونیِ شما</label><select id="reminder-hour"><option value="0">00:00</option><option value="1">01:00</option><option value="2">02:00</option><option value="3">03:00</option><option value="4">04:00</option><option value="5">05:00</option><option value="6">06:00</option><option value="7">07:00</option><option value="8">08:00</option><option value="9">09:00</option><option value="10">10:00</option><option value="11">11:00</option><option value="12">12:00</option><option value="13">13:00</option><option value="14">14:00</option><option value="15">15:00</option><option value="16">16:00</option><option value="17">17:00</option><option value="18" selected>18:00</option><option value="19">19:00</option><option value="20">20:00</option><option value="21">21:00</option><option value="22">22:00</option><option value="23">23:00</option></select>
-<div class="app-actions"><button type="button" id="reminder-on" class="primary" >فعال کردنِ یادآوری</button><button type="button" id="reminder-test" class="" >فرستادنِ آزمایشی</button><button type="button" id="reminder-off" class="" >خاموش کردنِ یادآوری</button></div><p class="app-status" id="reminder-status" role="status" aria-live="polite"></p>
+<p>هر روز، در ساعتی که خودتان انتخاب می‌کنید، یک یادآوریِ مطالعه بگیرید.</p>
+<div id="reminder-install" hidden><p><b>در آیفون و آیپد، یادآوری فقط در نسخهٔ نصب‌شده کار می‌کند، نه در مرورگر.</b> یک بار این چند قدم را انجام دهید:</p>
+<ol class="app-steps"><li>در Safari، منوی صفحه را کنارِ نشانیِ سایت باز کنید و Share را بزنید. اگر خودِ دکمهٔ Share پیداست، همان را بزنید.</li><li>Add to Home Screen را بزنید، Open as Web App را روشن بگذارید و Add را بزنید.</li><li>برنامه را از نمادِ تازه‌اش، «معرفت‌شناسی»، باز کنید. در منوی کاربر، «نصب و ابزارهای دستگاه» را بزنید تا به همین صفحه برسید.</li><li>آنجا با کلیدِ عبور وارد شوید و «فعال کردنِ یادآوری» را بزنید.</li></ol></div>
+<p id="reminder-none" hidden>این مرورگر نمی‌تواند یادآوری نشان دهد. آیفون و آیپد iOS ۱۶٫۴ یا تازه‌تر می‌خواهند؛ روی کامپیوتر یا گوشیِ اندروید، از یک مرورگرِ به‌روز استفاده کنید.</p>
+<div id="reminder-tools"><p id="reminder-signin" hidden>اول در همین صفحه <a href="#passkey-title">با کلیدِ عبور وارد شوید</a>.</p>
+<label for="reminder-hour">ساعت، در منطقهٔ زمانیِ کنونیِ شما</label><select id="reminder-hour"><option value="0">۰۰:۰۰</option><option value="1">۰۱:۰۰</option><option value="2">۰۲:۰۰</option><option value="3">۰۳:۰۰</option><option value="4">۰۴:۰۰</option><option value="5">۰۵:۰۰</option><option value="6">۰۶:۰۰</option><option value="7">۰۷:۰۰</option><option value="8">۰۸:۰۰</option><option value="9">۰۹:۰۰</option><option value="10">۱۰:۰۰</option><option value="11">۱۱:۰۰</option><option value="12">۱۲:۰۰</option><option value="13">۱۳:۰۰</option><option value="14">۱۴:۰۰</option><option value="15">۱۵:۰۰</option><option value="16">۱۶:۰۰</option><option value="17">۱۷:۰۰</option><option value="18" selected>۱۸:۰۰</option><option value="19">۱۹:۰۰</option><option value="20">۲۰:۰۰</option><option value="21">۲۱:۰۰</option><option value="22">۲۲:۰۰</option><option value="23">۲۳:۰۰</option></select>
+<div class="app-actions"><button type="button" id="reminder-on" class="primary" >فعال کردنِ یادآوری</button><button type="button" id="reminder-test" class="" >فرستادنِ آزمایشی</button><button type="button" id="reminder-off" class="" >خاموش کردنِ یادآوری</button></div></div><p class="app-status" id="reminder-status" role="status" aria-live="polite"></p>
 <p class="app-help">اگر دستگاه از نشانِ برنامه پشتیبانی کند و اجازهٔ اعلان داده باشید، شمارِ پرسش‌های آمادهٔ مرور روی نماد می‌آید. رسیدنِ اعلان به دستگاه و تنظیماتِ تمرکزِ شما هم بستگی دارد.</p></section>
 <section class="app-card" aria-labelledby="reading-title"><h2 id="reading-title">خواندن و پشتیبانِ دستگاه</h2>
 <p>ظاهرِ سایت با حالتِ روشن یا تاریکِ دستگاه هماهنگ است؛ از فهرستِ کاربر هم می‌توانید عوضش کنید. در نسخهٔ نصب‌شده، با کشیدنِ افقی روی میانهٔ صفحهٔ فصل می‌توانید به فصلِ بعد یا قبل بروید. حرکت‌های لبهٔ صفحه برای iOS باقی می‌مانند.</p>
@@ -102,7 +106,7 @@
 <script src="../../assets/ai-config.js?v=c8ccd30653" defer></script>
 <script src="../../assets/account.js?v=13639210f0" defer></script>
 <script src="../../assets/ai.js?v=0ec42ab26f" defer></script>
-<script src="../../assets/pwa.js?v=045f89cfc9" defer></script>
+<script src="../../assets/pwa.js?v=36e197166e" defer></script>
 <script src="../../assets/vendor/simplewebauthn.js?v=756b1a678f" defer></script>
 </body>
 </html>

@@ -8,6 +8,10 @@
   var core = window.EpisPWACore, db = window.EpisDB;
   var host = document.getElementById('epis-app');
   var installed = function () { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; };
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  // On iPhone and iPad these exist only when the site was opened from its Home Screen icon.
+  var canPush = function () { return 'serviceWorker' in navigator && 'Notification' in window && 'PushManager' in window && 'pushManager' in ServiceWorkerRegistration.prototype; };
+  var remindersOn = false, saidOn = false;
   var stateKey = 'epis-passkey-session', syncing = false, applying = false, syncAgain = false, syncTimer, backupTimer;
   var studyKeys = ['epis-notes','epis-progress','epis-review','epis-reader','epistemology-theme','epis-shade','epis-prefs-ts'];
   function read(key,fallback) { try { return JSON.parse(localStorage.getItem(key) || 'null') || fallback; } catch (_) { return fallback; } }
@@ -17,6 +21,29 @@
   function status(id,message,error) {
     var el = document.getElementById(id); if (!el) return;
     el.textContent = message; el.classList.toggle('error',!!error);
+  }
+  // Messages of the study service and the device database, which are written in English.
+  var KNOWN_FA = {
+    'Please wait before trying again.':'کمی صبر کنید و دوباره امتحان کنید.',
+    'Sign in with your passkey to continue.':'دوباره با کلیدِ عبور وارد شوید.',
+    'This request expired. Please try again.':'مهلتِ این درخواست تمام شد. دوباره امتحان کنید.',
+    'Passkey could not be verified.':'کلیدِ عبور تأیید نشد. دوباره امتحان کنید.',
+    'Study data is too large. Export a backup first.':'حجمِ داده‌های مطالعه زیاد است. اول از دفترچه نسخهٔ پشتیبان بگیرید.',
+    'Disable reminders in the previous account first.':'یادآوریِ این دستگاه به حسابِ دیگری وصل است. اول آنجا خاموشش کنید.',
+    'Enable reminders on this device first.':'اول یادآوری را روی همین دستگاه فعال کنید.',
+    'The notification could not be delivered. Try enabling reminders again.':'اعلان فرستاده نشد. یادآوری را خاموش و دوباره فعال کنید.',
+    'The study service is temporarily unavailable.':'سرویسِ مطالعه فعلاً در دسترس نیست. کمی بعد دوباره امتحان کنید.',
+    'Local database unavailable.':'حافظهٔ این مرورگر در دسترس نیست.',
+    'Close other Epis tabs and try again.':'برگه‌های دیگرِ این سایت را ببندید و دوباره امتحان کنید.'
+  };
+  // Show only sentences written for readers. A browser's own error text goes to the console.
+  function plain(e) {
+    if (e && e.name === 'NotAllowedError') return T('Cancelled or not allowed. You can try again when ready.','لغو شد یا اجازه داده نشد. هر وقت آماده بودید دوباره امتحان کنید.');
+    var message = e && Object.getPrototypeOf(e) === Error.prototype ? e.message : '';
+    if (FA && message && !/[\u0600-\u06ff]/.test(message)) message = KNOWN_FA[message] || '';
+    if (message) return message;
+    console.error(e);
+    return T('That did not work. Reopen this page and try again.','انجام نشد. این صفحه را دوباره باز کنید و از نو امتحان کنید.');
   }
   function emit(name,detail) { document.dispatchEvent(new CustomEvent(name,{detail:detail})); }
   async function api(path,body,method) {
@@ -33,7 +60,7 @@
       }
       return result;
     } catch (e) {
-      if (e.name === 'TypeError' || e.name === 'AbortError') throw new Error(T('Cannot reach the study service. Your local work is safe; try again when connected.','اتصال به سرویسِ مطالعه برقرار نشد. کارِ محلیِ شما محفوظ است؛ پس از اتصال دوباره امتحان کنید.'));
+      if (['TypeError','AbortError','SyntaxError'].includes(e.name)) throw new Error(T('Cannot reach the study service. Your local work is safe; try again when connected.','اتصال به سرویسِ مطالعه برقرار نشد. کارِ محلیِ شما محفوظ است؛ پس از اتصال دوباره امتحان کنید.'));
       throw e;
     } finally { clearTimeout(timer); }
   }
@@ -72,7 +99,7 @@
   }
   async function sync() {
     if (!account() || syncing || !navigator.onLine) return;
-    if (googleActive()) { status('passkey-status',T('Sign out of Google Drive sync before using passkey sync on this device.','پیش از همگام‌سازی با کلیدِ عبور، از حسابِ گوگل‌درایو روی این دستگاه خارج شوید.'),true); return; }
+    if (googleActive()) { status('passkey-status',T('Google Drive keeps your study in sync here. The passkey is used only for reminders.','مطالعه‌تان اینجا با گوگل‌درایو همگام می‌شود. کلیدِ عبور فقط برای یادآوری به کار می‌رود.')); return; }
     syncing = true;
     status('passkey-status',T('Syncing…','در حال همگام‌سازی…'));
     try {
@@ -85,7 +112,7 @@
       }
       status('passkey-status',T('Notes, progress, reviews and reading settings are synced.','یادداشت‌ها، پیشرفت، مرور و تنظیماتِ خواندن همگام شدند.'));
       await backup(); badge();
-    } catch (e) { status('passkey-status',e.message,true); }
+    } catch (e) { status('passkey-status',plain(e),true); }
     finally { syncing = false; if (syncAgain) { syncAgain=false; clearTimeout(syncTimer); syncTimer=setTimeout(sync,1000); } }
   }
   function changed() {
@@ -104,9 +131,9 @@
     document.getElementById('passkey-signed-in').hidden = !a;
     document.getElementById('passkey-signed-out').hidden = !!a;
     document.getElementById('passkey-user').textContent = a ? T('Signed in as ','وارد شده با نامِ ') + a.user.name : '';
+    paintReminders();
   }
   async function signIn(create) {
-    if (googleActive()) throw new Error(T('Sign out of Google Drive sync first.','ابتدا از حسابِ گوگل‌درایو خارج شوید.'));
     if (!window.PublicKeyCredential || !window.SimpleWebAuthnBrowser || !isSecureContext) throw new Error(T('Passkeys need a secure, supported browser.','کلیدِ عبور به مرورگرِ امن و پشتیبانی‌شده نیاز دارد.'));
     var name = document.getElementById('passkey-name').value.trim();
     if (create && !name) throw new Error(T('Enter a name for this account.','نامی برای این حساب بنویسید.'));
@@ -123,27 +150,51 @@
     try { return await Promise.race([navigator.serviceWorker.ready,new Promise(function (_,reject) { timeout=setTimeout(function () { reject(new Error(T('Reopen this page online and try again.','این صفحه را با اینترنت دوباره باز و امتحان کنید.'))); },15000); })]); }
     finally { clearTimeout(timeout); }
   }
+  function noPush() {
+    return new Error(ios && !installed() ? T('On iPhone and iPad, first open the app from its Home Screen icon.','در آیفون و آیپد، اول برنامه را از نمادش روی صفحهٔ اصلی باز کنید.') :
+      T('This browser cannot show reminders.','این مرورگر نمی‌تواند یادآوری نشان دهد.'));
+  }
+  async function push() {
+    if (!canPush()) throw noPush();
+    var reg = await registration();
+    return {manager:reg.pushManager,sub:await reg.pushManager.getSubscription()};
+  }
+  // The card shows only what can work here: the way to the installed app, or the buttons that fit the current state.
+  async function paintReminders() {
+    if (!document.getElementById('reminder-tools')) return;
+    var show = function (id,on) { document.getElementById(id).hidden = !on; };
+    var can = canPush(), needsApp = !can && ios && !installed(), sub = null;
+    show('reminder-install',needsApp); show('reminder-none',!can && !needsApp); show('reminder-tools',can);
+    if (!can) return;
+    show('reminder-signin',!account());
+    try { var reg = await navigator.serviceWorker.getRegistration(ROOT); sub = reg && await reg.pushManager.getSubscription(); } catch (_) { /* treated as off */ }
+    remindersOn = !!(sub && account() && Notification.permission === 'granted');
+    show('reminder-on',!remindersOn); show('reminder-test',remindersOn); show('reminder-off',remindersOn);
+    var hour = document.getElementById('reminder-hour');
+    if (remindersOn) { status('reminder-status',T('Reminders are on: every day at ','یادآوری روشن است: هر روز ساعتِ ') + hour.options[hour.selectedIndex].text + '.'); saidOn = true; return; }
+    if (saidOn) { status('reminder-status',''); saidOn = false; }
+    if (Notification.permission === 'denied') status('reminder-status',T('Notifications are blocked for this site. Allow them in your device or browser settings.','اعلان برای این سایت بسته است. در تنظیماتِ دستگاه یا مرورگر به آن اجازه بدهید.'),true);
+  }
   async function enableReminders() {
+    if (!canPush()) throw noPush();
     if (!account()) throw new Error(T('Sign in with a passkey first.','ابتدا با کلیدِ عبور وارد شوید.'));
-    if (!('PushManager' in window) || !('Notification' in window)) throw new Error(T('Open the installed app on a device that supports notifications.','نسخهٔ نصب‌شده را روی دستگاهی با پشتیبانیِ اعلان باز کنید.'));
     // Permission request is the first asynchronous operation in the button handler.
     var permission = await Notification.requestPermission();
     if (permission !== 'granted') throw new Error(T('Notifications were not allowed. You can change this in device settings.','اجازهٔ اعلان داده نشد. می‌توانید از تنظیماتِ دستگاه تغییرش دهید.'));
-    var config = await api('/config'), reg = await registration();
+    var config = await api('/config'), here = await push();
     var binary = atob(config.vapidPublicKey.replace(/-/g,'+').replace(/_/g,'/'));
     var key = Uint8Array.from(binary,function (c) { return c.charCodeAt(0); });
-    var sub = await reg.pushManager.getSubscription();
-    if (!sub) sub = await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});
+    var sub = here.sub || await here.manager.subscribe({userVisibleOnly:true,applicationServerKey:key});
     await api('/push',{subscription:sub.toJSON(),timezone:Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC',hour:+document.getElementById('reminder-hour').value,lang:FA?'fa':'en'});
     write('epis-reminder-hour',document.getElementById('reminder-hour').value);
-    status('reminder-status',T('Daily reminders are enabled for this device.','یادآوریِ روزانه برای این دستگاه فعال شد.')); badge();
+    await paintReminders(); badge();
   }
   async function disableReminders() {
-    if (!('serviceWorker' in navigator) || !('PushManager' in window)) return;
-    var reg = await registration(), sub = await reg.pushManager.getSubscription();
+    if (!canPush()) return;
+    var sub = (await push()).sub;
     if (sub) { await api('/push',{endpoint:sub.endpoint},'DELETE'); await sub.unsubscribe(); }
     if (navigator.clearAppBadge) await navigator.clearAppBadge().catch(function () {});
-    status('reminder-status',T('Reminders are disabled for this device.','یادآوری روی این دستگاه خاموش شد.'));
+    await paintReminders(); status('reminder-status',T('Reminders are off on this device.','یادآوری روی این دستگاه خاموش شد.'));
   }
   async function offline() {
     var reg = await registration(), btn = document.getElementById('app-offline'), progress = document.getElementById('offline-progress');
@@ -172,14 +223,14 @@
   });
   window.addEventListener('appinstalled',function () { status('install-status',T('Epis is installed.','Epis نصب شد.')); });
   if (host) {
+    document.getElementById('reminder-hour').value=value('epis-reminder-hour') || '18';
     paintAccount();
     if (installed()) status('install-status',T('You are using the installed app.','نسخهٔ نصب‌شده را به کار می‌برید.'));
-    document.getElementById('reminder-hour').value=value('epis-reminder-hour') || '18';
-    function action(id,work,output) {
-      document.getElementById(id).addEventListener('click',async function () {
+    function action(id,work,output,event) {
+      document.getElementById(id).addEventListener(event || 'click',async function () {
         var btn=this; btn.disabled=true;
         try { await work(); }
-        catch (e) { status(output,e.name==='NotAllowedError' ? T('Cancelled or not allowed. You can try again when ready.','لغو شد یا اجازه داده نشد. هر وقت آماده بودید دوباره امتحان کنید.') : e.message,true); }
+        catch (e) { status(output,plain(e),true); }
         finally { btn.disabled=false; }
       });
     }
@@ -204,9 +255,14 @@
       status('passkey-status',T('Server account deleted. Remove its passkey from your password manager if no longer needed.','حساب از سرور حذف شد. اگر دیگر لازم نیست، کلیدِ عبورِ آن را از مدیرِ رمزهای خود پاک کنید.'));
     },'passkey-status');
     action('reminder-on',enableReminders,'reminder-status');
+    action('reminder-hour',async function () {
+      if (!remindersOn) return;
+      try { await enableReminders(); }
+      catch (e) { document.getElementById('reminder-hour').value=value('epis-reminder-hour') || '18'; throw e; }
+    },'reminder-status','change');
     action('reminder-off',disableReminders,'reminder-status');
     action('reminder-test',async function () {
-      var reg=await registration(),sub=await reg.pushManager.getSubscription();
+      var sub=(await push()).sub;
       if (!sub) throw new Error(T('Enable reminders first.','ابتدا یادآوری را فعال کنید.'));
       await api('/push/test',{endpoint:sub.endpoint});
       status('reminder-status',T('Test sent. Check your notifications.','اعلانِ آزمایشی فرستاده شد؛ اعلان‌های دستگاه را بررسی کنید.'));
