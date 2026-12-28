@@ -1745,7 +1745,7 @@
       "chapter": 3,
       "chapterTitle": "منطق و کالبدشناسیِ استدلال",
       "url": "fa/guide/03-logic-and-arguments.html#what-an-argument-is-and-is-not",
-      "minutes": 2,
+      "minutes": 3,
       "deep": {
         "url": "fa/deeper/03-logic-and-arguments/what-an-argument-is-and-is-not.html",
         "minutes": 4,
@@ -1773,7 +1773,7 @@
       "chapter": 3,
       "chapterTitle": "منطق و کالبدشناسیِ استدلال",
       "url": "fa/guide/03-logic-and-arguments.html#deduction-induction-and-abduction",
-      "minutes": 3,
+      "minutes": 4,
       "deep": {
         "url": "fa/deeper/03-logic-and-arguments/deduction-induction-and-abduction.html",
         "minutes": 12,
@@ -1801,7 +1801,7 @@
       "chapter": 3,
       "chapterTitle": "منطق و کالبدشناسیِ استدلال",
       "url": "fa/guide/03-logic-and-arguments.html#strength-and-cogency",
-      "minutes": 2,
+      "minutes": 3,
       "deep": {
         "url": "fa/deeper/03-logic-and-arguments/strength-and-cogency.html",
         "minutes": 4,
@@ -1815,7 +1815,7 @@
       "chapter": 3,
       "chapterTitle": "منطق و کالبدشناسیِ استدلال",
       "url": "fa/guide/03-logic-and-arguments.html#propositional-logic",
-      "minutes": 5,
+      "minutes": 6,
       "deep": {
         "url": "fa/deeper/03-logic-and-arguments/propositional-logic.html",
         "minutes": 4,
@@ -1829,7 +1829,7 @@
       "chapter": 3,
       "chapterTitle": "منطق و کالبدشناسیِ استدلال",
       "url": "fa/guide/03-logic-and-arguments.html#valid-argument-forms",
-      "minutes": 3,
+      "minutes": 4,
       "deep": {
         "url": "fa/deeper/03-logic-and-arguments/valid-argument-forms.html",
         "minutes": 4,
@@ -1843,7 +1843,7 @@
       "chapter": 3,
       "chapterTitle": "منطق و کالبدشناسیِ استدلال",
       "url": "fa/guide/03-logic-and-arguments.html#formal-fallacies",
-      "minutes": 2,
+      "minutes": 3,
       "deep": {
         "url": "fa/deeper/03-logic-and-arguments/formal-fallacies.html",
         "minutes": 4,
@@ -1857,7 +1857,7 @@
       "chapter": 3,
       "chapterTitle": "منطق و کالبدشناسیِ استدلال",
       "url": "fa/guide/03-logic-and-arguments.html#categorical-logic-and-syllogisms",
-      "minutes": 2,
+      "minutes": 3,
       "deep": {
         "url": "fa/deeper/03-logic-and-arguments/categorical-logic-and-syllogisms.html",
         "minutes": 4,
@@ -1913,7 +1913,7 @@
       "chapter": 3,
       "chapterTitle": "منطق و کالبدشناسیِ استدلال",
       "url": "fa/guide/03-logic-and-arguments.html#reconstructing-real-arguments",
-      "minutes": 7,
+      "minutes": 8,
       "deep": {
         "url": "fa/deeper/03-logic-and-arguments/reconstructing-real-arguments.html",
         "minutes": 4,
@@ -1927,7 +1927,7 @@
       "chapter": 3,
       "chapterTitle": "منطق و کالبدشناسیِ استدلال",
       "url": "fa/guide/03-logic-and-arguments.html#the-toulmin-model",
-      "minutes": 4,
+      "minutes": 5,
       "deep": {
         "url": "fa/deeper/03-logic-and-arguments/the-toulmin-model.html",
         "minutes": 4,
@@ -1941,7 +1941,7 @@
       "chapter": 3,
       "chapterTitle": "منطق و کالبدشناسیِ استدلال",
       "url": "fa/guide/03-logic-and-arguments.html#dialectical-moves",
-      "minutes": 2,
+      "minutes": 3,
       "deep": {
         "url": "fa/deeper/03-logic-and-arguments/dialectical-moves.html",
         "minutes": 4,
@@ -1955,7 +1955,7 @@
       "chapter": 3,
       "chapterTitle": "منطق و کالبدشناسیِ استدلال",
       "url": "fa/guide/03-logic-and-arguments.html#check-your-understanding",
-      "minutes": 4,
+      "minutes": 5,
       "language": "fa"
     },
     "03/further-reading": {
@@ -1964,7 +1964,7 @@
       "chapter": 3,
       "chapterTitle": "منطق و کالبدشناسیِ استدلال",
       "url": "fa/guide/03-logic-and-arguments.html#further-reading",
-      "minutes": 2,
+      "minutes": 3,
       "language": "fa"
     },
     "04/why-language-is-an-epistemic-issue": {

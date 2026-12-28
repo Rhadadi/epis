@@ -6,6 +6,10 @@
 // <id>-dark.svg. Needs the npm packages playwright-core and mermaid (on
 // NODE_PATH or installed locally) and a Chromium; set CHROMIUM_PATH if
 // Playwright cannot find one by itself.
+//
+// Use mermaid 11.17.2, which drew the site's diagrams. Version 13 writes the
+// size of a drawing in another way: build.py then cannot set a smallest width,
+// and the labels shrink to about 5 pixels on a phone.
 const fs = require("fs");
 const path = require("path");
 const { chromium } = require("playwright-core");

@@ -82,7 +82,7 @@ LANG = "en"
 FA_TRACKS = {}
 # Narrated chapters whose text was revised after the recording was made: (language, chapter). Their page and their
 # read-along page say so. Remove a chapter here once its new recording is in.
-OLDER_RECORDING = {("fa", 2)}
+OLDER_RECORDING = {("fa", 2), ("fa", 3)}
 FA_AUDIO = False
 FA_DIGITS = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
 
