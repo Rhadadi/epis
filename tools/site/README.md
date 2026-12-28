@@ -134,7 +134,11 @@ All of this runs in the reader's browser and is stored there (`localStorage`):
   same two for any other address the site is served from, over HTTPS). The site
   is served from that custom domain (the `CNAME` file; its DuckDNS record points
   at GitHub Pages), and `rhadadi.github.io/epis` redirects there.
-- `assets/ai.js`: the chat panel. With the reader's own key it calls the Anthropic
+- `assets/ai.js`: the chat panel, a small floating box after osareh's. Until something
+  is asked it is only a line to type in; answers grow above it. It has no title or
+  suggestions: the style of the answers, a new conversation and the settings are behind
+  the sparkle. It can be dragged anywhere, also on a phone, and keeps its place
+  (`epis-ai-pos`, in this browser only). With the reader's own key it calls the Anthropic
   Messages API or any OpenAI-compatible chat API directly from the browser,
   streaming, with the page text as (cached) context. Without a key it uses the free
   endpoint in `assets/ai-config.js`, or hands the question to the free ChatGPT or

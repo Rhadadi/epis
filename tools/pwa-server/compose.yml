@@ -1,6 +1,8 @@
 services:
   epis-study:
     build: .
+    image: epis-study:1.0.0
+    pull_policy: never
     container_name: epis-study
     restart: unless-stopped
     ports:

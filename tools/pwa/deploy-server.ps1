@@ -1,4 +1,5 @@
 # Run on the configured Windows home server after copying epis-pwa-service.tar to C:\sites.
+param([switch]$UseLoadedImage)
 $ErrorActionPreference = 'Stop'
 $target = 'C:\sites\epis-api'
 New-Item -ItemType Directory -Force -Path $target | Out-Null
@@ -16,7 +17,8 @@ New-Item -ItemType Directory -Force -Path $publicConfig | Out-Null
 $env:DOCKER_HOST=$dockerEndpoint.Trim()
 $env:DOCKER_CONFIG=$publicConfig
 $ErrorActionPreference = 'Continue'
-docker compose -p epis-study up -d --build
+if ($UseLoadedImage) { docker compose -p epis-study up -d --no-build --pull never }
+else { docker compose -p epis-study up -d --build }
 $dockerResult = $LASTEXITCODE
 $ErrorActionPreference = 'Stop'
 if ($dockerResult -ne 0) { throw 'Service build failed; Caddy has not been changed.' }

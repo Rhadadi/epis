@@ -1,7 +1,7 @@
 /* Mastering Epistemology — the AI study companion.
 
-   A chat panel on chapter and concept pages that knows the page you are
-   reading. Signed-in readers can use their own Claude (Anthropic) or ChatGPT
+   A small floating box on chapter and concept pages that knows the page you
+   are reading. Signed-in readers can use their own Claude (Anthropic) or ChatGPT
    (OpenAI) API key, or any OpenAI-compatible service; the browser talks to the
    provider directly and the key is kept in the reader's own Google Drive
    (see account.js). Everyone else gets the free assistant configured in
@@ -26,10 +26,10 @@
     openai: ["gpt-5", "gpt-5-mini", "gpt-4.1", "gpt-4.1-mini", "gpt-4o-mini"]
   };
   var MODES = {
-    explain: { label: T("Explain", "توضیح"), hint: T("Ask anything about this page", "هر پرسشی دربارهٔ این صفحه بپرسید") },
-    socratic: { label: T("Socratic tutor", "معلمِ سقراطی"), hint: T("It answers with questions that lead you there", "با پرسش شما را به پاسخ می‌رساند") },
-    debate: { label: T("Debate me", "با من مناظره کن"), hint: T("State a view; it argues the other side", "دیدگاهی بگویید؛ از طرفِ مقابل دفاع می‌کند") },
-    quiz: { label: T("Quiz me", "از من بپرس"), hint: T("It asks, you answer, it grades", "می‌پرسد، پاسخ می‌دهید، ارزیابی می‌کند") }
+    explain: { label: T("Explain", "توضیح"), hint: T("Ask anything about this page", "هر پرسشی دربارهٔ این صفحه بپرسید"), ask: T("Ask about this page…", "دربارهٔ این صفحه بپرسید…") },
+    socratic: { label: T("Socratic tutor", "معلمِ سقراطی"), hint: T("It answers with questions that lead you there", "با پرسش شما را به پاسخ می‌رساند"), ask: T("What do you want to understand?", "چه چیزی را می‌خواهید بفهمید؟") },
+    debate: { label: T("Debate me", "با من مناظره کن"), hint: T("State a view; it argues the other side", "دیدگاهی بگویید؛ از طرفِ مقابل دفاع می‌کند"), ask: T("State your view…", "دیدگاهتان را بگویید…") },
+    quiz: { label: T("Quiz me", "از من بپرس"), hint: T("It asks, you answer, it grades", "می‌پرسد، پاسخ می‌دهید، ارزیابی می‌کند"), ask: T("Send to start the quiz", "برای شروعِ آزمون بفرستید") }
   };
   var MODE_RULES = {
     explain: "",
@@ -155,7 +155,7 @@
         flush();
         var kind = ul ? "ul" : "ol";
         if (list !== kind) { endList(); out.push("<" + kind + ' dir="auto">'); list = kind; }
-        out.push('<li dir="auto">' + inline((ul || ol)[1]) + "</li>");
+        out.push("<li>" + inline((ul || ol)[1]) + "</li>");
       } else if (/^&gt;\s?/.test(l)) { flush(); endList(); out.push('<blockquote dir="auto">' + inline(l.replace(/^&gt;\s?/, "")) + "</blockquote>"); }
       else if (!l.trim()) { flush(); endList(); }
       else { endList(); para.push(l); }
@@ -254,254 +254,370 @@
   var launcher = document.getElementById("ask");
   // the AI sign: the same sparkle as in the site bar (tools/site/build.py, icon "ai") and on the selection toolbar (notes.js)
   var AI_ICON = '<svg class="icon ai" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M10 4.2c.95 5.2 3.6 7.85 8.8 8.8-5.2.95-7.85 3.6-8.8 8.8-.95-5.2-3.6-7.85-8.8-8.8 5.2-.95 7.85-3.6 8.8-8.8z"/><path fill="currentColor" stroke="none" d="M18.9 1.6c.4 2.2 1.3 3.1 3.5 3.5-2.2.4-3.1 1.3-3.5 3.5-.4-2.2-1.3-3.1-3.5-3.5 2.2-.4 3.1-1.3 3.5-3.5z"/></svg>';
-  function suggestions() { // [what the button says, what it asks]
-    var t = pageTitle();
-    if (FA) return article
-      ? [["خلاصه در پنج نکته", "این فصل را در پنج نکته خلاصه کن"], ["قوی‌ترین اعتراض", "قوی‌ترین اعتراض به ایدهٔ اصلیِ این فصل چیست؟"],
-        ["یک مثالِ واقعی", "یک مثالِ واقعی از «" + t.replace(/[؟?.:].*$/, "") + "» بزن"], ["In simple English", "Explain this chapter simply, in English"]]
-      : [["به زبانِ ساده", "«" + t + "» را طوری توضیح بده که انگار تازه با فلسفه آشنا شده‌ام"], ["بهترین اعتراض و پاسخ", "بهترین اعتراض به آن چیست و بهترین پاسخ کدام است؟"],
-        ["پیوندش با ایده‌های دیگر", "این مفهوم با کدام ایده‌های دیگرِ کتاب پیوند دارد؟"], ["In simple English", "Explain this concept in English"]];
-    return article
-      ? [["Five-point summary", "Summarise this chapter in five points"], ["Strongest objection", "What is the strongest objection to the main idea here?"],
-        ["Real-life example", "Give me a real-life example of " + t.replace(/[?.:].*$/, "").toLowerCase()], ["به فارسیِ ساده", "این فصل را به زبان ساده به فارسی توضیح بده"]]
-      : [["Simply, please", "Explain " + t + " as if I were new to philosophy"], ["Objection and reply", "What is the best objection to it, and the best reply?"],
-        ["How it connects", "How does this connect to other ideas in the guide?"], ["به فارسی", "این مفهوم را به فارسی توضیح بده"]];
-  }
+  var SIGNS = { // the few other signs in the box
+    send: "M12 19V5M6 11l6-6 6 6", close: "M7 7l10 10M17 7L7 17", on: "M5 12.5l4.5 4.5L19 7.5",
+    copy: "M9 9h10v11H9zM5 15V4h10", save: "M7 4h10v16l-5-4-5 4z"
+  };
+  function sign(k) { return '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="' + SIGNS[k] + '"/></svg>'; }
+  function named(t) { return ' aria-label="' + t + '" title="' + t + '"'; }
+  var wantKey = false; // the reader asked to add a key in the box
+
+  /* The box is after osareh's: until something is asked it is only a line to type in, and answers grow above that line. It
+     has no title bar. Everything else is behind the sparkle: the style of the answers, a new conversation, the key. */
   function build() {
     panel = document.createElement("aside");
-    panel.className = "chat";
+    panel.className = "chat bare";
     panel.setAttribute("aria-label", T("Study companion", "همراهِ مطالعه"));
     panel.hidden = true;
     panel.innerHTML =
-      '<header title="' + T("Drag to move", "برای جابه‌جا کردن بکشید") + '"><span class="sign">' + AI_ICON + '</span><b>' + T("Ask the AI", "از هوشِ مصنوعی بپرسید") + '</b>' +
-      '<button type="button" class="min"></button>' +
-      '<button type="button" class="grow" aria-label="' + T("Larger", "بزرگ‌تر") + '" title="' + T("Larger", "بزرگ‌تر") + '"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-6 6M10 19H5v-5M5 19l6-6"/></svg></button>' +
-      '<button type="button" class="x" aria-label="' + T("Close", "بستن") + '" title="' + T("Close (Esc)", "بستن (Esc)") + '"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>' +
-      '<div class="msgs" aria-live="polite"></div>' +
-      '<form><div class="quote" hidden></div><div class="ask"><textarea rows="1" dir="' + (FA ? "rtl" : "ltr") + '" placeholder="' + T("Ask about this page…", "دربارهٔ این صفحه بپرسید…") + '" aria-label="' + T("Your question", "پرسشِ شما") + '"></textarea>' +
-      '<button type="submit" class="send" aria-label="' + T("Send", "فرستادن") + '"><svg class="icon flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></form>' +
-      '<footer><select class="mode" aria-label="' + T("Mode", "حالت") + '">' + Object.keys(MODES).map(function (k) { return '<option value="' + k + '">' + MODES[k].label + "</option>"; }).join("") + "</select>" +
-      '<span class="depth" role="group" aria-label="' + T("How much thinking", "میزانِ تأمل") + '">' +
-      '<button type="button" data-depth="quick">' + T("Quick", "سریع") + '</button><button type="button" data-depth="deep">' + T("Thorough", "دقیق") + '</button></span><span class="eng"></span>' +
-      '<button type="button" data-act="new">' + T("New", "تازه") + '</button><a href="' + HOME + 'account/#ai">' + T("Settings", "تنظیمات") + '</a></footer>';
+      // a button, not a plain element: Chrome on Android moves a touch to the nearest thing that can be tapped
+      '<button type="button" class="grip" aria-label="' + T("Move the box with the arrow keys", "جابه‌جا کردنِ کادر با کلیدهای جهت") + '" title="' +
+      T("Drag the box to move it", "برای جابه‌جا کردن، کادر را بکشید") + '"></button>' +
+      '<div class="msgs" aria-live="polite" hidden></div><div class="menu" id="chat-menu" hidden></div>' +
+      '<div class="line"><div class="quote" hidden></div><div class="ask">' +
+      '<button type="button" class="more" aria-expanded="false" aria-controls="chat-menu">' + AI_ICON + '</button>' +
+      '<textarea rows="1" dir="' + (FA ? "rtl" : "ltr") + '" aria-label="' + T("Your question", "پرسشِ شما") + '"></textarea>' +
+      '<button type="button" class="send" hidden>' + sign("send") + '</button>' +
+      '<button type="button" class="x"' + named(T("Close (Esc)", "بستن (Esc)")) + '>' + sign("close") + '</button></div></div>';
     document.body.appendChild(panel);
-    var sel = panel.querySelector("select.mode");
-    sel.value = chat().mode || "explain";
-    sel.addEventListener("change", function () { var c = chat(); c.mode = sel.value; saveChat(c); paint(); });
-    panel.querySelector(".x").addEventListener("click", function () { close(); });
-    dragBy(panel.querySelector("header"));
-    panel.querySelector(".grow").addEventListener("click", function () { panel.classList.toggle("tall"); fitMargin(); });
-    panel.querySelector(".min").addEventListener("click", function (e) { e.stopPropagation(); minimise(!panel.classList.contains("mini")); });
-    panel.querySelector("header").addEventListener("click", function (e) { if (panel.classList.contains("mini") && !e.target.closest(".x") && !panel.dragged) minimise(false); });
-    minimise(false);
-    panel.addEventListener("change", function (e) {
-      if (e.target.matches(".setup select[name=prov]")) paint();
-    });
     var ta = panel.querySelector("textarea");
     ta.addEventListener("keydown", function (e) {
       if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); submit(); }
     });
-    ta.addEventListener("input", function () { ta.style.height = "auto"; ta.style.height = Math.min(160, ta.scrollHeight) + "px"; });
-    panel.querySelector("form").addEventListener("submit", function (e) { e.preventDefault(); if (abort) { abort.abort(); } else submit(); });
-    panel.addEventListener("click", function (e) {
-      var d = e.target.closest("[data-depth]");
-      if (d) { var st = settings(); st.depth = d.getAttribute("data-depth") === "deep" ? "deep" : "quick"; saveSettings(st); paintFooter(); return; }
-      var b = e.target.closest("[data-act]");
-      if (!b) return;
-      var act = b.getAttribute("data-act"), i = +b.getAttribute("data-i");
-      var c = chat();
-      if (act === "new") { if (abort) abort.abort(); saveChat({ mode: c.mode, messages: [] }); paint(); }
-      else if (act === "suggest") { ta.value = b.getAttribute("data-text"); submit(); }
-      else if (act === "copy") { navigator.clipboard && navigator.clipboard.writeText(c.messages[i].content); b.textContent = T("Copied", "رونوشت شد"); }
-      else if (act === "save") { saveToNotes(c.messages[i - 1], c.messages[i]); b.textContent = T("Saved", "ذخیره شد"); }
-      else if (act === "unquote") { pendingQuote = ""; paint(); }
-      else if (act === "follow") { ta.value = b.getAttribute("data-text"); submit(); }
-      else if (act === "retry") {
-        var cc = chat(), lastUser = null;
-        while (cc.messages.length && cc.messages[cc.messages.length - 1].role === "assistant") cc.messages.pop();
-        if (cc.messages.length) lastUser = cc.messages.pop();
-        saveChat(cc);
-        if (lastUser) { ta.value = lastUser.content; submit(); }
-      }
-      else if (act === "setup") {
-        var f = panel.querySelector(".setup"), prov = f.querySelector("[name=prov]").value, key = f.querySelector("[name=key]").value.trim();
-        var model = f.querySelector("[name=model]").value.trim(), msg = f.querySelector(".msg");
-        if (!key) { msg.textContent = T("Paste your key first.", "نخست کلید را بچسبانید."); return; }
-        var st = settings(), kind = prov === "openrouter" ? "compat" : prov;
-        st.provider = kind; st.keys[kind] = key;
-        if (model) st.models[kind] = model;
-        if (prov === "openrouter") st.base = "https://openrouter.ai/api/v1";
-        msg.textContent = T("Checking the key…", "در حال بررسیِ کلید…");
-        testKey(kind, key, st.base).then(function () { saveSettings(st); paint(); },
-          function (err) { msg.textContent = err instanceof TypeError ? T("Could not reach the service.", "به سرویس دسترسی نشد.") : err.message; });
-      }
+    ta.addEventListener("input", function () { ta.style.height = "auto"; ta.style.height = Math.min(130, ta.scrollHeight) + "px"; paintSend(); });
+    panel.addEventListener("change", function (e) { if (e.target.matches(".setup select[name=prov]")) paint(); });
+    panel.addEventListener("click", clicked);
+    ["wheel", "touchmove", "keydown"].forEach(function (ev) { panel.querySelector(".msgs").addEventListener(ev, function () { lead = false; }, { passive: true }); });
+    movable();
+  }
+  function clicked(e) {
+    if (panel.moving) { e.preventDefault(); return; } // the click that ends a drag
+    if (e.target.closest(".x")) { close(); return; }
+    if (e.target.closest(".send")) { if (abort) abort.abort(); else submit(); return; }
+    if (e.target.closest(".more")) { openMenu(panel.querySelector(".menu").hidden); return; }
+    var b = e.target.closest("[data-act]");
+    if (!b) {
+      if (!e.target.closest(".menu")) openMenu(false);
+      if (e.target.closest(".ask")) panel.querySelector("textarea").focus({ preventScroll: true }); // a tap anywhere on the line is a tap on the line
+      return;
+    }
+    var act = b.getAttribute("data-act"), i = +b.getAttribute("data-i"), ta = panel.querySelector("textarea"), c = chat(), st;
+    if (act === "mode") { c.mode = b.getAttribute("data-mode"); saveChat(c); openMenu(false); paint(); }
+    else if (act === "depth") { st = settings(); st.depth = st.depth === "deep" ? "quick" : "deep"; saveSettings(st); openMenu(true); }
+    else if (act === "grow") { glide(); panel.classList.toggle("tall"); openMenu(false); }
+    else if (act === "home") { openMenu(false); goHome(); }
+    else if (act === "new") { if (abort) abort.abort(); wantKey = false; saveChat({ mode: c.mode, messages: [] }); openMenu(false); paint(); }
+    else if (act === "key") { // signed in but no key yet: set it up right here, without leaving the page
+      if (!signedIn() || engine().full) return;
+      e.preventDefault(); wantKey = true; openMenu(false); paint();
+    }
+    else if (act === "copy") { if (navigator.clipboard) navigator.clipboard.writeText(c.messages[i].content).catch(function () {}); done(b, T("Copied", "رونوشت شد")); }
+    else if (act === "save") { saveToNotes(c.messages[i - 1], c.messages[i]); done(b, T("Saved", "ذخیره شد")); }
+    else if (act === "unquote") { pendingQuote = ""; paint(); }
+    else if (act === "retry") {
+      var lastUser = null;
+      while (c.messages.length && c.messages[c.messages.length - 1].role === "assistant") c.messages.pop();
+      if (c.messages.length) lastUser = c.messages.pop();
+      saveChat(c);
+      if (lastUser) { ta.value = lastUser.content; submit(); }
+    }
+    else if (act === "setup") {
+      var f = panel.querySelector(".setup"), prov = f.querySelector("[name=prov]").value, key = f.querySelector("[name=key]").value.trim();
+      var model = f.querySelector("[name=model]").value.trim(), msg = f.querySelector(".msg");
+      if (!key) { msg.textContent = T("Paste your key first.", "نخست کلید را بچسبانید."); return; }
+      var kind = prov === "openrouter" ? "compat" : prov;
+      st = settings();
+      st.provider = kind; st.keys[kind] = key;
+      if (model) st.models[kind] = model;
+      if (prov === "openrouter") st.base = "https://openrouter.ai/api/v1";
+      msg.textContent = T("Checking the key…", "در حال بررسیِ کلید…");
+      testKey(kind, key, st.base).then(function () { wantKey = false; saveSettings(st); paint(); },
+        function (err) { msg.textContent = err instanceof TypeError ? T("Could not reach the service.", "به سرویس دسترسی نشد.") : err.message; });
+    }
+  }
+  function done(b, said) { b.innerHTML = sign("on"); b.title = said; b.setAttribute("aria-label", said); }
+
+  /* ---- the menu behind the sparkle */
+  function openMenu(on) {
+    var m = panel.querySelector(".menu");
+    if (on) m.innerHTML = menuHTML();
+    m.hidden = !on;
+    panel.classList.toggle("menu-on", on); // it takes the place of the conversation while it is open
+    panel.querySelector(".more").setAttribute("aria-expanded", String(on));
+    shape();
+  }
+  function menuHTML() {
+    var c = chat(), eng = engine(), out = "";
+    function row(act, text, on, more) { // on: true or false for a choice, null for a plain command
+      return '<button type="button" data-act="' + act + '"' + (on === null ? "" : ' aria-pressed="' + on + '"') + (more || "") + ">" + (on ? sign("on") : "<i></i>") + "<span>" + text + "</span></button>";
+    }
+    Object.keys(MODES).forEach(function (k) { out += row("mode", MODES[k].label, k === (c.mode || "explain"), ' data-mode="' + k + '" title="' + esc(MODES[k].hint) + '"'); });
+    out += "<hr>";
+    if (eng.kind === "anthropic" && eng.model !== "claude-haiku-4-5") out += row("depth", T("Think longer", "پاسخِ دقیق‌تر"), settings().depth === "deep");
+    if (c.messages.length) out += row("grow", T("Larger box", "کادرِ بزرگ‌تر"), panel.classList.contains("tall")) + row("new", T("New conversation", "گفت‌وگوی تازه"), null);
+    if (at) out += row("home", T("Back to its corner", "برگشتن به گوشه"), null);
+    return out + '<a data-act="key" href="' + HOME + 'account/#ai"><i></i><span>' + T("Settings", "تنظیمات") + '</span><small dir="auto">' +
+      esc(eng.kind === "handoff" ? "ChatGPT / Claude" : eng.label) + "</small></a>";
+  }
+
+  /* ---- floating: hold the box at any spot that has no text in it; it follows the hand and stays where it is let go.
+     Its place is a share of the free room, across and down, from 0 to 1 (--fx and --fy in the styles). So it is never outside
+     the window, whatever its size, and answers grow into the larger space: near the bottom upwards, near the top downwards. */
+  var POS = "epis-ai-pos", CORNER = { fx: FA ? 0 : 1, fy: 1 }, at = json(POS, null), drag = null, gliding = 0;
+  if (at && typeof at.fx !== "number") at = null; // a place kept by an earlier version
+  function put() {
+    var p = at || CORNER;
+    panel.style.setProperty("--fx", p.fx);
+    panel.style.setProperty("--fy", p.fy);
+    panel.style.transform = "";
+  }
+  function glide() { // the next change of place or width is a short movement, not a jump
+    panel.classList.add("glide");
+    clearTimeout(gliding);
+    gliding = setTimeout(function () { panel.classList.remove("glide"); }, 280);
+  }
+  // The free room, measured from the styles (.chat-room); with `all`, the whole window.
+  function room(all) {
+    var i = document.createElement("i"), r;
+    i.className = "chat-room";
+    ["--t", "--b"].forEach(function (k) { var v = panel.style.getPropertyValue(k); if (v) i.style.setProperty(k, v); });
+    if (all) i.style.left = i.style.right = i.style.top = i.style.bottom = "0";
+    document.body.appendChild(i);
+    r = i.getBoundingClientRect();
+    i.remove();
+    return r;
+  }
+  function keep(left, top, w, h, free) { // from now on it lives here
+    var x = free.width - w, y = free.height - h, old = at || CORNER;
+    function share(v) { return Math.round(Math.max(0, Math.min(1, v)) * 1e4) / 1e4; }
+    at = { fx: x > 4 ? share((left - free.left) / x) : old.fx, fy: y > 4 ? share((top - free.top) / y) : old.fy };
+    set(POS, JSON.stringify(at));
+    put();
+  }
+  function goHome() {
+    at = null;
+    try { localStorage.removeItem(POS); } catch (e) { /* ignore */ }
+    glide();
+    put();
+  }
+  function movable() {
+    var ta = panel.querySelector("textarea");
+    // Typed text, links, the menu and the key form keep their own touches. An answer that fits goes along with a finger; a
+    // longer one scrolls. With a mouse, answers are for selecting.
+    function handle(e) {
+      var t = e.target;
+      if (t.closest("a, .menu, .setup")) return false;
+      if (t.closest("textarea")) return !ta.value;
+      if (t.closest(".msgs")) return e.pointerType !== "mouse" && panel.classList.contains("fits");
+      return true;
+    }
+    function follow() { // only the picture of the box is shifted: no layout, so it keeps up with the hand
+      var d = drag, p = at || CORNER;
+      if (!d || !d.on) return;
+      d.frame = 0;
+      panel.style.transform = "translate(calc(" + -100 * p.fx + "% + " + Math.max(d.free.left - d.r.left, Math.min(d.free.right - d.r.right, d.nx - d.x)) +
+        "px),calc(" + -100 * p.fy + "% + " + Math.max(d.free.top - d.r.top, Math.min(d.free.bottom - d.r.bottom, d.ny - d.y)) + "px))";
+    }
+    function finish() {
+      var d = drag, r;
+      if (d && d.on) { cancelAnimationFrame(d.frame); follow(); }
+      drag = null;
+      if (!d || !d.on) return;
+      panel.moving = true;
+      setTimeout(function () { panel.moving = false; }, 50);
+      r = panel.getBoundingClientRect();
+      keep(r.left, r.top, r.width, r.height, d.free);
+      panel.classList.remove("drag");
+    }
+    panel.addEventListener("pointerdown", function (e) {
+      if (e.button || !e.isPrimary) return;
+      if (drag) finish(); // one whose end got lost
+      if (handle(e)) drag = { id: e.pointerId, touch: e.pointerType !== "mouse", text: !!e.target.closest(".msgs"), t: e.timeStamp, x: e.clientX, y: e.clientY, on: false };
     });
+    window.addEventListener("pointermove", function (e) {
+      var d = drag;
+      if (!d || e.pointerId !== d.id) return;
+      if (!d.touch && !e.buttons) { finish(); return; } // the button was let go outside the window
+      if (!d.on) {
+        if (Math.abs(e.clientX - d.x) + Math.abs(e.clientY - d.y) < (d.touch ? 8 : 4)) return;
+        if (d.text && e.timeStamp - d.t > 350) { drag = null; return; } // held first: that is selecting words
+        d.on = true;
+        d.x = e.clientX; d.y = e.clientY; // it starts from where the hand is now, without a jump
+        panel.classList.remove("glide");
+        panel.classList.add("drag");
+        d.r = panel.getBoundingClientRect();
+        d.free = room();
+        if (!d.touch) try { panel.setPointerCapture(d.id); } catch (x) { /* the pointer is gone */ }
+      }
+      d.nx = e.clientX; d.ny = e.clientY;
+      if (!d.frame) d.frame = requestAnimationFrame(follow);
+    });
+    ["pointerup", "pointercancel"].forEach(function (ev) {
+      window.addEventListener(ev, function (e) { if (drag && e.pointerId === drag.id) finish(); });
+    });
+    // the page must not scroll under the finger that moves the box
+    panel.addEventListener("touchmove", function (e) { if (drag && (drag.on || !drag.text) && e.cancelable) e.preventDefault(); }, { passive: false });
+    panel.addEventListener("mousedown", function (e) { if (!e.target.closest("textarea, .msgs, .menu, .setup")) e.preventDefault(); }); // the cursor stays in the line
+    panel.querySelector(".grip").addEventListener("keydown", function (e) {
+      var step = { ArrowLeft: [-40, 0], ArrowRight: [40, 0], ArrowUp: [0, -40], ArrowDown: [0, 40] }[e.key], p = at || CORNER, f, w, h;
+      if (!step) return;
+      e.preventDefault();
+      f = room(); w = panel.offsetWidth; h = panel.offsetHeight;
+      glide();
+      keep(f.left + p.fx * (f.width - w) + step[0], f.top + p.fy * (f.height - h) + step[1], w, h, f);
+    });
+    ta.addEventListener("focus", function () { glide(); panel.classList.add("writing"); keyboard(); });
+    ta.addEventListener("blur", function () { glide(); panel.classList.remove("writing"); keyboard(); });
   }
-  // Folded away to its title: the conversation stays at hand while you read on, and an answer goes on arriving.
-  function minimise(on) {
-    var b = panel.querySelector(".min");
-    panel.classList.toggle("mini", on);
-    panel.classList.remove("ready");
-    b.innerHTML = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="' + (on ? "M6 15l6-6 6 6" : "M6 12h12") + '"/></svg>';
-    b.title = on ? T("Open again", "باز کردن") : T("Minimise", "کوچک کردن");
-    b.setAttribute("aria-label", b.title);
-    b.setAttribute("aria-expanded", String(!on));
-    fitMargin();
-    fitKeyboard();
-    if (!on && !panel.hidden) paint();
+  // The keyboard of a phone or tablet covers the lower part of the window: while you type, the free room ends above it.
+  function keyboard() {
+    var vv = window.visualViewport, el = document.activeElement, w, up = 0, down = 0;
+    if (!panel || panel.hidden || (drag && drag.on)) return;
+    if (vv && vv.scale < 1.02 && panel.contains(el) && /^(TEXTAREA|INPUT)$/.test(el.tagName)) {
+      w = room(true);
+      up = vv.offsetTop - w.top;
+      down = w.bottom - vv.offsetTop - vv.height;
+    }
+    if (down > 80) {
+      panel.style.setProperty("--t", Math.round(Math.max(0, up)) + "px");
+      panel.style.setProperty("--b", Math.round(down) + "px");
+    } else { panel.style.removeProperty("--t"); panel.style.removeProperty("--b"); }
   }
-  // In a wide window the card takes the empty margin beside the text and covers none of it.
-  function fitMargin() {
-    var text = article ? article.querySelector(".prose") : document.querySelector(".cpage .entry");
-    panel.style.width = "";
-    if (!text || window.innerWidth <= 600 || panel.classList.contains("tall") || panel.classList.contains("mini")) return;
-    var r = text.getBoundingClientRect(), room = FA ? r.left : document.documentElement.clientWidth - r.right;
-    if (room >= 296) panel.style.width = Math.min(340, room - 28) + "px";
+  // In a wide window the box is as wide as the empty margin beside the text: in its corner it covers none of it.
+  function fitWidth() {
+    var text = article ? article.querySelector(".prose") : document.querySelector(".cpage .entry"), r, free;
+    if (!panel || panel.hidden) return;
+    panel.style.removeProperty("--w");
+    if (text) {
+      r = text.getBoundingClientRect();
+      free = FA ? r.left : document.documentElement.clientWidth - r.right;
+      if (free >= 296) panel.style.setProperty("--w", Math.round(Math.min(340, free - 28)) + "px");
+    }
+    fits();
+  }
+  function fits() { var b = panel.querySelector(".msgs"); panel.classList.toggle("fits", b.scrollHeight <= b.clientHeight + 1); }
+  window.addEventListener("resize", fitWidth);
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", function () { if (panel && !panel.hidden && !drag) { glide(); keyboard(); } });
+    window.visualViewport.addEventListener("scroll", keyboard);
+  }
+
+  /* ---- opening and putting away */
+  // The sign in the site bar tells what a closed box is doing: an answer is on its way ("busy") or has come ("ready").
+  function signal(what) {
+    if (!launcher) return;
+    launcher.classList.toggle("busy", what === "busy");
+    launcher.classList.toggle("ready", what === "ready");
   }
   function open() {
     if (!panel) build();
-    if (panel.classList.contains("mini")) minimise(false);
+    signal("");
     panel.hidden = false;
-    fitMargin();
     document.body.classList.add("chat-open");
     if (launcher) launcher.setAttribute("aria-expanded", "true");
+    put();
+    fitWidth();
     paint();
-    fitKeyboard();
+    keyboard();
     // On phones, don't pop the keyboard up over the answer; tap the box to type.
     if (!matchMedia("(pointer: coarse)").matches) setTimeout(function () { panel.querySelector("textarea").focus({ preventScroll: true }); }, 50);
   }
-  // Drag the panel by its header when it covers the lines you are reading (not on phones, where it is a sheet).
-  function dragBy(head) {
-    var from = null;
-    head.addEventListener("pointerdown", function (e) {
-      if (e.button || window.innerWidth <= 600 || e.target.closest("button, select")) return;
-      var r = panel.getBoundingClientRect();
-      from = { x: e.clientX - r.left, y: e.clientY - r.top, cx: e.clientX, cy: e.clientY };
-      panel.dragged = false;
-      head.setPointerCapture(e.pointerId);
-      panel.classList.add("drag");
-    });
-    head.addEventListener("pointermove", function (e) {
-      if (!from || (!panel.dragged && Math.abs(e.clientX - from.cx) + Math.abs(e.clientY - from.cy) < 4)) return;
-      panel.dragged = true;
-      panel.classList.add("moved");
-      panel.style.right = panel.style.bottom = "auto";
-      panel.style.left = Math.max(8, Math.min(window.innerWidth - panel.offsetWidth - 8, e.clientX - from.x)) + "px";
-      panel.style.top = Math.max(8, Math.min(window.innerHeight - panel.offsetHeight - 8, e.clientY - from.y)) + "px";
-    });
-    ["pointerup", "pointercancel"].forEach(function (ev) { head.addEventListener(ev, function () { from = null; panel.classList.remove("drag"); }); });
-  }
-  function toCorner() { // back to its corner
-    panel.classList.remove("moved");
-    panel.style.left = panel.style.top = panel.style.right = panel.style.bottom = "";
-  }
-  window.addEventListener("resize", function () { if (!panel) return; if (panel.classList.contains("moved")) toCorner(); fitMargin(); });
-  // iPhone and Android keyboards cover fixed panels; lift the sheet above the keyboard instead.
-  function fitKeyboard() {
-    var vv = window.visualViewport;
-    if (!panel || !vv || window.innerWidth > 600 || panel.classList.contains("mini")) { if (panel) { panel.style.bottom = ""; panel.style.maxHeight = ""; } return; }
-    var covered = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
-    panel.style.bottom = covered ? covered + "px" : "";
-    panel.style.maxHeight = covered ? (vv.height - 12) + "px" : "";
-  }
-  if (window.visualViewport) {
-    window.visualViewport.addEventListener("resize", fitKeyboard);
-    window.visualViewport.addEventListener("scroll", fitKeyboard);
-  }
   function close(keepFocus) {
     if (!panel || panel.hidden) return;
+    openMenu(false);
     panel.hidden = true;
-    minimise(false);
-    toCorner();
+    wantKey = false;
     document.body.classList.remove("chat-open");
+    if (abort) signal("busy");
     if (!launcher) return;
     launcher.setAttribute("aria-expanded", "false");
     if (!keepFocus) launcher.focus({ preventScroll: true });
   }
-  // Easy to put away: Escape, or a click anywhere on the page. Selecting text on the page keeps it open.
+  // It stays until you close it: with its ×, with Escape, or with the sign in the site bar. A click on the page only folds the menu.
   document.addEventListener("click", function (e) {
-    if (!panel || panel.hidden || panel.classList.contains("mini") || !e.target.isConnected) return;
-    if (e.target.closest(".chat, #ask, .hl-bar, .hl-pop, .termcard, .linkwin")) return;
-    var sel = window.getSelection && window.getSelection();
-    if (sel && !sel.isCollapsed) return;
-    close(true);
+    if (panel && !panel.hidden && e.target.isConnected && !e.target.closest(".chat")) openMenu(false);
   });
-  var FOLLOW = FA ? [["ساده‌تر", "این را ساده‌تر و با یک مثالِ روزمره توضیح بده."],
-    ["یک مثال", "یک مثالِ واقعی و ملموس بزن."],
-    ["قوی‌ترین اعتراض", "قوی‌ترین اعتراض به این چیست و بهترین پاسخ به آن کدام است؟"],
-    ["از من بپرس", "یک پرسش از من بپرس تا ببینی درست فهمیده‌ام یا نه."],
-    ["In English", "Explain that in English."]]
-    : [["Simpler, please", "Explain that more simply, with an everyday example."],
-    ["An example", "Give me a concrete, real-life example."],
-    ["Strongest objection", "What is the strongest objection to this, and the best reply?"],
-    ["Quiz me", "Ask me one question to check I understood this."],
-    ["به فارسی", "این را به فارسی توضیح بده."]];
-  function paintFooter() {
-    var eng = engine(), dep = panel.querySelector(".depth"), deep = settings().depth === "deep";
-    panel.querySelector(".eng").textContent = eng.kind === "handoff" ? "" : eng.label; // without a key, the card itself says where the question goes
-    dep.hidden = !(eng.kind === "anthropic" && eng.model !== "claude-haiku-4-5");
-    dep.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", (b.getAttribute("data-depth") === "deep") === deep ? "true" : "false"); });
+
+  /* ---- drawing it */
+  function shape() { // a bare line has round ends; with anything above it, it is a card
+    panel.classList.toggle("bare", ["msgs", "menu", "quote"].every(function (k) { return panel.querySelector("." + k).hidden; }));
+    fits();
+  }
+  // What would be sent now: the typed question or, with a passage or to start a quiz, a ready one.
+  function question() {
+    var t = panel.querySelector("textarea").value.trim(), c = chat();
+    if (t) return t;
+    if (pendingQuote) return T("Explain this passage.", "این متن را توضیح بده.");
+    return c.mode === "quiz" && !c.messages.length ? T("Quiz me.", "از من بپرس.") : "";
+  }
+  function paintSend() {
+    var b = panel.querySelector(".send"), t = abort ? T("Stop", "توقف") : T("Send", "فرستادن");
+    b.hidden = !abort && !question();
+    panel.classList.toggle("has-text", !!panel.querySelector("textarea").value);
+    b.title = t;
+    b.setAttribute("aria-label", t);
   }
   function msgHTML(m, i, isLast, busy) {
     if (m.role === "user") return '<div class="m u" dir="auto">' + md(m.content) + "</div>";
-    if (m.handoff) return '<div class="m a">' + handoffHTML(m.handoff) + "</div>";
+    if (m.handoff) return '<div class="m a">' + handoffHTML(m.handoff, isLast) + "</div>";
     var html = '<div class="m a">' + (m.content ? md(m.content) : '<span class="typing" aria-label="' + T("Thinking", "در حال فکر") + '"><i></i><i></i><i></i></span>');
     if (m.content && !(isLast && busy)) {
-      html += '<div class="acts"><button type="button" data-act="copy" data-i="' + i + '">' + T("Copy", "رونوشت") + '</button><button type="button" data-act="save" data-i="' + i + '">' + T("Save to notebook", "ذخیره در دفترچه") + "</button></div>";
-      if (isLast) {
-        html += '<div class="follow">' + (m.error ? '<button type="button" data-act="retry">' + T("Try again", "دوباره") + "</button>" : "") +
-          FOLLOW.map(function (f) { return '<button type="button" data-act="follow" data-text="' + esc(f[1]) + '">' + esc(f[0]) + "</button>"; }).join("") + "</div>";
-      }
+      html += '<div class="acts">' + (m.error ? (isLast ? '<button type="button" class="again" data-act="retry">' + T("Try again", "دوباره") + "</button>" : "")
+        : '<button type="button" data-act="copy" data-i="' + i + '"' + named(T("Copy", "رونوشت")) + ">" + sign("copy") + "</button>" +
+          '<button type="button" data-act="save" data-i="' + i + '"' + named(T("Save to notebook", "ذخیره در دفترچه")) + ">" + sign("save") + "</button>") + "</div>";
     }
     return html + "</div>";
   }
-  function nearBottom(box) { return box.scrollHeight - box.scrollTop - box.clientHeight < 90; }
+  // An answer is read from its beginning: the last question goes to the top of the box, and the answer runs on below it.
+  var lead = true; // until the reader scrolls
+  function toQuestion() {
+    var box = panel.querySelector(".msgs"), qs = box.querySelectorAll(".m.u"), q = qs[qs.length - 1];
+    if (q && lead) box.scrollTop += q.getBoundingClientRect().top - box.getBoundingClientRect().top - 4;
+  }
   function updateLast() {
-    // While an answer streams in, redraw only that message, and follow it only if you are at the bottom.
+    // While an answer streams in, redraw only that message.
+    if (panel.hidden) return;
     var box = panel.querySelector(".msgs"), c = chat(), els = box.querySelectorAll(".m");
     if (!els.length) return paint();
-    var stick = nearBottom(box), m = c.messages[c.messages.length - 1];
+    var m = c.messages[c.messages.length - 1];
     var tmp = document.createElement("div");
     tmp.innerHTML = msgHTML(m, c.messages.length - 1, true, !!abort);
     els[els.length - 1].replaceWith(tmp.firstChild);
-    if (stick) box.scrollTop = box.scrollHeight;
+    fits();
+    toQuestion();
+  }
+  function setupHTML() {
+    var prov = (panel.querySelector(".setup select[name=prov]") || {}).value || "anthropic";
+    var modelField = prov === "anthropic"
+      ? '<select name="model" aria-label="' + T("Model", "مدل") + '">' + MODELS.anthropic.map(function (m) { return '<option value="' + m.id + '">' + m.name + "</option>"; }).join("") + "</select>"
+      : '<input name="model" dir="ltr" aria-label="' + T("Model", "مدل") + '" placeholder="' + (prov === "openai" ? "gpt-5-mini" : T("model name, e.g. from openrouter.ai/models", "نامِ مدل، مثلاً از openrouter.ai/models")) + '" autocomplete="off">';
+    return '<div class="setup"><p>' + T("Add your own API key once to get answers here. It is saved to your Google Drive, so every device you sign in on has it.",
+      "یک بار کلیدِ API خودتان را وارد کنید تا همین‌جا پاسخ بگیرید. کلید در گوگل‌درایوتان ذخیره می‌شود و در هر دستگاهی که با آن وارد شوید در دسترس است.") + "</p>" +
+      '<div class="row"><select name="prov" aria-label="' + T("Provider", "سرویس‌دهنده") + '">' +
+      [["anthropic", "Claude"], ["openai", "ChatGPT"], ["openrouter", "OpenRouter"]].map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === prov ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") +
+      "</select>" + modelField + '</div><div class="row"><input name="key" type="password" dir="ltr" autocomplete="off" spellcheck="false" aria-label="' + T("API key", "کلیدِ API") + '" placeholder="' + T("Paste your API key", "کلیدِ API را بچسبانید") + '">' +
+      '<button type="button" data-act="setup">' + T("Save", "ذخیره") + '</button></div><p class="msg">' + T("Tip: give the key a monthly spending limit with the provider.", "نکته: نزدِ سرویس‌دهنده برای کلید سقفِ هزینهٔ ماهانه بگذارید.") + "</p></div>";
   }
   function paint() {
     if (!panel || panel.hidden) return;
-    var c = chat(), eng = engine(), box = panel.querySelector(".msgs");
-    panel.querySelector("select.mode").value = c.mode || "explain";
-    paintFooter();
-    panel.querySelector("textarea").placeholder = MODES[c.mode || "explain"].hint + "…";
-    var q = panel.querySelector(".quote");
+    var c = chat(), eng = engine(), mode = MODES[c.mode] ? c.mode : "explain";
+    var box = panel.querySelector(".msgs"), q = panel.querySelector(".quote"), more = panel.querySelector(".more");
+    if (eng.full || !signedIn()) wantKey = false;
+    box.innerHTML = wantKey ? setupHTML()
+      : c.messages.length ? c.messages.map(function (m, i) { return msgHTML(m, i, i === c.messages.length - 1, !!abort); }).join("")
+      // a free assistant on the page (ai-config.js) is named here, as the privacy page says
+      : eng.kind === "openai" && !eng.full ? '<p class="fine">' + T("Answers come from ", "پاسخ‌ها از ") + "<b>" + esc(eng.label) + "</b>" + T(", which sees only the section you are reading.", " است که فقط بخشی را که می‌خوانید می‌بیند.") + "</p>" : "";
+    box.hidden = !box.innerHTML;
+    lead = true;
+    if (!wantKey) toQuestion();
     q.hidden = !pendingQuote;
-    if (pendingQuote) q.innerHTML = "<span>“" + esc(pendingQuote.slice(0, 220)) + (pendingQuote.length > 220 ? "…" : "") + '”</span><button type="button" data-act="unquote" aria-label="' + T("Remove quote", "حذفِ نقل‌قول") + '">✕</button>';
-    if (!c.messages.length) {
-      if (signedIn() && eng.kind !== "anthropic" && !eng.full) {
-        // Signed in but no key yet: set it up right here, without leaving the page.
-        var prov = (panel.querySelector(".setup select[name=prov]") || {}).value || "anthropic";
-        var modelField = prov === "anthropic"
-          ? '<select name="model">' + MODELS.anthropic.map(function (m) { return '<option value="' + m.id + '">' + m.name + "</option>"; }).join("") + "</select>"
-          : '<input name="model" dir="ltr" placeholder="' + (prov === "openai" ? "gpt-5-mini" : T("model name, e.g. from openrouter.ai/models", "نامِ مدل، مثلاً از openrouter.ai/models")) + '" autocomplete="off">';
-        box.innerHTML = '<div class="empty"><p>' + T("Add your own API key once to chat here. It is saved to your Google Drive, so every device you sign in on has it.",
-          "یک بار کلیدِ API خودتان را وارد کنید تا همین‌جا گفت‌وگو کنید. کلید در گوگل‌درایوتان ذخیره می‌شود و در هر دستگاهی که با آن وارد شوید در دسترس است.") + "</p>" +
-          '<div class="setup"><b>' + T("Your key", "کلیدِ شما") + '</b><div class="row"><select name="prov" aria-label="' + T("Provider", "سرویس‌دهنده") + '">' +
-          [["anthropic", "Claude"], ["openai", "ChatGPT"], ["openrouter", "OpenRouter"]].map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === prov ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") +
-          '</select>' + modelField + '</div><div class="row"><input name="key" type="password" dir="ltr" autocomplete="off" spellcheck="false" aria-label="' + T("API key", "کلیدِ API") + '" placeholder="' + T("Paste your API key", "کلیدِ API را بچسبانید") + '">' +
-          '<button type="button" data-act="setup">' + T("Save", "ذخیره") + '</button></div><p class="msg">' + T("Tip: give the key a monthly spending limit with the provider.", "نکته: نزدِ سرویس‌دهنده برای کلید سقفِ هزینهٔ ماهانه بگذارید.") + "</p></div>" +
-          '<p class="fine">' + T("No key? Just ask below and your question is prepared for the free ChatGPT or Claude website.", "کلید ندارید؟ همین پایین بپرسید تا پرسشتان برای وبگاهِ رایگانِ ChatGPT یا Claude آماده شود.") + "</p></div>";
-        return;
-      }
-      box.innerHTML = '<div class="empty"><div class="sugg">' + suggestions().map(function (q) {
-          return '<button type="button" data-act="suggest" data-text="' + esc(q[1]) + '" title="' + esc(q[1]) + '">' + esc(q[0]) + "</button>";
-        }).join("") + "</div>" +
-        (eng.kind === "handoff" ? '<p class="fine">' + T("Your question opens in the free ChatGPT or Claude. To get answers right here, ", "پرسشتان در نسخهٔ رایگانِ ChatGPT یا Claude باز می‌شود. برای گرفتنِ پاسخ در همین‌جا، ") +
-          '<a href="' + HOME + 'account/#ai">' + T("add your own key", "کلیدِ خودتان را بیفزایید") + "</a>.</p>"
-          : !eng.full ? '<p class="fine">' + T("The free assistant sees only the section you are reading. ", "دستیارِ رایگان فقط بخشی را که می‌خوانید می‌بیند. ") +
-            '<a href="' + HOME + 'account/#ai">' + T("Add your own key", "کلیدِ خودتان را بیفزایید") + "</a>" + T(" for the whole chapter.", " تا کلِ فصل را ببیند.") + "</p>" : "") + "</div>";
-      return;
-    }
-    box.innerHTML = c.messages.map(function (m, i) { return msgHTML(m, i, i === c.messages.length - 1, !!abort); }).join("");
-    box.scrollTop = box.scrollHeight;
+    if (pendingQuote) q.innerHTML = '<span dir="auto">' + esc(pendingQuote.slice(0, 220)) + (pendingQuote.length > 220 ? "…" : "") + '</span><button type="button" data-act="unquote"' + named(T("Remove passage", "حذفِ متن")) + ">" + sign("close") + "</button>";
+    panel.querySelector("textarea").placeholder = mode === "quiz" && c.messages.length ? T("Your answer…", "پاسخِ شما…") : MODES[mode].ask;
+    more.classList.toggle("moded", mode !== "explain");
+    more.title = T("Options", "گزینه‌ها") + (mode === "explain" ? "" : " · " + MODES[mode].label);
+    more.setAttribute("aria-label", more.title);
+    paintSend();
+    shape();
   }
   function saveToNotes(q, a) {
     if (!window.EpisNotes || !a) return;
@@ -526,16 +642,19 @@
     if (navigator.clipboard) navigator.clipboard.writeText(prompt).catch(function () {});
     return prompt.slice(0, 6000);
   }
-  function handoffHTML(prompt) {
+  function handoffHTML(prompt, isLast) {
     var q = encodeURIComponent(prompt);
-    return '<div class="handoff"><p>' + T("I copied your question, with the passage, to the clipboard. Open a free assistant and it will be filled in (or just paste):",
-        "پرسشتان را همراه با متن رونوشت کردم. یک دستیارِ رایگان را باز کنید تا پرسش در آن نوشته شود (یا خودتان بچسبانید):") + "</p>" +
-      '<a class="btn" target="_blank" rel="noopener" href="https://chatgpt.com/?q=' + q + '">' + T("Open in ChatGPT", "باز کردن در ChatGPT") + "</a>" +
-      '<a class="btn" target="_blank" rel="noopener" href="https://claude.ai/new?q=' + q + '">' + T("Open in Claude", "باز کردن در Claude") + "</a></div>";
+    function go(name, url) { return '<a class="btn" target="_blank" rel="noopener" href="' + url + q + '">' + name + "</a>"; }
+    return '<div class="handoff"><p>' + T("Your question is ready, with the passage. Open it in:", "پرسشتان همراه با متن آماده است. در کدام باز شود؟") + "</p>" +
+      go("ChatGPT", "https://chatgpt.com/?q=") + go("Claude", "https://claude.ai/new?q=") +
+      (isLast ? '<p class="fine">' + T("If it opens empty, paste the question (it is already copied). For answers right here, ", "اگر خالی باز شد، پرسش را بچسبانید (رونوشت شده است). برای گرفتنِ پاسخ در همین‌جا، ") +
+        '<a data-act="key" href="' + HOME + 'account/#ai">' + T("add your own key", "کلیدِ خودتان را بیفزایید") + "</a>.</p>" : "") + "</div>";
   }
   function submit() {
-    var ta = panel.querySelector("textarea"), text = ta.value.trim();
+    var ta = panel.querySelector("textarea"), text = question();
     if (!text || abort) return;
+    wantKey = false;
+    openMenu(false);
     ta.value = ""; ta.style.height = "auto";
     var c = chat(), eng = engine();
     var content = pendingQuote ? T("About this passage:", "دربارهٔ این متن:") + "\n> " + pendingQuote.replace(/\n+/g, " ") + "\n\n" + text : text;
@@ -576,8 +695,8 @@
       live = null;
       panel.classList.remove("busy");
       if (!reply.content) reply.content = "*(" + T("no answer", "بی‌پاسخ") + ")*";
-      saveChat(c); updateLast();
-      if (panel.classList.contains("mini")) panel.classList.add("ready"); // a dot: the answer has come
+      saveChat(c); updateLast(); paintSend();
+      if (panel.hidden) signal("ready");
     });
   }
 
@@ -591,9 +710,9 @@
       submit();
     }
   };
-  if (launcher) launcher.addEventListener("click", function () { if (panel && !panel.hidden && !panel.classList.contains("mini")) close(); else open(); });
+  if (launcher) launcher.addEventListener("click", function () { if (panel && !panel.hidden) close(); else open(); });
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && panel && !panel.hidden && !e.defaultPrevented) { close(); return; }
+    if (e.key === "Escape" && panel && !panel.hidden && !e.defaultPrevented) { if (panel.querySelector(".menu").hidden) close(); else openMenu(false); return; }
     if ((e.key === "i" || e.key === "I") && launcher && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); open(); }
   });
   document.addEventListener("epis:account", paint);

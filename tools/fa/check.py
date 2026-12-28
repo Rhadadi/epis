@@ -26,6 +26,10 @@ PLAIN = {
     r"پدید (?:آ|می)\w*": "به وجود آمد", r"نخستین": "اولین", r"سودمند\w*": "مفید", r"نیرومند\w*": "قوی", r"خاستگاه\w*": "جایی که از آن آمده",
     r"سزاوار\w*": "شایسته", r"درخور\w*": "شایستهٔ", r"انگاشت\w*|می‌انگار\w*": "فرض کرد", r"پیش (?:کشید|می‌کش)\w*": "مطرح کرد",
     r"به شمار (?:آ|می)\w*": "حساب می‌شود", r"(?:می‌|ب)?انجام(?:د|ید|ند)": "به … می‌رسد", r"چیر(?:ه|گی)\w*": "مسلط", r"رخنه\w*": "شکاف، نقص",
+    # found with Pasban (see STYLE.md, rule 3)
+    r"خاطرنشان": "اشاره، یادآوری", r"به تعبیر": "به قولِ", r"محک(?:ی)?": "معیار، سنجیدن", r"همچون": "مثلِ، به‌عنوانِ", r"برخی": "بعضی",
+    r"زائد": "اضافی", r"عجولانه": "شتاب‌زده", r"فیصله": "حل", r"رجوع": "مراجعه", r"منطبق\w*": "یکی، جور",
+    r"(?:از|مگر|شرط) آنکه": "… اینکه",
 }
 
 
@@ -83,7 +87,7 @@ def findings(n):
     p = VOWELS.sub("", t)
     long = [f"{k} words: {s[:110]}…" for k, s in sentences(t) if k > LONG]
     words = [f"{m.group(0)} ({plain}): {around(p, m)}" for pat, plain in PLAIN.items()
-             for m in re.finditer(r"(?<![\u0600-\u06ff\u200c])(?:" + pat + r")(?![\u0600-\u06ff\u200c])", p)]
+             for m in re.finditer(r"(?<![\u0600-\u06ff\u200c])(?:" + pat.replace(r"\w", r"[\w\u200c]") + r")(?![\u0600-\u06ff\u200c])", p)]
     codes = [around(t, m) for m in CODES.finditer(t)]
     return {"sentences over %d words" % LONG: long, "bookish words": words, "source codes in the text": codes,
             "voice: vowel missing": voice(n), "bold, but no English name": no_english(n, t)}

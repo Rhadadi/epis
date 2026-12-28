@@ -41,6 +41,8 @@ The frontend uses `assets/pwa-config.js`; no secret belongs in it. The static bu
 
 Copy the service files to `C:\sites\epis-api` and run `docker compose -p epis-study up -d --build`. The repeatable first-deployment script is `tools/pwa/deploy-server.ps1`; it validates and backs up Caddy before changing its one route. It deliberately never changes the Epis DNS record or replaces GitHub Pages hosting.
 
+Docker Desktop's registry credential helper may be inaccessible from a Windows SSH session. In that case, build `epis-study:1.0.0` on the Linux home server, run the tests in that image, export it with `docker save`, and import it on Windows with `docker load`. Then run `deploy-server.ps1 -UseLoadedImage`. The compose configuration uses the loaded image without a registry pull. This leaves the Windows user's registry credentials and Docker settings unchanged.
+
 For rollback, rebuild the previous service source with the same compose project and volume. Restore the saved `Caddyfile.bak-epis-pwa-*` if removing the API route, validate it and reload Caddy. Keep the volume for recovery; `docker compose down -v` would permanently remove account data and keys.
 
 ## Platform references
