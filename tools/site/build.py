@@ -83,6 +83,8 @@ FA_TRACKS = {}
 # Narrated chapters whose text was revised after the recording was made: (language, chapter). Their page and their
 # read-along page say so. Remove a chapter here once its new recording is in.
 OLDER_RECORDING = {("fa", 2), ("fa", 3)}
+# Narrated chapters where only some words were made simpler after the recording: a line in the listening menu says so.
+WORDS_CHANGED = {("fa", n) for n in range(1, 17)} - OLDER_RECORDING
 FA_AUDIO = False
 FA_DIGITS = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
 
@@ -1084,6 +1086,8 @@ def build_chapter(ch, chapters, md, art, svgs_later, C):
                            if chapter_sync(ch) else "")
         older = (f'<span class="older">{L("The recording reads the earlier text of this chapter.", "صدا متنِ قبلیِ این فصل را می‌خواند.")}</span>'
                  if (LANG, ch.num) in OLDER_RECORDING else "")
+        words = (f'<p class="lnote">{L("In a few sentences the recording uses other words than the page.", "در چند جمله، بعضی واژه‌های صدا با متنِ صفحه فرق دارد.")}</p>'
+                 if (LANG, ch.num) in WORDS_CHANGED else "")
         # one slim row: play, what it is, and a small menu (save, download, read along, EPUB, the sections)
         listen_card = (f'<section class="listen" data-audio="{audio_dir(root, ch.track)}{ch.track["file"]}" data-size="{track_bytes(ch.track)}" {readalong_attrs}data-thumb="{art.src(ch.art, root, 640)}" '
                        f'data-title="{attr(ch.label + ": " + ch.title)}" data-sections="{attr(json.dumps(sections, ensure_ascii=False))}" '
@@ -1096,7 +1100,7 @@ def build_chapter(ch, chapters, md, art, svgs_later, C):
                        f'aria-label="{L("Sections, download and more", "بخش‌ها، دریافت و بیشتر")}" title="{L("Sections, download and more", "بخش‌ها، دریافت و بیشتر")}">'
                        f'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/>'
                        f'<circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg></button>'
-                       f'<div class="lmenu" hidden><div class="lacts"></div>'
+                       f'<div class="lmenu" hidden><div class="lacts"></div>{words}'
                        f'<p class="kicker">{L("Sections", "بخش‌ها")}</p><ol class="lsecs">{secs}</ol></div></section>')
         actions += listen_card
     dek = cite = None
@@ -2269,7 +2273,10 @@ def build_credits(art):
                 f'KFGQPC Uthman Taha Naskh belongs to the King Fahd Glorious Quran Printing Complex and is used unmodified under <a href="{root}assets/fonts/licenses/kfgqpc-naskh-EULA.txt">its licence</a>.',
                 f'نازلی و هما، ساختهٔ شریف فارسی‌وب، با <a href="{root}assets/fonts/licenses/farsiweb-GPL.txt">مجوزِ عمومیِ گنو (GPL)</a> منتشر شده‌اند. '
                 f'نسخِ عثمان طه از آنِ مجتمعِ ملک فهد برای چاپِ قرآن است و بی‌تغییر، طبقِ <a href="{root}assets/fonts/licenses/kfgqpc-naskh-EULA.txt">مجوزِ خودش</a>، به کار رفته است.')
-            + '</p></div></main>')
+            + "</p>" + L("", '<h2>واژه‌های متنِ فارسی</h2><p>برای پیدا کردنِ واژه‌های سخت در فصل‌های فارسی، از برنامهٔ '
+                         '<a href="https://github.com/keyaruga33/pasban-py">pasban-py</a> و فهرستِ واژه‌های '
+                         '<a href="https://pasbans.ir">پاسبان</a> (با مجوزِ <a href="https://github.com/keyaruga33/pasban_db">ODbL</a>) هم کمک گرفته‌ایم.</p>')
+            + '</div></main>')
     return body
 
 

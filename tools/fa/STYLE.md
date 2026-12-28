@@ -31,6 +31,11 @@ If a word would sound odd in a conversation, use the ordinary one: پاره → 
 بی‌آنکه → بدونِ اینکه؛ پدید آمد → به وجود آمد؛ کوشید → سعی کرد. The longer list is in `check.py`. A technical term stays, with a plain
 explanation the first time.
 
+[Pasban](https://github.com/keyaruga33/pasban-py) marks the foreign words of a text and suggests pure Persian ones (its word list, ODbL,
+is a separate download and is not kept here). Use it to **find** words, not to replace them: it marks a quarter of all the words, and
+many of its suggestions are words nobody says («کتاب» → «نبیگ»). Take a suggestion only when it is the more common word. Often the
+everyday word is the Arabic one: «مفید», not «سودمند»; «قوی», not «نیرومند».
+
 ## 4. No source codes in the text
 
 B18, 97a or 1094b24 mean nothing to most readers. Name the author and the work in the sentence. Put the exact place at the end of the
@@ -78,4 +83,5 @@ One caution where a reader could really be misled is enough. A chapter full of c
    re-records only what changed).
 5. Publish text and recording together: the narrated chapters are locked by `tools/site/frozen.py` (`--update` after a change the
    owner asked for). If the text goes first, list the chapter in `OLDER_RECORDING` in `tools/site/build.py`: its page then says that
-   the recording reads the earlier text.
+   the recording reads the earlier text. If only some words changed, list it in `WORDS_CHANGED`, and before the next recording carry the new
+   words over from the chapter's history (`git log -p -- guide/fa/NN-*.md`) into `narration/NN-*.txt`.

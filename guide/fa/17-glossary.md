@@ -30,7 +30,7 @@
 
 **اثرِ قاب‌بندی (Framing effect).** اینکه توصیف‌های منطقاً هم‌ارز از گزینه‌های یکسان به انتخاب‌های متفاوتی بینجامند. → [فصل ۱۴](14-psychology-of-reasoning.md#framing-effects)
 
-**اجماعِ علمی (Consensus, scientific).** توافقِ بیشترِ کارشناسانِ یک رشته، که معمولاً از هم‌گراییِ رشته‌های مستقلِ شواهد پدید می‌آید. → [فصل ۱۰](10-science-and-evidence.md#scientific-consensus)
+**اجماعِ علمی (Consensus, scientific).** توافقِ بیشترِ کارشناسانِ یک رشته، که معمولاً از هم‌گراییِ رشته‌های مستقلِ شواهد به وجود می‌آید. → [فصل ۱۰](10-science-and-evidence.md#scientific-consensus)
 
 **احتمالِ پیشین (Prior probability).** احتمالِ یک فرضیه پیش از در نظر گرفتنِ شاهدِ تازه. → [فصل ۹](09-induction-probability-bayes.md#bayes-theorem)
 
@@ -62,7 +62,7 @@
 
 **اصلِ انسداد (Closure principle).** اگر p را بدانید و بدانید که p مستلزمِ q است، q را می‌دانید (یا در جایگاهی هستید که بدانید). → [فصل ۸](08-skepticism.md#the-closure-argument)
 
-**اصلِ تحقیق‌پذیری (Verification principle).** ادعای پوزیتیویست‌های منطقی که جمله‌ای فقط وقتی معنادار است که تحلیلی باشد یا از راهِ تجربه وارسی‌پذیر. → [فصل ۲](02-history-of-epistemology.md#logical-positivism)
+**اصلِ تحقیق‌پذیری (Verification principle).** ادعای پوزیتیویست‌های منطقی که جمله‌ای فقط وقتی معنادار است که تحلیلی باشد یا بشود درستی‌اش را با تجربه معلوم کرد. → [فصل ۲](02-history-of-epistemology.md#logical-positivism)
 
 **اصلِ حسنِ ظن (Charity, principle of).** فهمیدنِ حرفِ دیگران به معقول‌ترین شکلِ ممکن. → [فصل ۳](03-logic-and-arguments.md#the-principle-of-charity)
 
@@ -134,7 +134,7 @@
 
 **تجربه‌گرایی (Empiricism).** این دیدگاه که معرفت عمدتاً یا کاملاً از تجربه می‌آید. → [فصل ۲](02-history-of-epistemology.md#the-early-modern-revolution)
 
-**تحلیلی (Analytic).** درست فقط به‌خاطرِ معنا (یا، به تعبیرِ کانت، محمول درونِ مفهومِ موضوع است). «همهٔ مجردها ازدواج نکرده‌اند.» → [فصل ۱](01-what-is-epistemology.md#analytic-and-synthetic)
+**تحلیلی (Analytic).** درست فقط به‌خاطرِ معنا (یا، به قولِ کانت، محمول درونِ مفهومِ موضوع است). «همهٔ مجردها ازدواج نکرده‌اند.» → [فصل ۱](01-what-is-epistemology.md#analytic-and-synthetic)
 
 **تحویل‌گرایی دربارهٔ گواهی (Reductionism, about testimony).** این دیدگاه که توجیهِ گواهی به ادراک، حافظه و استنتاج برمی‌گردد. تحویل‌گراییِ *سراسری* به کارنامهٔ کلیِ گواهی تکیه می‌کند؛ تحویل‌گراییِ *موضعی* برای اعتماد به هر گوینده دلیل‌های مشخص می‌خواهد. → [فصل ۷](07-sources-of-knowledge.md#reductionism)
 
@@ -168,7 +168,7 @@
 
 ## ج
 
-**جزم‌گرایی (Dogmatism, Pryor's technical sense).** به معنای فنیِ پرایر: این دیدگاه که تجربهٔ ادراکی بی‌واسطه و در نگاهِ نخست توجیه می‌آورد، بی‌آنکه از قبل لازم باشد قابل‌اعتماد بودنِ ادراک را موجه کرده باشیم. → [فصل ۸](08-skepticism.md#dogmatism)
+**جزم‌گرایی (Dogmatism, Pryor's technical sense).** به معنای فنیِ پرایر: این دیدگاه که تجربهٔ ادراکی بی‌واسطه و در نگاهِ نخست توجیه می‌آورد، بدونِ اینکه از قبل لازم باشد قابل‌اعتماد بودنِ ادراک را موجه کرده باشیم. → [فصل ۸](08-skepticism.md#dogmatism)
 
 ## چ
 
@@ -270,7 +270,7 @@
 
 ## ض
 
-**ضدواقع‌گرایی (Anti-realism).** این دیدگاه که حقیقت در یک حوزه به چیزی گره خورده که می‌توانیم وارسی یا تشخیص دهیم؛ یا (در فلسفهٔ علم) اینکه لازم نیست باور کنیم نظریه‌ها دربارهٔ چیزهای مشاهده‌ناپذیر درست‌اند. → [فصل ۱۱](11-truth-and-relativism.md#realism-and-anti-realism)، [فصل ۱۰](10-science-and-evidence.md#scientific-realism-and-anti-realism)
+**ضدواقع‌گرایی (Anti-realism).** این دیدگاه که حقیقت در یک حوزه به چیزی گره خورده که می‌توانیم بررسی یا تشخیص دهیم؛ یا (در فلسفهٔ علم) اینکه لازم نیست باور کنیم نظریه‌ها دربارهٔ چیزهای مشاهده‌ناپذیر درست‌اند. → [فصل ۱۱](11-truth-and-relativism.md#realism-and-anti-realism)، [فصل ۱۰](10-science-and-evidence.md#scientific-realism-and-anti-realism)
 
 **ضمانت (Warrant).** هر چیزی که باورِ درست را به معرفت تبدیل می‌کند (اصطلاحِ پلنتینگا). → [فصل ۱](01-what-is-epistemology.md#the-basic-vocabulary)
 
@@ -346,9 +346,9 @@
 
 **مبناگرایی (Foundationalism).** این دیدگاه که باورهای موجه در نهایت بر باورهای پایه‌ای تکیه دارند که بی‌استنتاج موجه‌اند. → [فصل ۶](06-justification.md#foundationalism)
 
-**محافظه‌کاریِ پدیداری (Phenomenal conservatism).** اگر به نظرِ S برسد که p، آنگاه S به همین دلیل مقداری توجیه برای p دارد، مگر آنکه ابطال‌کننده‌ای در کار باشد. → [فصل ۶](06-justification.md#phenomenal-conservatism)
+**محافظه‌کاریِ پدیداری (Phenomenal conservatism).** اگر به نظرِ S برسد که p، آنگاه S به همین دلیل مقداری توجیه برای p دارد، مگر اینکه ابطال‌کننده‌ای در کار باشد. → [فصل ۶](06-justification.md#phenomenal-conservatism)
 
-**مخدوش‌گری (Confounding).** وجودِ عاملِ سومی که علتِ هر دو متغیرِ همبسته است و همبستگیِ گمراه‌کننده‌ای پدید می‌آورد. → [فصل ۱۰](10-science-and-evidence.md#correlation-and-causation)
+**مخدوش‌گری (Confounding).** وجودِ عاملِ سومی که علتِ هر دو متغیرِ همبسته است و همبستگیِ گمراه‌کننده‌ای به وجود می‌آورد. → [فصل ۱۰](10-science-and-evidence.md#correlation-and-causation)
 
 **مدلِ تولمین (Toulmin model).** مدلی از استدلال با ادعا، داده، مجوز، پشتوانه، قید و ردیه. → [فصل ۳](03-logic-and-arguments.md#the-toulmin-model)
 
@@ -410,7 +410,7 @@
 
 ## ن
 
-**نرخِ پایه (Base rate).** فراوانیِ اولیهٔ چیزی در یک جمعیت؛ نادیده گرفتنش به «نادیده گرفتنِ نرخِ پایه» می‌انجامد. → [فصل ۹](09-induction-probability-bayes.md#base-rate-neglect)
+**نرخِ پایه (Base rate).** فراوانیِ اولیهٔ چیزی در یک جمعیت؛ نادیده گرفتنش همان خطای «نادیده گرفتنِ نرخِ پایه» است. → [فصل ۹](09-induction-probability-bayes.md#base-rate-neglect)
 
 **نزاعِ لفظی (Verbal dispute).** اختلافی که فقط به کاربردهای متفاوتِ یک کلمه بستگی دارد. → [فصل ۴](04-language-concepts-and-definitions.md#verbal-disputes)
 
@@ -426,7 +426,7 @@
 
 **نظریهٔ دوفرایندی (Dual-process theory).** این دیدگاه که شناخت دو نوع فرایند دارد: سریع و شهودی (سیستمِ ۱) و کند و سنجیده (سیستمِ ۲). → [فصل ۱۴](14-psychology-of-reasoning.md#dual-process-theories)
 
-**نظریهٔ کاهش‌گرا (Deflationism).** این دیدگاه که دربارهٔ سرشتِ حقیقت، فراتر از قالبِ T، حرفِ مهمی برای گفتن نیست. → [فصل ۱۱](11-truth-and-relativism.md#deflationism)
+**نظریهٔ کاهش‌گرا (Deflationism).** این دیدگاه که دربارهٔ ماهیتِ حقیقت، فراتر از قالبِ T، حرفِ مهمی برای گفتن نیست. → [فصل ۱۱](11-truth-and-relativism.md#deflationism)
 
 **نظریهٔ مطابقتِ حقیقت (Correspondence theory of truth).** این دیدگاه که گزاره‌ای درست است اگر با واقعیت‌ها مطابق باشد. → [فصل ۱۱](11-truth-and-relativism.md#the-correspondence-theory)
 
@@ -452,7 +452,7 @@
 
 **واقعیت‌نما (Factive).** فعل یا حالتی که لازمه‌اش درستیِ متممش است: از «می‌داند که p» نتیجه می‌شود که p. → [فصل ۵](05-the-nature-of-knowledge.md#the-truth-condition)
 
-**وثاقت‌گرایی (Reliabilism).** این دیدگاه که معرفت یا توجیه به این بستگی دارد که باور از فرایندی قابل‌اعتماد پدید آمده باشد. → [فصل ۵](05-the-nature-of-knowledge.md#reliabilism)، [فصل ۶](06-justification.md#reliabilism-about-justification)
+**وثاقت‌گرایی (Reliabilism).** این دیدگاه که معرفت یا توجیه به این بستگی دارد که باور از فرایندی قابل‌اعتماد به وجود آمده باشد. → [فصل ۵](05-the-nature-of-knowledge.md#reliabilism)، [فصل ۶](06-justification.md#reliabilism-about-justification)
 
 **وضعِ تالی (Affirming the consequent).** صورتِ نامعتبرِ «اگر P آنگاه Q؛ Q؛ پس P». → [فصل ۳](03-logic-and-arguments.md#formal-fallacies)
 
