@@ -1,0 +1,13 @@
+{
+ "chapter": 2,
+ "text": "02-history-of-epistemology.txt",
+ "model": "gemini-3.8-flash-tts",
+ "voices": [
+  "Iapetus",
+  "Erinome"
+ ],
+ "style": "Calm and clear, at a steady pace, like an audiobook narrator.",
+ "batch": true,
+ "text_sha1": "b7e07918b63f26dddfc2581c2cc12eaa231c24cd",
+ "name": "batches/3qstqzxztsjwjqe99gpwd6ic8ajh1jwjdtzr"
+}
