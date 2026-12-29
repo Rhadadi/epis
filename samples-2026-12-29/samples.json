@@ -1,0 +1,87 @@
+{
+ "text": "سقراط برای این حرف نمونه‌ای می‌آورد. از یک بَردهٔ نوجوان مسئله‌ای هندسی می‌پرسد. چیزی به او یاد نمی‌دهد، فقط سؤال می‌کند. این روش را اِلِنخوس می‌نامند؛ به یونانی، elenchus. به چنین تعریفی می‌گویند دَوری، چون دَورِ خودش می‌چرخد.\n\nغزالی می‌گفت وقتی پنبه به آتش می‌خورد، می‌بینیم که سوختن همراهِ این تماس رخ می‌دهد. اما نمی‌بینیم که به‌خاطرِ آن رخ داده باشد.",
+ "style": "Calm and clear, at a steady pace, like an audiobook narrator.",
+ "samples": [
+  {
+   "voice": "Charon",
+   "model": "gemini-3.8-flash-tts",
+   "file": "Charon.mp3",
+   "seconds": 27.3
+  },
+  {
+   "voice": "Orus",
+   "model": "gemini-3.8-flash-tts",
+   "file": "Orus.mp3",
+   "seconds": 29.8
+  },
+  {
+   "voice": "Iapetus",
+   "model": "gemini-3.8-flash-tts",
+   "file": "Iapetus.mp3",
+   "seconds": 29.7
+  },
+  {
+   "voice": "Rasalgethi",
+   "model": "gemini-3.8-flash-tts",
+   "file": "Rasalgethi.mp3",
+   "seconds": 29.9
+  },
+  {
+   "voice": "Sadaltager",
+   "model": "gemini-3.8-flash-tts",
+   "file": "Sadaltager.mp3",
+   "seconds": 30.9
+  },
+  {
+   "voice": "Kore",
+   "model": "gemini-3.8-flash-tts",
+   "file": "Kore.mp3",
+   "seconds": 33.9
+  },
+  {
+   "voice": "Sulafat",
+   "model": "gemini-3.8-flash-tts",
+   "file": "Sulafat.mp3",
+   "seconds": 32.9
+  },
+  {
+   "voice": "Gacrux",
+   "model": "gemini-3.8-flash-tts",
+   "file": "Gacrux.mp3",
+   "seconds": 30.4
+  },
+  {
+   "voice": "Vindemiatrix",
+   "model": "gemini-3.8-flash-tts",
+   "file": "Vindemiatrix.mp3",
+   "seconds": 32.4
+  },
+  {
+   "voice": "Erinome",
+   "model": "gemini-3.8-flash-tts",
+   "file": "Erinome.mp3",
+   "seconds": 31.8
+  },
+  {
+   "voice": "fa-ir-csagent-1",
+   "model": "gemini-3.8-flash-tts",
+   "file": "fa-ir-csagent-1.mp3",
+   "seconds": 29.4,
+   "name": "Call Center Agent 1",
+   "gender": "male",
+   "pitch": "low",
+   "description": "Mid 30s Billing support specialist from Isfahan. Speaks Persian. Voice has soft breathy onsets."
+  },
+  {
+   "voice": "fa-ir-techagent-1",
+   "model": "gemini-3.8-flash-tts",
+   "file": "fa-ir-techagent-1.mp3",
+   "seconds": 36.0,
+   "name": "Tech Advisor 1",
+   "gender": "female",
+   "pitch": "medium",
+   "description": "Mid 60s IT help-desk technician from Mashhad. Speaks Persian. Voice is smooth and clear."
+  }
+ ],
+ "usd": 0.085
+}
