@@ -18,6 +18,7 @@ AUDIO = Path(__file__).resolve().parent.parent
 FA = AUDIO.parent
 DIGITS = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
 CHAPTERS = 16
+OLDER = "؛ متنِ قبلیِ فصل را می‌خواند"  # said beside the length while a recording reads the text from before a revision
 
 
 def fa(n):
@@ -39,7 +40,14 @@ def hours(sec):
     return f"{words[h]} ساعت" + (" و نیم" if rest else "")
 
 
+def older_recordings():
+    """The chapters whose recording is older than their text (OLDER_RECORDING in tools/site/build.py)."""
+    build = (FA.parent.parent / "tools" / "site" / "build.py").read_text(encoding="utf-8")
+    return {int(n) for n in re.findall(r'\("fa", (\d+)\)', re.search(r"^OLDER_RECORDING = (.*)$", build, re.M).group(1))}
+
+
 def main():
+    older = older_recordings()
     js = (AUDIO / "tracks.js").read_text(encoding="utf-8")
     tracks = json.loads(js[js.index("["):js.rindex("]") + 1])
     done = len(tracks)
@@ -61,7 +69,8 @@ def main():
     for t in tracks:
         page = FA / (t["file"][:-4] + ".md")
         s = page.read_text(encoding="utf-8")
-        line = (f"**صوت:** [شنیدنِ این فصل](audio/{t['file']}) ({length(t['duration'])}) · "
+        note = OLDER if int(t["file"][:2]) in older else ""
+        line = (f"**صوت:** [شنیدنِ این فصل](audio/{t['file']}) ({length(t['duration'])}{note}) · "
                 f"[باز کردن در پخش‌کننده](audio/index.html#{t['file'][:2]})")
         s2 = re.sub(r"^\*\*صوت:\*\* .*$", line, s, count=1, flags=re.M)
         assert s2 != s or line in s, page

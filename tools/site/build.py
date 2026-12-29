@@ -83,9 +83,10 @@ LANG = "en"
 FA_TRACKS = {}
 # Narrated chapters whose text was revised after the recording was made: (language, chapter). Their page and their
 # read-along page say so. Remove a chapter here once its new recording is in.
-OLDER_RECORDING = {("fa", 2), ("fa", 3)}
+OLDER_RECORDING = {("fa", 3)}
 # Narrated chapters where only some words were made simpler after the recording: a line in the listening menu says so.
-WORDS_CHANGED = {("fa", n) for n in range(1, 17)} - OLDER_RECORDING
+# (Chapter 2 was recorded again from its present text.) Remove a chapter here too once its new recording is in.
+WORDS_CHANGED = {("fa", n) for n in range(1, 17) if n != 2} - OLDER_RECORDING
 FA_AUDIO = False
 FA_DIGITS = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
 
@@ -2624,8 +2625,10 @@ def fa_voices_credit():
         if all(sync[n].get("heading_pauses") for n in eleven):
             out += 'پس از هر عنوان مکثی در صدا گذاشته شده است، تا عنوان به جملهٔ بعد نچسبد. '
     if engines.get("Google"):
+        voices = dict.fromkeys(v for n in engines["Google"] for v in json.loads(
+            (GUIDE / "fa" / "audio" / "sync" / (FA_TRACKS[n]["file"][:-4] + ".json")).read_text(encoding="utf-8"))["narration"]["voices"].values())
         out += (f'روایتِ فارسیِ {fa_chapters_phrase(engines["Google"])} را صداهای ساختگیِ '
-                '<a href="https://ai.google.dev/gemini-api/docs/speech-generation">Gemini از گوگل</a> خوانده‌اند. ')
+                f'<a href="https://ai.google.dev/gemini-api/docs/speech-generation">Gemini از گوگل</a> ({" و ".join(voices)}) خوانده‌اند. ')
     if gooya:
         out += ((f"روایتِ فارسیِ {fa_chapters_phrase(gooya)} را " if eleven else "نسخهٔ صوتیِ فارسی را ") + FA_GOOYA_CREDIT)
     return out
@@ -4082,7 +4085,7 @@ def build_readalong(ch, sync, art, stamp):
         f' {html.escape(credit)}{L(" Lines read by Jane have a colored rule beside them, and lines read by Adam Stone a dotted one.", " خط‌هایی که صدای دوم می‌خواند، در کنارشان خطی رنگی دارند.") if sync.get("narration") else ""}'
         f'{L(" The recording reads the earlier text of this chapter; the new text is on the chapter page.", " این صدا متنِ قبلیِ فصل را می‌خواند؛ متنِ تازه در صفحهٔ خودِ فصل است.") if (LANG, ch.num) in OLDER_RECORDING else ""}</p>'
         f'<div class="ra-bar" role="region" aria-label="{L("Player", "پخش‌کننده")}">'
-        f'<audio controls preload="metadata" src="{root}{audio_at}{audio}"></audio>'
+        f'<audio controls preload="metadata" src="{root}{audio_at}{audio}" data-size="{track_bytes(ch.track)}"></audio>'
         f'<div class="ra-tools"><label>{L("Speed", "سرعت")} <select class="ra-rate">'
         + "".join(f"<option{' selected' if v == '1' else ''}>{v}</option>" for v in ("0.8", "0.9", "1", "1.1", "1.25", "1.5", "1.75"))
         + '</select></label>'

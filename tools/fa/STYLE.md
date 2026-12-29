@@ -80,7 +80,8 @@ One caution where a reader could really be misled is enough. A chapter full of c
 3. Add the English names (rule 5) and run `tools/fa/check.py NN`.
 4. Record it and listen to the marked words: with Google's voices (`google_narrate.py`, on GitHub through
    `guide/fa/audio/google/request.json`; about a tenth of the price), or with `eleven_narrate.py --edition v2` (`--patch NN`
-   re-records only what changed).
+   re-records only what changed). Google's voices sometimes read a paragraph twice or skip a line: run `listen_check.py --fix-times`
+   on the whole recording, have the pieces it names read again (`google_narrate.py retake`), and put them in with `patch`.
 5. Publish text and recording together: the narrated chapters are locked by `tools/site/frozen.py` (`--update` after a change the
    owner asked for). If the text goes first, list the chapter in `OLDER_RECORDING` in `tools/site/build.py`: its page then says that
    the recording reads the earlier text. If only some words changed, list it in `WORDS_CHANGED`, and before the next recording carry the new

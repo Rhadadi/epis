@@ -509,12 +509,14 @@ def patch(args):
         return re.sub(r"(?m)^comment=.*$", lambda m: f"comment={comment}", text)
 
     moved, content = en.splice_frames(mp3, [(b, e, f) for (b, e, _), f in zip(where, files)], new, tags, meta)
-    lines = [dict(o, begin=round(moved(o["begin"]), 3), end=round(moved(o["end"]), 3)) for o in sync["lines"]]
-    segments = [dict(s, begin=round(moved(s["begin"]), 3), end=round(moved(s["end"]), 3)) for s in sync["segments"]]
-    for (b, e, i), at in zip(where, content):
-        if "cut" in changes[i]:  # what ended after the stretch that is gone ends where the stretch began
-            for x in lines + segments:
-                x["begin"], x["end"] = min(x["begin"], x["end"]), x["end"]
+
+    def time_of(t):  # what lay inside a stretch that is gone now lies where the stretch began
+        return round(next((at for (b, e, _), at in zip(where, content) if b < t <= e + 0.1), None) or moved(t), 3)
+
+    lines = [dict(o, begin=time_of(o["begin"]), end=time_of(o["end"])) for o in sync["lines"]]
+    segments = [dict(s, begin=time_of(s["begin"]), end=time_of(s["end"])) for s in sync["segments"]]
+    for (_, _, i), at in zip(where, content):
+        if "cut" in changes[i]:
             continue
         s = next(s for s in segments if s["chunk"] == changes[i]["piece"])
         s["begin"], s["end"] = round(at, 3), round(at + en.duration(Path(changes[i]["file"])), 3)

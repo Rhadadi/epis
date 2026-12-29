@@ -188,10 +188,17 @@
   function megabytes(bytes) { return N(Math.max(1, Math.round(bytes / 1048576))) + T(" MB", " مگابایت"); }
   // The Persian and the English narration of a chapter share a file name; each keeps its own place.
   function posKey(f) { return "epis-audio-pos-" + (/\/fa\/audio\//.test(f) ? "fa-" : "") + String(f).split("/").pop(); }
-  function audioSaved(f) {
-    if (!canSaveAudio) return Promise.resolve(false);
-    return caches.open(AUDIO_CACHE).then(function (c) { return c.match(absUrl(f)); })
-      .then(function (r) { return !!r; }, function () { return false; });
+  // Is the chapter saved on this device: "saved", "old" or "". A copy of an earlier recording (its size is not that of the
+  // site's file) no longer fits the times on the page: while there is a connection it is dropped, and the new one plays.
+  function audioSaved(f, size) {
+    if (!canSaveAudio) return Promise.resolve("");
+    return caches.open(AUDIO_CACHE).then(function (c) {
+      return c.match(absUrl(f)).then(function (r) {
+        var had = r ? parseInt(r.headers.get("Content-Length") || "0", 10) : 0;
+        if (!had || !size || had === size || !navigator.onLine) return r ? "saved" : "";
+        return c.delete(absUrl(f)).then(function () { return "old"; });
+      });
+    }).catch(function () { return ""; });
   }
   function saveAudio(f, progress) {
     var url = absUrl(f);
@@ -228,7 +235,8 @@
       var label = st === "saved" ? T("Saved for offline listening · remove", "ذخیره‌شده برای شنیدنِ بی‌اینترنت · حذف")
         : st === "busy" ? T("Saving… ", "در حالِ ذخیره… ") + N(Math.round((pct || 0) * 100)) + T("%", "٪")
         : st === "error" ? T("Couldn't save; try again", "ذخیره نشد؛ دوباره امتحان کنید")
-        : T("Save for offline listening", "ذخیره برای شنیدنِ بی‌اینترنت") + (size ? " (" + megabytes(size) + ")" : "");
+        : (st === "old" ? T("Recorded again: save the new recording", "دوباره ضبط شده: ذخیرهٔ ضبطِ تازه")
+          : T("Save for offline listening", "ذخیره برای شنیدنِ بی‌اینترنت")) + (size ? " (" + megabytes(size) + ")" : "");
       var icon = SAVE_ICON[st === "saved" ? "saved" : "save"];
       if (compact) {
         btn.innerHTML = st === "busy" ? "<small>" + N(Math.round((pct || 0) * 100)) + T("%", "٪") + "</small>" : icon;
@@ -248,7 +256,7 @@
       else btn.save();
     });
     show("save");
-    audioSaved(file).then(function (yes) { if (yes) show("saved"); });
+    audioSaved(file, size).then(function (has) { if (has) show(has); });
     return btn;
   }
   function offlineNote() {
@@ -396,6 +404,9 @@
     var ra = document.querySelector(".ra-bar audio"), raRate = document.querySelector(".ra-rate");
     var raLines = Array.prototype.slice.call(raText.querySelectorAll(".line")), raNow = -1, lastScroll = 0;
     var raKey = posKey(ra.getAttribute("src"));
+    var raSize = parseInt(ra.getAttribute("data-size") || "0", 10);
+    // (a new address: Chrome goes on playing what it has already read from the old one)
+    audioSaved(ra.getAttribute("src"), raSize).then(function (has) { if (has === "old") ra.src = ra.getAttribute("src") + "?" + raSize; });
     raRate.value = store("epis-audio-rate") || "1";
     raRate.addEventListener("change", function () { ra.playbackRate = parseFloat(raRate.value); store("epis-audio-rate", raRate.value); });
     ra.addEventListener("loadedmetadata", function () {
