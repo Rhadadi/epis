@@ -9,6 +9,8 @@ costs half and works in the background.
     python3 google_narrate.py submit 2 --voices Charon,Kore --out DIR     send chapter 2 as a batch
     python3 google_narrate.py collect --out DIR --wait 300                fetch the batch and build the chapter
     python3 google_narrate.py now 2 --voices Charon --out DIR             the same without waiting, at full price
+    python3 google_narrate.py retake 2 --voices Charon,Kore --pieces 32,75 --out DIR     read those pieces again, three takes each
+    python3 google_narrate.py patch CHANGES.json --out DIR                put new takes into the chapter in DIR, or cut a stretch out
     python3 google_narrate.py run REQUEST.json --out DIR                  what .github/workflows/narrate-google.yml does
 
 It reads the speech texts in ../narration/ (or --text FILE) and shares the plan of a chapter with
@@ -19,6 +21,10 @@ out to have one voice throughout). Spellings in aliases.txt apply here too.
 DIR gets NN-*.mp3 (the site's format), sync/NN-*.json (the read-along times) and report.json (what was made, what
 it cost, and any piece whose length does not fit its text). Google gives no word times, so a line's place inside a
 piece is found from the pauses in the audio.
+
+Listen before publishing. The voices now and then read a paragraph twice, or repeat a heading and skip the line after it,
+and nothing in Google's answer says so: in chapter 2 it happened three times in 159 pieces. listen_check.py finds such
+places with a speech recogniser, and corrects the times of the lines.
 
 Needs ffmpeg, the packages requests and numpy, and GEMINI_API_KEY in the environment (only read from there, never written).
 The Batch API needs a Google project with billing."""
@@ -459,6 +465,66 @@ def samples(args):
                                 "usd": round(sum(price(r["model"], len(text), r["seconds"], False) for r in rows), 3)})
 
 
+def retake(args):
+    """Read single pieces of a chapter again (numbered from 1, as in the sync file), a few takes each, to choose from."""
+    path, out = chapter_text(args), Path(args.out)
+    _, segs, _, pieces = plan(path, args.voices)
+    speech, rows = [s for s in segs if s["type"] == "speech"], []
+    out.mkdir(parents=True, exist_ok=True)
+    for n in args.pieces:
+        p, lines = pieces[n - 1], speech[n - 1]["lines"]
+        for take in range(1, args.takes + 1):
+            a = evened(trimmed(speak(p["text"], args.model, p["voice"], args.style)))
+            a, times = with_heading_pauses(a, [k for k, _ in lines], line_times(a, [en.spoken(t) for _, t in lines]))
+            name = f"piece-{n:03d}-take-{take}.flac"
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", str(RATE), "-ac", "1", "-i", "-", str(out / name)],
+                           input=a.tobytes(), check=True)
+            rows.append({"piece": n, "take": take, "file": name, "seconds": round(len(a) / RATE, 2), "voice": p["voice"],
+                         "times": [[round(b, 3), round(e, 3)] for b, e in times]})
+            print(f"  {name}: {rows[-1]['seconds']} s", flush=True)
+    save(out / "samples.json", {"chapter": int(path.stem[:2]), "takes": rows, "usd": round(sum(
+        price(args.model, len(pieces[r["piece"] - 1]["text"]), r["seconds"], False) for r in rows), 3)})
+
+
+def patch(args):
+    """Change a few places in the chapter in DIR and keep the rest of its audio exactly as it is (MP3 frames are joined, not
+    encoded again). CHANGES.json: [{"piece": 75, "file": "piece-075-take-2.flac", "times": [[0, 2.1], ...]}, {"cut": [1622.1, 1634.9]}].
+    The result goes to DIR/patched/, with its sync file."""
+    out = Path(args.out)
+    mp3 = next(iter(sorted(out.glob("[01][0-9]-*.mp3"))))
+    sync = json.loads((out / "sync" / f"{mp3.stem}.json").read_text(encoding="utf-8"))
+    changes = json.loads(Path(args.chapter).read_text(encoding="utf-8"))
+    spans = {s["chunk"]: s for s in sync["segments"]}
+    where = sorted([(*(c["cut"] if "cut" in c else (spans[c["piece"]]["begin"], spans[c["piece"]]["end"])), i) for i, c in enumerate(changes)])
+    files = [None if "cut" in changes[i] else Path(changes[i]["file"]) for _, _, i in where]
+    marks = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_chapters", "-show_format", "-of", "json", str(mp3)],
+                                      capture_output=True, text=True, check=True).stdout)
+    comment = marks["format"]["tags"].get("comment", "")
+    new, meta = out / "patched" / mp3.name, out / "patch.meta"
+    new.parent.mkdir(parents=True, exist_ok=True)
+
+    def tags(moved):
+        text = en.ffmetadata(int(mp3.stem[:2]), sync["title"], [(c["tags"]["title"], moved(float(c["start_time"]))) for c in marks["chapters"]],
+                             moved(sync["duration"]))
+        return re.sub(r"(?m)^comment=.*$", lambda m: f"comment={comment}", text)
+
+    moved, content = en.splice_frames(mp3, [(b, e, f) for (b, e, _), f in zip(where, files)], new, tags, meta)
+    lines = [dict(o, begin=round(moved(o["begin"]), 3), end=round(moved(o["end"]), 3)) for o in sync["lines"]]
+    segments = [dict(s, begin=round(moved(s["begin"]), 3), end=round(moved(s["end"]), 3)) for s in sync["segments"]]
+    for (b, e, i), at in zip(where, content):
+        if "cut" in changes[i]:  # what ended after the stretch that is gone ends where the stretch began
+            for x in lines + segments:
+                x["begin"], x["end"] = min(x["begin"], x["end"]), x["end"]
+            continue
+        s = next(s for s in segments if s["chunk"] == changes[i]["piece"])
+        s["begin"], s["end"] = round(at, 3), round(at + en.duration(Path(changes[i]["file"])), 3)
+        for k, (b2, e2) in zip(range(*s["lines"]), changes[i]["times"]):
+            lines[k].update(begin=round(at + b2, 3), end=round(at + e2, 3))
+    meta.unlink()
+    en.write_sync(new.parent / "sync" / f"{mp3.stem}.json", dict(sync, duration=round(en.duration(new), 3), lines=lines, segments=segments))
+    print(f"{new}: {en.duration(new):.1f} s (was {en.duration(mp3):.1f} s)")
+
+
 def estimate(args):
     path = chapter_text(args)
     chars = sum(len(p["text"]) for p in plan(path, ["Charon"])[3])
@@ -471,8 +537,8 @@ def estimate(args):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("do", choices=["estimate", "voices", "samples", "submit", "collect", "now", "run"])
-    ap.add_argument("chapter", nargs="?", help="chapter number, or the request file for run")
+    ap.add_argument("do", choices=["estimate", "voices", "samples", "submit", "collect", "now", "retake", "patch", "run"])
+    ap.add_argument("chapter", nargs="?", help="chapter number; for run the request file, for patch the list of changes")
     ap.add_argument("--voices", type=lambda s: [v.strip() for v in s.split(",") if v.strip()], default=["Charon", "Kore"])
     ap.add_argument("--also-lite", type=lambda s: [v.strip() for v in s.split(",") if v.strip()], default=[], help="samples: these voices in Flash-Lite too")
     ap.add_argument("--persian", action="store_true", help="samples: also Google's Persian voices")
@@ -480,6 +546,8 @@ def main():
     ap.add_argument("--style", default=STYLE)
     ap.add_argument("--text", help="a speech text to read instead of the chapter's file in narration/")
     ap.add_argument("--test-text", help="samples: the text to read")
+    ap.add_argument("--pieces", type=lambda s: [int(n) for n in s.split(",")], default=[], help="retake: which pieces, numbered from 1")
+    ap.add_argument("--takes", type=int, default=3, help="retake: how many takes of each piece")
     ap.add_argument("--out", default="google-narration")
     ap.add_argument("--wait", type=float, default=0, help="collect: minutes to wait for the batch")
     ap.add_argument("--every", type=float, default=60, help="collect: seconds between two looks")
@@ -497,7 +565,7 @@ def main():
             raise SystemExit(f"unknown voice: {v}")
     if args.model not in PRICES:
         raise SystemExit(f"unknown model: {args.model}")
-    {"estimate": estimate, "samples": samples, "collect": collect, "submit": lambda a: start(a, True), "now": lambda a: start(a, False),
+    {"estimate": estimate, "samples": samples, "collect": collect, "retake": retake, "patch": patch, "submit": lambda a: start(a, True), "now": lambda a: start(a, False),
      "voices": lambda a: print(json.dumps(library(), ensure_ascii=False, indent=1))}[args.do](args)
 
 
