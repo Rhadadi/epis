@@ -83,7 +83,7 @@ LANG = "en"
 FA_TRACKS = {}
 # Narrated chapters whose text was revised after the recording was made: (language, chapter). Their page and their
 # read-along page say so. Remove a chapter here once its new recording is in.
-OLDER_RECORDING = {("en", 4), ("fa", 4)}
+OLDER_RECORDING = set()
 # Narrated chapters where only some words were made simpler after the recording: a line in the listening menu says so.
 # (Chapters 2 and 3 were recorded again from their present text.) Remove a chapter here too once its new recording is in.
 WORDS_CHANGED = {("fa", n) for n in range(1, 17) if n not in (2, 3)} - OLDER_RECORDING
@@ -118,7 +118,7 @@ def audio_dir(root, track=None):
 def fa_audio(native, english, partial=None):
     """Persian wording about the whole audio edition: when every chapter has Persian narration,
     when none has, and (partial, defaulting to native) while some chapters have it."""
-    if len(FA_TRACKS) >= 16:
+    if len(FA_TRACKS) >= 15:  # chapter 4 is text only in both languages
         return native
     if FA_TRACKS:
         return native if partial is None else partial
@@ -164,10 +164,8 @@ def build_feed(chapters, tracks, md):
     cover = LIVE + "assets/art/audiobook-cover.jpg"
     x = lambda v: html.escape(str(v), quote=True)
     title = L(f"{SITE} (audiobook)", f"{SITE_FA} (کتاب صوتی)")
-    about = L("The narrated edition of Mastering Epistemology, a free, complete guide to knowledge, evidence and critical "
-              "thinking: sixteen chapters, each ending with a spoken quiz. Narrated with a synthetic voice.",
-              "نسخهٔ صوتیِ «تسلط بر معرفت‌شناسی»، راهنمایی رایگان و کامل دربارهٔ معرفت، شواهد و تفکرِ نقادانه: "
-              "شانزده فصل، هر کدام با آزمونکی شفاهی در پایان. روایت با صداهای ساختگی است.")
+    about = L("Fifteen narrated chapters of Mastering Epistemology. The revised chapter 4 is text only. Narration uses synthetic voices.",
+              "پانزده فصلِ روایت‌شده از «تسلط بر معرفت‌شناسی». فصلِ چهارم در نسخهٔ تازه فقط متنی است. روایت با صداهای ساختگی است.")
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">',
            "<channel>",
@@ -2033,8 +2031,8 @@ def build_home(art, chapters, md, total_audio, n_concepts):
                     L(f"{n_concepts} ideas as a living map you can pan and expand, in English and Persian, each with a full entry.",
                       f"{n_c} ایده در نقشه‌ای زنده که می‌توانید جابه‌جا و باز کنید، به فارسی و انگلیسی، هر یک با مدخلی کامل."), cls="tile door")
              + tile(art, "audio", root, f"{h}guide/audio/", L("Listen", "بشنوید"), L("The audio edition", "نسخهٔ صوتی"),
-                    L(f"Every chapter narrated, {total_audio} in all, with section markers and a quiz after each chapter.",
-                      f"همهٔ فصل‌ها روایت شده‌اند، روی‌هم {total_audio}{fa_audio('', ' به انگلیسی', ' به فارسی یا انگلیسی')}، با نشانگرِ بخش‌ها و آزمونکی در پایان هر فصل."), cls="tile door")
+                    L(f"Fifteen narrated chapters, {total_audio} in all, with section markers. Chapter 4 is text only.",
+                      f"پانزده فصلِ روایت‌شده، روی‌هم {total_audio}، با نشانگرِ بخش‌ها. فصلِ چهارم فقط متنی است."), cls="tile door")
              + "</div>")
     stats = (f'<div class="statline"><div><b>{L("16", "۱۶")}</b><span>{L("chapters in five parts", "فصل در پنج بخش")}</span></div>'
              f'<div><b>{n_c}</b><span>{L("concepts, in English and Persian", "مفهوم، به فارسی و انگلیسی")}</span></div>'
@@ -2069,10 +2067,10 @@ def about_site(root):
     h = home(root)
     items = [
         (L("Read, explore and listen", "بخوانید، کاوش کنید و بشنوید"),
-         L("A free guide to knowledge, evidence and critical thinking: sixteen chapters with self-checks, a glossary, a map of the concepts in "
-           "English and Persian, and every chapter narrated, to play here, offline, or in a podcast app.",
-           "راهنمایی رایگان دربارهٔ معرفت، شواهد و تفکرِ نقادانه: شانزده فصل با خودآزمایی، واژه‌نامه، نقشهٔ مفاهیم به فارسی و انگلیسی، و "
-           "روایتِ صوتیِ همهٔ فصل‌ها برای شنیدن در همین‌جا، بی‌اینترنت، یا در برنامهٔ پادکست.")),
+         L("A free guide to knowledge, evidence and critical thinking: sixteen chapters with self-checks, a glossary, "
+           "and a bilingual concept map. Fifteen chapters have audio; the revised chapter 4 is text only.",
+           "راهنمایی رایگان دربارهٔ معرفت، شواهد و تفکرِ نقادانه: شانزده فصل با خودآزمایی، واژه‌نامه و نقشهٔ دوزبانهٔ مفاهیم. "
+           "پانزده فصل روایتِ صوتی دارند؛ فصلِ چهارمِ بازنگری‌شده فقط متنی است.")),
         (L("Study tools", "ابزارهای مطالعه"),
          L("Highlights and notes, reading progress, spaced review questions, and an optional AI study companion that answers questions about "
            "the page you are reading, using your own Claude or ChatGPT API key. Everything works without an account and is kept in your browser.",
@@ -2101,7 +2099,7 @@ def audiobook_section(tracks, feed):
     """Three ways to take the audiobook along: saved in this browser, downloaded as a ZIP, or in a podcast app."""
     size = megabytes(sum(track_bytes(t) for t in tracks))
     feed = feed or LIVE + "guide/audio/feed.xml"
-    partial = LANG == "fa" and FA_AUDIO and len(FA_TRACKS) < 16
+    partial = LANG == "fa" and any(not t.get("fa") for t in tracks)
     mixed = " فصل‌هایی که هنوز روایتِ فارسی ندارند، با روایتِ انگلیسی می‌آیند." if partial else ""
     growing = (f" این خوراک فعلاً {num(len(FA_TRACKS))} فصلِ روایت‌شده به فارسی را دارد و هر فصلِ تازه، همین‌که روایت شود، "
                "در برنامهٔ شما هم ظاهر می‌شود.") if partial else ""
@@ -2116,9 +2114,9 @@ def audiobook_section(tracks, feed):
                   f'<button type="button" class="btn" data-save-all hidden>{L("Save all chapters", "ذخیرهٔ همهٔ فصل‌ها")} ({size})</button>'
                   f'<p class="note" data-save-all-note hidden></p>')
             + box("download", L("Download the audiobook", "دریافتِ کتاب صوتی"),
-                  L("Every chapter as an MP3 file, with a playlist, in one ZIP file for any music or audiobook app; each file carries "
+                  L("The narrated chapters as MP3 files, with a playlist, in one ZIP file for any music or audiobook app; each file carries "
                     "markers for its sections. For one chapter, use MP3 under Now playing.",
-                    "همهٔ فصل‌ها به صورتِ فایل‌های MP3، همراه با فهرستِ پخش، در یک فایلِ ZIP، برای هر برنامهٔ موسیقی یا کتابِ صوتی؛ "
+                    "فصل‌های روایت‌شده به صورتِ فایل‌های MP3، همراه با فهرستِ پخش، در یک فایلِ ZIP، برای هر برنامهٔ موسیقی یا کتابِ صوتی؛ "
                     "هر فایل نشانگرِ بخش‌هایش را دارد. برای یک فصل، دکمهٔ MP3 را در کادرِ «در حال پخش» بزنید.") + mixed,
                   f'<button type="button" class="btn" data-zip>{L("Download ZIP", "دریافتِ ZIP")} ({size})</button>'
                   f'<p class="note" data-zip-note hidden></p>')
@@ -2138,11 +2136,9 @@ def audiobook_section(tracks, feed):
 def build_audio_page(art, chapters, tracks, feed=None):
     root = up(2)
     head = hero(art, "audio", root, kicker=L("The audio edition", "نسخهٔ صوتی"), title=L("Listen", "شنیدن"), cls="short",
-                lede=L("Every chapter of the guide, narrated. Pick up where you left off, jump to any section, and change the speed. "
-                       "Each chapter ends with a spoken quiz, with time to think.",
-                       f"همهٔ فصل‌های راهنما، روایت‌شده به زبان {fa_audio('فارسی', 'انگلیسی', f'فارسی ({num(len(FA_TRACKS))} فصل تا اینجا؛ فصل‌های دیگر فعلاً به انگلیسی)')}. از همان‌جا که ماندید ادامه دهید، به هر بخش بپرید و سرعت را تغییر دهید. "
-                       "هر فصل با آزمونکی شفاهی پایان می‌یابد که فرصتِ فکرکردن می‌دهد."),
-                facts=[f"{icon('phones')} {minutes_label(sum(t['duration'] for t in tracks))}", L("16 chapters", "۱۶ فصل"),
+                lede=L("Listen to fifteen chapters, with section markers and playback controls. The revised chapter 4 is text only.",
+                       "پانزده فصل را با نشانگرِ بخش‌ها و کنترلِ پخش بشنوید. فصلِ چهارمِ بازنگری‌شده فقط متنی است."),
+                facts=[f"{icon('phones')} {minutes_label(sum(t['duration'] for t in tracks))}", L("15 narrated chapters", "۱۵ فصلِ روایت‌شده"),
                        L("MP3 with chapter markers", "MP3 با نشانگرِ فصل‌ها")])
     def title(t):
         if LANG == "en":
@@ -4255,9 +4251,13 @@ def main():
     audiobook_cover()
     (ASSETS / "favicon.svg").write_text(FAVICON, encoding="utf-8")
     md = Markdown()
-    tracks = load_js_json(GUIDE / "audio" / "tracks.js", "window.TRACKS =")
+    # Chapter 4 is currently published as text only. Keep its older recording
+    # archived, but do not offer it as audio for the revised chapter.
+    tracks = [t for t in load_js_json(GUIDE / "audio" / "tracks.js", "window.TRACKS =")
+              if int(t["file"][:2]) != 4]
     fa_js = GUIDE / "fa" / "audio" / "tracks.js"
-    fa_tracks = load_js_json(fa_js, "window.TRACKS =") if fa_js.exists() else []
+    fa_tracks = ([t for t in load_js_json(fa_js, "window.TRACKS =") if int(t["file"][:2]) != 4]
+                 if fa_js.exists() else [])
     for t in fa_tracks:
         t["fa"] = True
     FA_TRACKS = {int(t["file"][:2]): t for t in fa_tracks}

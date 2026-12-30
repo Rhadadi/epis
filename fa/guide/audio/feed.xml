@@ -5,9 +5,9 @@
 <link>https://epis.duckdns.org/fa/guide/audio/</link>
 <atom:link href="https://epis.duckdns.org/fa/guide/audio/feed.xml" rel="self" type="application/rss+xml"/>
 <language>fa</language>
-<description>نسخهٔ صوتیِ «تسلط بر معرفت‌شناسی»، راهنمایی رایگان و کامل دربارهٔ معرفت، شواهد و تفکرِ نقادانه: شانزده فصل، هر کدام با آزمونکی شفاهی در پایان. روایت با صداهای ساختگی است.</description>
+<description>پانزده فصلِ روایت‌شده از «تسلط بر معرفت‌شناسی». فصلِ چهارم در نسخهٔ تازه فقط متنی است. روایت با صداهای ساختگی است.</description>
 <itunes:author>تسلط بر معرفت‌شناسی</itunes:author>
-<itunes:summary>نسخهٔ صوتیِ «تسلط بر معرفت‌شناسی»، راهنمایی رایگان و کامل دربارهٔ معرفت، شواهد و تفکرِ نقادانه: شانزده فصل، هر کدام با آزمونکی شفاهی در پایان. روایت با صداهای ساختگی است.</itunes:summary>
+<itunes:summary>پانزده فصلِ روایت‌شده از «تسلط بر معرفت‌شناسی». فصلِ چهارم در نسخهٔ تازه فقط متنی است. روایت با صداهای ساختگی است.</itunes:summary>
 <itunes:image href="https://epis.duckdns.org/assets/art/audiobook-cover.jpg"/>
 <image><url>https://epis.duckdns.org/assets/art/audiobook-cover.jpg</url><title>تسلط بر معرفت‌شناسی (کتاب صوتی)</title><link>https://epis.duckdns.org/fa/</link></image>
 <itunes:category text="Society &amp; Culture"><itunes:category text="Philosophy"/></itunes:category>
@@ -48,18 +48,6 @@
 <guid isPermaLink="false">epis-fa-03</guid>
 <pubDate>Thu, 01 Jan 2026 03:00:00 +0000</pubDate>
 <itunes:duration>6080</itunes:duration>
-</item>
-<item>
-<title>فصل ۴: زبان، مفهوم‌ها و تعریف‌ها</title>
-<itunes:title>زبان، مفهوم‌ها و تعریف‌ها</itunes:title>
-<itunes:episode>4</itunes:episode>
-<itunes:episodeType>full</itunes:episodeType>
-<description>معنا و مصداق؛ انواعِ تعریف؛ ابهام و گنگی؛ نزاع‌های لفظی؛ زبانِ جهت‌دار و قاب‌بندی؛ مفهوم‌هایی که ذاتاً محلِ اختلاف‌اند؛ مهندسیِ مفهومی متنِ فصل: https://epis.duckdns.org/fa/guide/04-language-concepts-and-definitions.html</description>
-<link>https://epis.duckdns.org/fa/guide/04-language-concepts-and-definitions.html</link>
-<enclosure url="https://epis.duckdns.org/guide/fa/audio/04-language-concepts-and-definitions.mp3" length="22788383" type="audio/mpeg"/>
-<guid isPermaLink="false">epis-fa-04</guid>
-<pubDate>Thu, 01 Jan 2026 04:00:00 +0000</pubDate>
-<itunes:duration>3798</itunes:duration>
 </item>
 <item>
 <title>فصل ۵: معرفت چیست؟</title>

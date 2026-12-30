@@ -1,10 +1,10 @@
 # Mastering Epistemology: Audio Edition
 
-Every chapter of the guide is also available as a narrated audio track. Listen in the **[audio player](index.html)**, which has section markers, playback speed and resume. You can also open the MP3 files directly: each one carries chapter markers that podcast and audiobook apps can use.
+Fifteen chapters are available as narrated audio tracks. The revised chapter 4 is text only. Listen to the other chapters in the **[audio player](index.html)**, which has section markers, playback speed and resume.
 
 To take the audiobook with you, the player page offers three ways: save the chapters in your browser for offline listening, download them all as one ZIP of MP3 files with a playlist, or subscribe in a podcast app to the feed `https://epis.duckdns.org/guide/audio/feed.xml`.
 
-Each chapter also has a **read-along** page, where the text follows the narration and the line being read is highlighted (tap a line to listen from there), and an **EPUB with audio**: the same text and narration as one ebook, for reading and listening offline. In e-readers that support EPUB 3 read-aloud (Media Overlays), such as Thorium Reader, the text is highlighted as it is read; elsewhere, Apple Books included, a player at the start of the chapter plays the narration. Both are in the menu (⋯) of each chapter's listen card, and the EPUBs are also on the [download page](../download.html).
+Narrated chapters have a **read-along** page, where the text follows the recording, and an **EPUB with audio** for reading and listening offline. Both are in the menu (⋯) of the chapter's listen card, and the EPUBs are also on the [download page](../download.html).
 
 > The narration is read by three synthetic [ElevenLabs](https://elevenlabs.io) voices: Arthur narrates, Jane reads every third section and asks the quiz questions, and Adam Stone reads the quotations. None of it was read by a person.
 
@@ -13,7 +13,7 @@ Each chapter also has a **read-along** page, where the text follows the narratio
 | 1 | [What Is Epistemology?](01-what-is-epistemology.mp3) | 39 min |
 | 2 | [A History of the Theory of Knowledge](02-history-of-epistemology.mp3) | 1 h 17 min |
 | 3 | [Logic and the Anatomy of Arguments](03-logic-and-arguments.mp3) | 56 min |
-| 4 | [Language, Concepts, and Definitions](04-language-concepts-and-definitions.mp3) | 50 min |
+| 4 | [Language, Concepts, and Definitions](../04-language-concepts-and-definitions.html) | Text only |
 | 5 | [What Is Knowledge?](05-the-nature-of-knowledge.mp3) | 1 h 2 min |
 | 6 | [Justification: The Structure of Good Reasons](06-justification.mp3) | 58 min |
 | 7 | [The Sources of Knowledge](07-sources-of-knowledge.mp3) | 56 min |
@@ -27,7 +27,7 @@ Each chapter also has a **read-along** page, where the text follows the narratio
 | 15 | [A Field Guide to Fallacies](15-fallacies.mp3) | 1 h 2 min |
 | 16 | [The Critical Thinker's Toolkit: Analyzing Discussions and Framing Arguments](16-critical-thinking-toolkit.mp3) | 1 h 6 min |
 
-Total: 15 h 48 min.
+The current audio player shows the total duration of the narrated chapters.
 
 ---
 

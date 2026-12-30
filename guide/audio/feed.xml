@@ -5,9 +5,9 @@
 <link>https://epis.duckdns.org/guide/audio/</link>
 <atom:link href="https://epis.duckdns.org/guide/audio/feed.xml" rel="self" type="application/rss+xml"/>
 <language>en</language>
-<description>The narrated edition of Mastering Epistemology, a free, complete guide to knowledge, evidence and critical thinking: sixteen chapters, each ending with a spoken quiz. Narrated with a synthetic voice.</description>
+<description>Fifteen narrated chapters of Mastering Epistemology. The revised chapter 4 is text only. Narration uses synthetic voices.</description>
 <itunes:author>Mastering Epistemology</itunes:author>
-<itunes:summary>The narrated edition of Mastering Epistemology, a free, complete guide to knowledge, evidence and critical thinking: sixteen chapters, each ending with a spoken quiz. Narrated with a synthetic voice.</itunes:summary>
+<itunes:summary>Fifteen narrated chapters of Mastering Epistemology. The revised chapter 4 is text only. Narration uses synthetic voices.</itunes:summary>
 <itunes:image href="https://epis.duckdns.org/assets/art/audiobook-cover.jpg"/>
 <image><url>https://epis.duckdns.org/assets/art/audiobook-cover.jpg</url><title>Mastering Epistemology (audiobook)</title><link>https://epis.duckdns.org/</link></image>
 <itunes:category text="Society &amp; Culture"><itunes:category text="Philosophy"/></itunes:category>
@@ -48,18 +48,6 @@
 <guid isPermaLink="false">epis-en-03</guid>
 <pubDate>Thu, 01 Jan 2026 03:00:00 +0000</pubDate>
 <itunes:duration>3333</itunes:duration>
-</item>
-<item>
-<title>Chapter 4: Language, Concepts, and Definitions</title>
-<itunes:title>Language, Concepts, and Definitions</itunes:title>
-<itunes:episode>4</itunes:episode>
-<itunes:episodeType>full</itunes:episodeType>
-<description>Sense and reference; kinds of definition; ambiguity and vagueness; verbal disputes; loaded language and framing; contested concepts; the is–ought gap; thought experiments; reflective equilibrium Read the chapter: https://epis.duckdns.org/guide/04-language-concepts-and-definitions.html</description>
-<link>https://epis.duckdns.org/guide/04-language-concepts-and-definitions.html</link>
-<enclosure url="https://epis.duckdns.org/guide/audio/04-language-concepts-and-definitions.mp3" length="15117347" type="audio/mpeg"/>
-<guid isPermaLink="false">epis-en-04</guid>
-<pubDate>Thu, 01 Jan 2026 04:00:00 +0000</pubDate>
-<itunes:duration>3023</itunes:duration>
 </item>
 <item>
 <title>Chapter 5: What Is Knowledge?</title>
