@@ -2048,7 +2048,7 @@
       "chapter": 4,
       "chapterTitle": "Language, Concepts, and Definitions",
       "url": "guide/04-language-concepts-and-definitions.html#why-language-is-an-epistemic-issue",
-      "minutes": 1,
+      "minutes": 2,
       "deep": {
         "url": "deeper/04-language-concepts-and-definitions/why-language-is-an-epistemic-issue.html",
         "minutes": 3
@@ -2144,7 +2144,7 @@
       "chapter": 4,
       "chapterTitle": "Language, Concepts, and Definitions",
       "url": "guide/04-language-concepts-and-definitions.html#vagueness-and-the-sorites-paradox",
-      "minutes": 2,
+      "minutes": 3,
       "deep": {
         "url": "deeper/04-language-concepts-and-definitions/vagueness-and-the-sorites-paradox.html",
         "minutes": 9
@@ -2240,7 +2240,7 @@
       "chapter": 4,
       "chapterTitle": "Language, Concepts, and Definitions",
       "url": "guide/04-language-concepts-and-definitions.html#conceptual-engineering",
-      "minutes": 1,
+      "minutes": 2,
       "deep": {
         "url": "deeper/04-language-concepts-and-definitions/conceptual-engineering.html",
         "minutes": 3
@@ -2252,7 +2252,7 @@
       "chapter": 4,
       "chapterTitle": "Language, Concepts, and Definitions",
       "url": "guide/04-language-concepts-and-definitions.html#check-your-understanding",
-      "minutes": 3
+      "minutes": 4
     },
     "04/further-reading": {
       "id": "04/further-reading",

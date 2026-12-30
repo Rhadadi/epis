@@ -2,7 +2,7 @@
 
 [← Previous: Logic and the Anatomy of Arguments](03-logic-and-arguments.md) · [Contents](README.md) · [Next: What Is Knowledge? →](05-the-nature-of-knowledge.md)
 
-**Audio:** [listen to this chapter](audio/04-language-concepts-and-definitions.mp3) (46 min, narrated) · [open in the player](audio/index.html#04)
+**Audio:** [listen to this chapter](audio/04-language-concepts-and-definitions.mp3) (46 min, reads the earlier text) · [open in the player](audio/index.html#04)
 
 ---
 
@@ -44,9 +44,11 @@ This chapter gives you the tools to handle language carefully: kinds of definiti
 
 ## Why language is an epistemic issue
 
-Beliefs are expressed in language, arguments are built from sentences, and most of what we know we learned through words (see [Testimony](07-sources-of-knowledge.md#testimony)). If the words are unclear, the beliefs are unclear, and nobody can tell whether the argument is valid.
+Beliefs are expressed in language, arguments are built from sentences, and most of what we know we learned through words (see [Testimony](07-sources-of-knowledge.md#testimony)). Unclear words can hide a change of meaning between an argument’s premises and conclusion. Before testing the reasoning, ask which meaning is intended at each step.
 
 Recall Bacon's **Idols of the Marketplace** (see [Chapter 2](02-history-of-epistemology.md#medieval-and-renaissance-europe)): errors that arise because "words are imposed according to the apprehension of the vulgar," so that "the ill and unfit choice of words wonderfully obstructs the understanding." Locke devoted all of Book III of his *Essay* to the "imperfection" and "abuse" of words. Twentieth-century philosophy took a "linguistic turn" in which many philosophers thought that most philosophical problems were confusions about language. You need not go that far to see that clarity about language is a precondition of clear thinking.
+
+A word is a public expression; a **concept** is something we use to think or classify; and the **referent** is what an expression picks out in a context. These can come apart. Two names can pick out one planet, and two speakers can use the same word while classifying things differently. Ask which of the three a dispute concerns.
 
 A practical rule to start with: **when a discussion stalls, ask each person to say what they mean by the key term, in other words.** Often the disagreement changes shape or disappears.
 
@@ -110,13 +112,13 @@ Definitions serve different purposes. Much confusion comes from treating one kin
 
 **Precising definition.** Narrows the meaning of a vague term for a particular purpose. "For this study, a household is 'in poverty' if its income is below 60% of the national median." This is common in law, science, and policy. It is legitimate, but conclusions drawn under one precising definition cannot automatically be carried over to the ordinary meaning of the word, and different definitions can give very different results.
 
-**Theoretical definition.** Defines a term by embedding it in a theory. "Heat is the average kinetic energy of molecules." "Water is H₂O." Theoretical definitions can be revised when theories change.
+**Theoretical definition.** Defines a term by embedding it in a theory. “Temperature is related to the average kinetic energy of particles” is a theoretical account, though the relationship needs qualifications. “Water is H₂O” identifies the substance through chemistry; it is not simply a report of how people use the word *water*. The claims made by a theoretical definition depend on the theory behind it.
 
 **Operational definition.** Defines a term by the procedure used to measure it. "Intelligence is what IQ tests measure." (The psychologist Edwin Boring wrote in 1923 that "intelligence is what the tests test.") Operational definitions make concepts measurable. They also create a risk: the measurement can drift away from the thing we actually care about. This is the insight behind **Goodhart's law**, in the form given by the anthropologist Marilyn Strathern: "When a measure becomes a target, it ceases to be a good measure." If a hospital is judged by waiting times, it may shorten waiting times in ways that do not improve care (such as reclassifying patients). If schools are judged by test scores, they may teach to the test.
 
 **Persuasive definition.** Charles Stevenson ("Persuasive Definitions," *Mind*, 1938) identified definitions that keep a word's emotional force while changing its descriptive meaning, in order to influence attitudes. "Real freedom means economic security." "True democracy is rule by the virtuous." "Taxation is theft." The word's positive or negative charge is transferred to the new content. Persuasive definitions are often disguised as lexical definitions, and that disguise is what makes them illegitimate. When you meet a phrase like "real X," "true X," or "X, properly understood," check for one.
 
-**Ostensive definition.** Defines by pointing at examples. "*That* is red." All language learning begins with ostension, but ostension alone is ambiguous: pointing at a red ball could be teaching "red," "ball," "round," or "toy."
+**Ostensive definition.** Defines by pointing at examples. "*That* is red." Pointing can help someone learn a word, but pointing alone is ambiguous: pointing at a red ball could be teaching "red," "ball," "round," or "toy."
 
 **Extensional (enumerative) definition.** Lists the members of a class. "The Nordic countries are Denmark, Finland, Iceland, Norway, and Sweden."
 
@@ -148,7 +150,7 @@ The method for testing such definitions is the **counterexample**. According to 
 
 The most famous modern example is the [Gettier problem](05-the-nature-of-knowledge.md#the-gettier-problem): a counterexample to the definition of knowledge as justified true belief that set off decades of attempts at repair.
 
-Here is the worry. After 2,400 years, philosophers have produced very few uncontroversial definitions in terms of necessary and sufficient conditions of philosophically interesting concepts: knowledge, cause, justice, art, meaning, person. This suggests that many concepts may not *have* such definitions. Several alternatives have been proposed.
+Here is the worry. After 2,400 years, philosophers have produced very few uncontroversial definitions in terms of necessary and sufficient conditions of philosophically interesting concepts: knowledge, cause, justice, art, meaning, person. This raises the question whether every such concept has a definition of that form. The difficulty of finding one is evidence to examine, not a proof that none exists. Several alternatives have been proposed.
 
 ---
 
@@ -160,7 +162,7 @@ In the *Philosophical Investigations* (§§66–67), Wittgenstein asked what all
 
 Not all games involve winning and losing (a child throwing a ball against a wall). Not all involve skill (games of chance) or competition (solitaire) or fun (professional sport, for some). Instead, Wittgenstein said, games form a **family**: like members of a family who share various features (build, eyes, gait, temperament) in overlapping patterns, without one feature shared by all.
 
-The psychologist **Eleanor Rosch**, in work from the 1970s, found empirical support for a related view, **prototype theory**. People judge a robin to be a "better" example of a bird than a penguin, respond faster when verifying "a robin is a bird," and list it first. Categories seem to be organized around **prototypes** (typical examples), with membership graded by similarity to them, rather than defined by a strict list of conditions.
+The psychologist **Eleanor Rosch**, in work from the 1970s, found empirical support for a related view, **prototype theory**. People judge a robin to be a "better" example of a bird than a penguin, and can verify “a robin is a bird” faster than they verify less typical examples. **Typicality** can therefore vary among clear members of a category. That does not by itself show that membership varies by degree: a robin and a penguin may both be birds, although one comes to mind sooner. Prototype theories explain some of these results, but other theories of concepts remain in dispute.
 
 **What follows for critical thinking:**
 
@@ -221,7 +223,7 @@ Some words cause so much confusion in public debate that it is worth memorizing 
 
 ## Vagueness and the sorites paradox
 
-A term is **vague** if it has **borderline cases**: cases where it is unclear whether the term applies, and where no further information would settle the matter. "Bald," "tall," "heap," "rich," "adult," "red," "old," and "alive" are vague. You can know exactly how many hairs someone has and still be unsure whether they are bald.
+A term is **vague** if it has **borderline cases**: cases where the facts about an object can be known while it remains unclear whether the term applies. Philosophers disagree about whether further facts about the meaning or its boundary could settle such cases. "Bald," "tall," "heap," "rich," "adult," "red," "old," and "alive" are vague. You can know exactly how many hairs someone has and still be unsure whether they are bald.
 
 Vagueness gives rise to the **sorites paradox** (from Greek *sōros*, heap), attributed to Eubulides of Miletus in the 4th century BCE:
 
@@ -271,7 +273,7 @@ The practical lesson: when a dispute feels endless, **check whether it is verbal
 
 ## Loaded language, euphemism, and framing
 
-Words describe, but they also evaluate and emphasize. The same facts can be described in ways that push the listener toward different conclusions.
+Words describe, but they also evaluate and emphasize. The same facts can be described in ways that push the listener toward different conclusions. A sentence also does something in a conversation: it can assert, warn, ask, or promise. “It is cold in here” might report a temperature or ask someone to close a window. Before judging the claim, ask what the speaker is doing with it.
 
 **Euphemism** softens: "collateral damage" (civilian deaths), "enhanced interrogation" (torture, on most definitions), "downsizing" or "rightsizing" (firing people), "passed away" (died), "revenue enhancement" (tax increase).
 
@@ -397,7 +399,7 @@ Real cases of conceptual engineering:
 
 Sally Haslanger ("Gender and Race: (What) Are They? (What) Do We Want Them to Be?", 2000) called this kind of project **ameliorative analysis**: asking what a concept should be, given the legitimate purposes it serves. Herman Cappelen (*Fixing Language*, 2018) has developed a general theory of conceptual engineering.
 
-What distinguishes legitimate conceptual engineering from illegitimate [persuasive definition](#kinds-of-definition)? **Transparency.** An engineer says openly, "I propose that we use this word in this new way, for these reasons." A persuasive definer passes off a new usage as the existing one.
+How can you assess a proposed change to a concept? Ask what problem it solves, whom it affects, and what the new usage might obscure. A proposal should state its purpose and invite criticism. A [persuasive definition](#kinds-of-definition) instead tries to win assent by transferring a familiar word’s emotional force to a disputed use. Being open about a proposal helps, but openness alone does not make the proposal good.
 
 ---
 
@@ -432,7 +434,7 @@ It is a precising definition that is also operational (defined by a measurement 
 <details>
 <summary>Answer</summary>
 
-Too narrow: three-legged stools and chairs with a single pedestal or runners. Too broad: a four-legged bench or sofa, or a four-legged table that someone sits on. "Chair" is probably a family-resemblance or prototype concept.
+Too narrow: chairs with a single pedestal or runners. Too broad: a four-legged bench or a four-legged table someone sits on. These counterexamples defeat this definition; they do not prove that no adequate definition of “chair” is possible.
 </details>
 
 **5.** Is this a verbal dispute? A: "Viruses are alive; they evolve and reproduce." B: "Viruses are not alive; they have no metabolism and cannot reproduce on their own."
@@ -440,7 +442,7 @@ Too narrow: three-legged stools and chairs with a single pedestal or runners. To
 <details>
 <summary>Answer</summary>
 
-Largely verbal. The parties agree on the facts (viruses evolve, reproduce only inside host cells, and lack their own metabolism) and disagree on whether "alive" requires metabolism and independent reproduction. Banning the word "alive" dissolves the factual disagreement. A substantive question may remain: which concept of life is most useful for biology?
+If the speakers agree that viruses evolve, replicate inside host cells, and lack their own metabolism, much of their dispute concerns how to use “alive.” Ask each to restate the claim without that word. They may still disagree about the facts or about which criteria best serve biology; those are substantive questions.
 </details>
 
 **6.** Explain the continuum fallacy and give an example.
@@ -464,13 +466,34 @@ Something like "Any facility whose emissions raise asthma rates by this much sho
 <details>
 <summary>Answer</summary>
 
-Both change the meaning of a word. Conceptual engineering does so openly, with reasons tied to the purposes the concept serves, and invites evaluation. Persuasive definition does so covertly, presenting a new meaning as the ordinary one in order to transfer the word's emotional force.
+Conceptual engineering evaluates a concept and may propose changing it for a stated purpose. A persuasive definition tries to transfer a familiar word’s praise or blame to a contested description. Openness helps readers assess a proposed change, but they should also ask who benefits and what the revision leaves out.
+</details>
+
+---
+
+**9.** A robin is judged a more typical bird than a penguin. Does it follow that the penguin is less of a bird?
+
+<details>
+<summary>Answer</summary>
+
+No. The judgment concerns typicality: which example comes to mind readily or resembles other familiar birds. It does not, by itself, settle whether membership in the category is graded. Both are birds. A case close to the boundary of a category raises a different question.
+</details>
+
+**10.** At dinner someone says, “It is cold in here.” Give two things the speaker might be doing.
+
+<details>
+<summary>Answer</summary>
+
+The speaker might be reporting how the room feels, or asking someone to close the window. The sentence’s words alone do not settle its role in that conversation; the situation and the speaker’s purpose matter.
 </details>
 
 ---
 
 ## Further reading
 
+- Stephen Laurence and Eric Margolis, “Concepts and Cognitive Science,” in *Concepts: Core Readings* (1999), pp. 3–28. Start with the discussion of definitions and typicality.
+- Julian Baggini and Peter S. Fosl, *The Philosopher’s Toolkit*, 2nd ed. (2010), §1.10 on definitions.
+- William G. Lycan, *Philosophy of Language: A Contemporary Introduction*, 3rd ed. (2019), chapters 1–2 on reference and 12 on speech acts.
 - Gottlob Frege, "On Sense and Reference" (1892). Short, foundational.
 - Ludwig Wittgenstein, *Philosophical Investigations* (1953), §§1–133. Challenging but rewarding; §§65–78 on family resemblance.
 - William James, *Pragmatism* (1907), Lecture II, "What Pragmatism Means" (the squirrel).
