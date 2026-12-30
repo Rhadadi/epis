@@ -2072,7 +2072,7 @@
       "chapter": 4,
       "chapterTitle": "Language, Concepts, and Definitions",
       "url": "guide/04-language-concepts-and-definitions.html#sense-and-reference",
-      "minutes": 2,
+      "minutes": 3,
       "deep": {
         "url": "deeper/04-language-concepts-and-definitions/sense-and-reference.html",
         "minutes": 9
@@ -2096,7 +2096,7 @@
       "chapter": 4,
       "chapterTitle": "Language, Concepts, and Definitions",
       "url": "guide/04-language-concepts-and-definitions.html#rules-for-good-definitions",
-      "minutes": 1,
+      "minutes": 2,
       "deep": {
         "url": "deeper/04-language-concepts-and-definitions/rules-for-good-definitions.html",
         "minutes": 3
@@ -2120,7 +2120,7 @@
       "chapter": 4,
       "chapterTitle": "Language, Concepts, and Definitions",
       "url": "guide/04-language-concepts-and-definitions.html#family-resemblance-and-prototypes",
-      "minutes": 2,
+      "minutes": 3,
       "deep": {
         "url": "deeper/04-language-concepts-and-definitions/family-resemblance-and-prototypes.html",
         "minutes": 3
@@ -2132,7 +2132,7 @@
       "chapter": 4,
       "chapterTitle": "Language, Concepts, and Definitions",
       "url": "guide/04-language-concepts-and-definitions.html#ambiguity",
-      "minutes": 3,
+      "minutes": 4,
       "deep": {
         "url": "deeper/04-language-concepts-and-definitions/ambiguity.html",
         "minutes": 3
@@ -2180,7 +2180,7 @@
       "chapter": 4,
       "chapterTitle": "Language, Concepts, and Definitions",
       "url": "guide/04-language-concepts-and-definitions.html#essentially-contested-concepts",
-      "minutes": 1,
+      "minutes": 2,
       "deep": {
         "url": "deeper/04-language-concepts-and-definitions/essentially-contested-concepts.html",
         "minutes": 2
@@ -2204,7 +2204,7 @@
       "chapter": 4,
       "chapterTitle": "Language, Concepts, and Definitions",
       "url": "guide/04-language-concepts-and-definitions.html#facts-values-and-the-is-ought-gap",
-      "minutes": 2,
+      "minutes": 3,
       "deep": {
         "url": "deeper/04-language-concepts-and-definitions/facts-values-and-the-is-ought-gap.html",
         "minutes": 3
@@ -2216,7 +2216,7 @@
       "chapter": 4,
       "chapterTitle": "Language, Concepts, and Definitions",
       "url": "guide/04-language-concepts-and-definitions.html#thought-experiments-and-intuitions",
-      "minutes": 4,
+      "minutes": 5,
       "deep": {
         "url": "deeper/04-language-concepts-and-definitions/thought-experiments-and-intuitions.html",
         "minutes": 2
@@ -2252,7 +2252,7 @@
       "chapter": 4,
       "chapterTitle": "Language, Concepts, and Definitions",
       "url": "guide/04-language-concepts-and-definitions.html#check-your-understanding",
-      "minutes": 5
+      "minutes": 6
     },
     "04/further-reading": {
       "id": "04/further-reading",
@@ -2260,7 +2260,7 @@
       "chapter": 4,
       "chapterTitle": "Language, Concepts, and Definitions",
       "url": "guide/04-language-concepts-and-definitions.html#further-reading",
-      "minutes": 1
+      "minutes": 3
     },
     "05/the-tripartite-analysis": {
       "id": "05/the-tripartite-analysis",

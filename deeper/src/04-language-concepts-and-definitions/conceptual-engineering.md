@@ -1,7 +1,7 @@
 ---
 tier: B
 status: published
-updated: 2026-10-01
+updated: 2026-12-30
 ---
 
 > **In short.** Conceptual engineering asks not what our concepts are but what they should be. The idea is older than the name: Carnap called it explication, and saw philosophy itself as "a kind of conceptual engineering" for the language of science. An explication keeps what matters in an old concept and openly lets the rest go. Today's ameliorative projects ask the same question about social concepts, such as gender and race, in light of goals like equality.
@@ -36,7 +36,7 @@ For the logical empiricists, concepts were tools, "none of which was uniquely co
 
 ### What the chapter simplifies
 
-- **Transparency as the test.** The chapter distinguishes legitimate engineering from persuasive definition by transparency. The explication literature adds a second test: whether the new concept preserves the function that made the old one worth having [@gupta-mackereth2023, § 1.5]. A transparent proposal that loses the function is still a bad one.
+- **Openness is not enough.** The chapter says that an open proposal can still be a bad one, and gives three questions to ask about it. The explication literature adds a fourth: whether the new concept preserves the function that made the old one worth having [@gupta-mackereth2023, § 1.5]. A proposal that loses the function is a bad one, however openly it is made.
 
 ### Connections
 
