@@ -1,0 +1,24 @@
+{
+ "chapter": 3,
+ "minutes": 101.4,
+ "pieces": 212,
+ "characters": 62987,
+ "model": "gemini-3.8-flash-tts",
+ "voices": [
+  "Iapetus",
+  "Erinome"
+ ],
+ "style": "Calm and clear, at a steady pace, like an audiobook narrator.",
+ "batch": true,
+ "usd": 0.66,
+ "made_again": [
+  105
+ ],
+ "listen_to": [
+  {
+   "piece": 88,
+   "pace": 0.7,
+   "text": "قیاسِ انفصالی، یا قیاسِ «یا».\n\nپی یا کیو. پی درست نیست. پس کیو درست است."
+  }
+ ]
+}
