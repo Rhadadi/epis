@@ -2223,13 +2223,22 @@
       "minutes": 4,
       "language": "fa"
     },
+    "05/what-exactly-are-we-asking": {
+      "id": "05/what-exactly-are-we-asking",
+      "title": "دقیقاً چه می‌پرسیم؟",
+      "chapter": 5,
+      "chapterTitle": "معرفت چیست؟",
+      "url": "fa/guide/05-the-nature-of-knowledge.html#what-exactly-are-we-asking",
+      "minutes": 2,
+      "language": "fa"
+    },
     "05/the-tripartite-analysis": {
       "id": "05/the-tripartite-analysis",
       "title": "تحلیلِ سه‌جزئی",
       "chapter": 5,
       "chapterTitle": "معرفت چیست؟",
       "url": "fa/guide/05-the-nature-of-knowledge.html#the-tripartite-analysis",
-      "minutes": 4,
+      "minutes": 5,
       "deep": {
         "url": "fa/deeper/05-the-nature-of-knowledge/the-tripartite-analysis.html",
         "minutes": 5,
@@ -2243,7 +2252,7 @@
       "chapter": 5,
       "chapterTitle": "معرفت چیست؟",
       "url": "fa/guide/05-the-nature-of-knowledge.html#the-gettier-problem",
-      "minutes": 6,
+      "minutes": 8,
       "deep": {
         "url": "fa/deeper/05-the-nature-of-knowledge/the-gettier-problem.html",
         "minutes": 14,
@@ -2257,12 +2266,21 @@
       "chapter": 5,
       "chapterTitle": "معرفت چیست؟",
       "url": "fa/guide/05-the-nature-of-knowledge.html#responses-to-gettier",
-      "minutes": 16,
+      "minutes": 22,
       "deep": {
         "url": "fa/deeper/05-the-nature-of-knowledge/responses-to-gettier.html",
         "minutes": 14,
         "language": "fa"
       },
+      "language": "fa"
+    },
+    "05/same-cases-different-verdicts": {
+      "id": "05/same-cases-different-verdicts",
+      "title": "یک مورد، چند نظریه",
+      "chapter": 5,
+      "chapterTitle": "معرفت چیست؟",
+      "url": "fa/guide/05-the-nature-of-knowledge.html#same-cases-different-verdicts",
+      "minutes": 2,
       "language": "fa"
     },
     "05/the-inescapability-of-gettier-problems": {
@@ -2285,7 +2303,7 @@
       "chapter": 5,
       "chapterTitle": "معرفت چیست؟",
       "url": "fa/guide/05-the-nature-of-knowledge.html#epistemic-luck",
-      "minutes": 2,
+      "minutes": 4,
       "deep": {
         "url": "fa/deeper/05-the-nature-of-knowledge/epistemic-luck.html",
         "minutes": 14,
@@ -2313,7 +2331,7 @@
       "chapter": 5,
       "chapterTitle": "معرفت چیست؟",
       "url": "fa/guide/05-the-nature-of-knowledge.html#understanding-and-wisdom",
-      "minutes": 3,
+      "minutes": 2,
       "deep": {
         "url": "fa/deeper/05-the-nature-of-knowledge/understanding-and-wisdom.html",
         "minutes": 4,
@@ -2341,7 +2359,7 @@
       "chapter": 5,
       "chapterTitle": "معرفت چیست؟",
       "url": "fa/guide/05-the-nature-of-knowledge.html#knowledge-assertion-and-action",
-      "minutes": 2,
+      "minutes": 3,
       "deep": {
         "url": "fa/deeper/05-the-nature-of-knowledge/knowledge-assertion-and-action.html",
         "minutes": 4,
@@ -2369,7 +2387,7 @@
       "chapter": 5,
       "chapterTitle": "معرفت چیست؟",
       "url": "fa/guide/05-the-nature-of-knowledge.html#why-do-we-have-the-concept-of-knowledge",
-      "minutes": 3,
+      "minutes": 2,
       "deep": {
         "url": "fa/deeper/05-the-nature-of-knowledge/why-do-we-have-the-concept-of-knowledge.html",
         "minutes": 4,
@@ -2383,7 +2401,7 @@
       "chapter": 5,
       "chapterTitle": "معرفت چیست؟",
       "url": "fa/guide/05-the-nature-of-knowledge.html#summary-of-theories",
-      "minutes": 1,
+      "minutes": 2,
       "language": "fa"
     },
     "05/check-your-understanding": {
@@ -2392,7 +2410,7 @@
       "chapter": 5,
       "chapterTitle": "معرفت چیست؟",
       "url": "fa/guide/05-the-nature-of-knowledge.html#check-your-understanding",
-      "minutes": 4,
+      "minutes": 7,
       "language": "fa"
     },
     "05/further-reading": {
@@ -2401,7 +2419,7 @@
       "chapter": 5,
       "chapterTitle": "معرفت چیست؟",
       "url": "fa/guide/05-the-nature-of-knowledge.html#further-reading",
-      "minutes": 2,
+      "minutes": 6,
       "language": "fa"
     },
     "06/what-justification-is": {
