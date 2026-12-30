@@ -1,0 +1,15 @@
+name: Runner test (temporary)
+on:
+  push:
+    branches: [runner-test]
+permissions: {}
+jobs:
+  hello:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04, ubuntu-22.04, ubuntu-24.04-arm, ubuntu-slim, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 2
+    steps:
+      - run: echo ok
