@@ -2057,7 +2057,7 @@
       "chapter": 4,
       "chapterTitle": "زبان، مفهوم‌ها و تعریف‌ها",
       "url": "fa/guide/04-language-concepts-and-definitions.html#family-resemblance-and-prototypes",
-      "minutes": 2,
+      "minutes": 3,
       "deep": {
         "url": "fa/deeper/04-language-concepts-and-definitions/family-resemblance-and-prototypes.html",
         "minutes": 3,
@@ -2067,11 +2067,11 @@
     },
     "04/ambiguity": {
       "id": "04/ambiguity",
-      "title": "ابهامِ معنایی",
+      "title": "ابهام",
       "chapter": 4,
       "chapterTitle": "زبان، مفهوم‌ها و تعریف‌ها",
       "url": "fa/guide/04-language-concepts-and-definitions.html#ambiguity",
-      "minutes": 3,
+      "minutes": 4,
       "deep": {
         "url": "fa/deeper/04-language-concepts-and-definitions/ambiguity.html",
         "minutes": 4,
@@ -2113,7 +2113,7 @@
       "chapter": 4,
       "chapterTitle": "زبان، مفهوم‌ها و تعریف‌ها",
       "url": "fa/guide/04-language-concepts-and-definitions.html#loaded-language-euphemism-and-framing",
-      "minutes": 2,
+      "minutes": 3,
       "deep": {
         "url": "fa/deeper/04-language-concepts-and-definitions/loaded-language-euphemism-and-framing.html",
         "minutes": 3,
@@ -2141,7 +2141,7 @@
       "chapter": 4,
       "chapterTitle": "زبان، مفهوم‌ها و تعریف‌ها",
       "url": "fa/guide/04-language-concepts-and-definitions.html#thick-and-thin-concepts",
-      "minutes": 1,
+      "minutes": 2,
       "deep": {
         "url": "fa/deeper/04-language-concepts-and-definitions/thick-and-thin-concepts.html",
         "minutes": 3,
@@ -2155,7 +2155,7 @@
       "chapter": 4,
       "chapterTitle": "زبان، مفهوم‌ها و تعریف‌ها",
       "url": "fa/guide/04-language-concepts-and-definitions.html#facts-values-and-the-is-ought-gap",
-      "minutes": 3,
+      "minutes": 4,
       "deep": {
         "url": "fa/deeper/04-language-concepts-and-definitions/facts-values-and-the-is-ought-gap.html",
         "minutes": 3,
@@ -2169,7 +2169,7 @@
       "chapter": 4,
       "chapterTitle": "زبان، مفهوم‌ها و تعریف‌ها",
       "url": "fa/guide/04-language-concepts-and-definitions.html#thought-experiments-and-intuitions",
-      "minutes": 5,
+      "minutes": 6,
       "deep": {
         "url": "fa/deeper/04-language-concepts-and-definitions/thought-experiments-and-intuitions.html",
         "minutes": 3,
@@ -2197,7 +2197,7 @@
       "chapter": 4,
       "chapterTitle": "زبان، مفهوم‌ها و تعریف‌ها",
       "url": "fa/guide/04-language-concepts-and-definitions.html#conceptual-engineering",
-      "minutes": 2,
+      "minutes": 3,
       "deep": {
         "url": "fa/deeper/04-language-concepts-and-definitions/conceptual-engineering.html",
         "minutes": 3,
@@ -2211,7 +2211,7 @@
       "chapter": 4,
       "chapterTitle": "زبان، مفهوم‌ها و تعریف‌ها",
       "url": "fa/guide/04-language-concepts-and-definitions.html#check-your-understanding",
-      "minutes": 5,
+      "minutes": 6,
       "language": "fa"
     },
     "04/further-reading": {
@@ -2220,7 +2220,7 @@
       "chapter": 4,
       "chapterTitle": "زبان، مفهوم‌ها و تعریف‌ها",
       "url": "fa/guide/04-language-concepts-and-definitions.html#further-reading",
-      "minutes": 2,
+      "minutes": 4,
       "language": "fa"
     },
     "05/the-tripartite-analysis": {

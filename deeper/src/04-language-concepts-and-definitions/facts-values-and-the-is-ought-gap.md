@@ -1,7 +1,7 @@
 ---
 tier: B
 status: published
-updated: 2026-10-01
+updated: 2026-12-30
 ---
 
 > **In short.** Hume noticed moralists sliding from "is" to "ought" without explanation. On the standard reading this became "Hume's law": no evaluative conclusion follows validly from purely factual premises. That gives a practical rule for any policy argument: find the value premise. But what Hume himself meant is disputed, and thick concepts such as *rude* have been used to argue that the gap is not as clean as the law suggests.
@@ -35,7 +35,7 @@ On the dominant twentieth-century reading, "no ethical or indeed evaluative conc
 
 ### What the chapter simplifies
 
-- **"Hume's law."** The chapter states it as Hume's thesis. Snare observes that on this reading "Hume must simply assume that no purely factual propositions are themselves evaluative, as he does not argue for this" [@cohon2018, § 5].
+- **"Hume's law."** The chapter gives the common reading in one sentence. Snare observes that on this reading "Hume must simply assume that no purely factual propositions are themselves evaluative, as he does not argue for this" [@cohon2018, § 5].
 
 ### Connections
 

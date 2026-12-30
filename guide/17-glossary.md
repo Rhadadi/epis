@@ -242,7 +242,7 @@ Short definitions of the key terms used in this guide. Each entry links to the s
 
 **Internalism.** The view that justification depends only on factors internal to the subject's perspective. → [Ch. 6](06-justification.md#internalism-and-externalism)
 
-**Is–ought gap.** Hume's observation that no normative conclusion follows from purely factual premises. → [Ch. 4](04-language-concepts-and-definitions.md#facts-values-and-the-is-ought-gap)
+**Is–ought gap.** The gap between what is and what ought to be. On the common reading of a passage in Hume, premises that state only facts do not show what ought to be done. → [Ch. 4](04-language-concepts-and-definitions.md#facts-values-and-the-is-ought-gap)
 
 ## J
 
@@ -272,7 +272,7 @@ Short definitions of the key terms used in this guide. Each entry links to the s
 
 ## M
 
-**Masked man fallacy.** Substituting co-referring terms inside a belief or knowledge context. → [Ch. 4](04-language-concepts-and-definitions.md#the-masked-man-fallacy)
+**Masked man fallacy.** Concluding that two things are not the same merely because someone knows or believes something about one that they do not know or believe about the other. → [Ch. 4](04-language-concepts-and-definitions.md#the-masked-man-fallacy)
 
 **Meno problem.** Why is knowledge more valuable than true belief? → [Ch. 5](05-the-nature-of-knowledge.md#the-value-of-knowledge)
 

@@ -258,7 +258,7 @@
 
 **شرطی‌سازی (Conditionalization).** به‌روز کردنِ درجه‌های باور به این شکل که احتمالِ تازهٔ H برابر شود با احتمالِ قبلیِ H به شرطِ شاهدی که تازه به دست آمده است. → [فصل ۹](09-induction-probability-bayes.md#conditionalization)
 
-**شکافِ هست و باید (Is–ought gap).** مشاهدهٔ هیوم که هیچ نتیجهٔ هنجاری‌ای از مقدمه‌های صرفاً واقعی به دست نمی‌آید. → [فصل ۴](04-language-concepts-and-definitions.md#facts-values-and-the-is-ought-gap)
+**شکافِ هست و باید (Is–ought gap).** فاصلهٔ میانِ «هست» و «باید». طبقِ برداشتِ رایج از حرفِ هیوم، از مقدمه‌هایی که فقط واقعیت‌ها را می‌گویند نمی‌شود نتیجه گرفت چه باید کرد. → [فصل ۴](04-language-concepts-and-definitions.md#facts-values-and-the-is-ought-gap)
 
 **شکاکیت (Skepticism).** این دیدگاه که خیلی کمتر از آنچه فکر می‌کنیم می‌دانیم، یا هیچ چیز نمی‌دانیم. → [فصل ۸](08-skepticism.md)
 
@@ -390,7 +390,7 @@
 
 **مغالطهٔ عطف (Conjunction fallacy).** محتمل‌تر دانستنِ یک عطف (الف و ب) از یکی از اجزایش. → [فصل ۹](09-induction-probability-bayes.md#the-conjunction-fallacy)
 
-**مغالطهٔ مردِ نقاب‌دار (Masked man fallacy).** جابه‌جا کردنِ دو نام که به یک چیز اشاره دارند، در جمله‌ای دربارهٔ باور یا دانستن. → [فصل ۴](04-language-concepts-and-definitions.md#the-masked-man-fallacy)
+**مغالطهٔ مردِ نقاب‌دار (Masked man fallacy).** نتیجه گرفتنِ اینکه دو چیز یکی نیستند، فقط چون کسی دربارهٔ یکی چیزی می‌داند یا باور دارد که دربارهٔ دیگری نمی‌داند. → [فصل ۴](04-language-concepts-and-definitions.md#the-masked-man-fallacy)
 
 **مغز در خمره (Brain in a vat).** سناریویی شکاکانه که در آن مغزی بی‌بدن تجربه‌هایی رایانه‌ساخته دریافت می‌کند که از زندگیِ عادی قابلِ تشخیص نیستند. → [فصل ۸](08-skepticism.md#the-brain-in-a-vat)
 
