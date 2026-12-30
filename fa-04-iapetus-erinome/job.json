@@ -1,0 +1,13 @@
+{
+ "chapter": 4,
+ "text": "04-language-concepts-and-definitions.txt",
+ "model": "gemini-3.8-flash-tts",
+ "voices": [
+  "Iapetus",
+  "Erinome"
+ ],
+ "style": "Calm and clear, at a steady pace, like an audiobook narrator.",
+ "batch": true,
+ "text_sha1": "78c5a05e50ae55c12c9aac1cbae3c64cb9b031cb",
+ "name": "batches/421lfnfud7p2bntxekule89wy29sox5n8t68"
+}
