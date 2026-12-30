@@ -2108,7 +2108,7 @@
       "chapter": 4,
       "chapterTitle": "Language, Concepts, and Definitions",
       "url": "guide/04-language-concepts-and-definitions.html#necessary-and-sufficient-conditions-and-their-limits",
-      "minutes": 1,
+      "minutes": 2,
       "deep": {
         "url": "deeper/04-language-concepts-and-definitions/necessary-and-sufficient-conditions-and-their-limits.html",
         "minutes": 3
@@ -2156,7 +2156,7 @@
       "chapter": 4,
       "chapterTitle": "Language, Concepts, and Definitions",
       "url": "guide/04-language-concepts-and-definitions.html#verbal-disputes",
-      "minutes": 2,
+      "minutes": 3,
       "deep": {
         "url": "deeper/04-language-concepts-and-definitions/verbal-disputes.html",
         "minutes": 3
@@ -2252,7 +2252,7 @@
       "chapter": 4,
       "chapterTitle": "Language, Concepts, and Definitions",
       "url": "guide/04-language-concepts-and-definitions.html#check-your-understanding",
-      "minutes": 4
+      "minutes": 5
     },
     "04/further-reading": {
       "id": "04/further-reading",

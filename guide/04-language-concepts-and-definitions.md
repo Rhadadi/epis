@@ -12,9 +12,18 @@
 > "Political language ... is designed to make lies sound truthful and murder respectable, and to give an appearance of solidity to pure wind."
 > — George Orwell, "Politics and the English Language" (1946)
 
-A large share of disagreements are partly or wholly about words. Two people argue for an hour about whether a policy is "socialist," whether a virus is "alive," or whether a painting is "art," and they never notice that they are using the word differently. Other disputes look verbal but are substantive. Many fallacies (equivocation, persuasive definition, motte-and-bailey) work by exploiting the gap between a word and the concept behind it.
+A large share of disagreements are partly or wholly about words. Two people may argue about whether a virus is “alive” without noticing that they use the word differently. Another dispute may look verbal but turn on the facts. Some fallacies exploit the gap between a word and the concept behind it, including equivocation, persuasive definition, and motte-and-bailey.
 
-This chapter gives you the tools to handle language carefully: kinds of definition, ambiguity and vagueness, verbal disputes, loaded language, the fact–value distinction, and the use of thought experiments and intuitions as evidence.
+You will learn about kinds of definition, ambiguity, vagueness, and verbal disputes. Then you will see how loaded language affects judgment and how philosophers use thought experiments and intuitions.
+
+**After this chapter, you should be able to:**
+
+- tell whether a claim is about a word or about the world;
+- test a definition with a counterexample;
+- distinguish a disagreement about facts from one about classification;
+- find the unstated value judgment in a practical argument.
+
+The chapter begins with everyday language and then moves to philosophical methods. If a technical term is new, follow its example first and return to the name afterward.
 
 ---
 
@@ -50,6 +59,8 @@ Recall Bacon's **Idols of the Marketplace** (see [Chapter 2](02-history-of-epist
 
 A word is a public expression; a **concept** is something we use to think or classify; and the **referent** is what an expression picks out in a context. These can come apart. Two names can pick out one planet, and two speakers can use the same word while classifying things differently. Ask which of the three a dispute concerns.
 
+For example, the word “bird” is something you can say or print. Your concept of a bird helps you decide whether a penguin belongs with sparrows. The phrase “that bird,” said while pointing at a penguin in the zoo, can refer to that particular animal. If someone asks whether penguins are birds, ask whether the dispute is about the animals, the criteria for the category, or merely the use of the word.
+
 A practical rule to start with: **when a discussion stalls, ask each person to say what they mean by the key term, in other words.** Often the disagreement changes shape or disappears.
 
 ---
@@ -76,15 +87,17 @@ In "On Sense and Reference" (1892), Gottlob Frege posed a puzzle. Ancient astron
 1. Hesperus is Hesperus.
 2. Hesperus is Phosphorus.
 
-Both sentences are true, and both terms refer to the same object. But (1) is trivial and knowable a priori, while (2) was an astronomical discovery. How can two sentences about the same object differ in informativeness?
+Both sentences are true, and both terms refer to the same object. But (1) tells you only that a thing is itself; you can know that without looking at the sky. Finding out (2) required observation. How can two sentences about the same object differ in what they teach us?
 
 Frege's answer: a term has both a **reference** (*Bedeutung*), the object it picks out, and a **sense** (*Sinn*), the way it presents that object, its "mode of presentation." "Hesperus" and "Phosphorus" have the same reference and different senses.
 
-This matters because in some contexts, you **cannot substitute** co-referring terms without changing truth value. These are **opaque** (or intensional) contexts, especially contexts of belief and knowledge.
+This matters when we report what someone believes or knows. In such reports, you **cannot always substitute** two names for the same thing and keep the report true. Philosophers call these contexts **opaque** (or intensional). Try the example before worrying about the label:
 
 - Lois Lane believes Superman can fly. (True)
 - Superman is Clark Kent. (True)
 - So Lois Lane believes Clark Kent can fly. (False, in the story)
+
+Lois knows Superman as a flying hero but does not know that he is Clark Kent. Replacing one name with the other changes what the sentence attributes to *her*, even though the names pick out the same person.
 
 ### The masked man fallacy
 
@@ -105,6 +118,8 @@ Some philosophers argue that one version of Descartes' argument for mind–body 
 ## Kinds of definition
 
 Definitions serve different purposes. Much confusion comes from treating one kind of definition as if it were another.
+
+Start by asking what the definition is meant to do. A dictionary reports common use; a study may set a precise rule for counting cases; a theory may explain why the thing has the features it does. The same word can receive different definitions for these different jobs.
 
 **Lexical definition.** Reports how a word is actually used in a language community, as in a dictionary. It can be accurate or inaccurate. "'Bachelor' means an unmarried adult man."
 
@@ -146,6 +161,8 @@ The last rule matters most in practice. When someone disputes a definition, ask:
 
 The classical ideal, from Socrates onward, is to define a concept by giving conditions that are individually **necessary** and jointly **sufficient**. (See [Necessary and sufficient conditions](03-logic-and-arguments.md#necessary-and-sufficient-conditions).) A definition of that form lets you decide every case.
 
+Use a chair to see the difference. Having four legs is **not necessary** for being a chair: a swivel chair may have a single pedestal. It is **not sufficient** either: a table may have four legs. An adequate definition must include the chairs we recognize and exclude the things we do not. Testing both directions is more useful than asking whether a definition merely sounds plausible.
+
 The method for testing such definitions is the **counterexample**. According to Diogenes Laertius, when Plato defined a human as "a featherless biped," the Cynic philosopher Diogenes plucked a chicken, brought it into the Academy, and announced: "Here is Plato's human!" Plato then added "with broad, flat nails" to the definition. The story is probably apocryphal, but it shows the method perfectly. A proposed definition is refuted by a single case that meets the conditions but is not an instance of the concept, or is an instance but fails the conditions.
 
 The most famous modern example is the [Gettier problem](05-the-nature-of-knowledge.md#the-gettier-problem): a counterexample to the definition of knowledge as justified true belief that set off decades of attempts at repair.
@@ -161,6 +178,8 @@ In the *Philosophical Investigations* (§§66–67), Wittgenstein asked what all
 > "Consider for example the proceedings that we call 'games'. I mean board-games, card-games, ball-games, Olympic games, and so on. What is common to them all? Don't say: 'There *must* be something common, or they would not be called "games"'—but *look and see* whether there is anything common to all. ... we see a complicated network of similarities overlapping and criss-crossing."
 
 Not all games involve winning and losing (a child throwing a ball against a wall). Not all involve skill (games of chance) or competition (solitaire) or fun (professional sport, for some). Instead, Wittgenstein said, games form a **family**: like members of a family who share various features (build, eyes, gait, temperament) in overlapping patterns, without one feature shared by all.
+
+This is a proposal about how uses of “game” are related. It is not yet a claim about how quickly people recognize examples. The next proposal concerns that different question.
 
 The psychologist **Eleanor Rosch**, in work from the 1970s, found empirical support for a related view, **prototype theory**. People judge a robin to be a "better" example of a bird than a penguin, and can verify “a robin is a bird” faster than they verify less typical examples. **Typicality** can therefore vary among clear members of a category. That does not by itself show that membership varies by degree: a robin and a penguin may both be birds, although one comes to mind sooner. Prototype theories explain some of these results, but other theories of concepts remain in dispute.
 
@@ -225,7 +244,11 @@ Some words cause so much confusion in public debate that it is worth memorizing 
 
 A term is **vague** if it has **borderline cases**: cases where the facts about an object can be known while it remains unclear whether the term applies. Philosophers disagree about whether further facts about the meaning or its boundary could settle such cases. "Bald," "tall," "heap," "rich," "adult," "red," "old," and "alive" are vague. You can know exactly how many hairs someone has and still be unsure whether they are bald.
 
+Compare this with ambiguity: “bank” can mean a financial institution or the edge of a river; those are two distinct meanings. “Bald” has one relevant meaning here, but its boundary is hard to place. When you hear “What do you mean?”, check whether you need to choose between meanings or decide a borderline case.
+
 Vagueness gives rise to the **sorites paradox** (from Greek *sōros*, heap), attributed to Eubulides of Miletus in the 4th century BCE:
+
+Imagine adding sand one grain at a time. One grain is plainly not a heap; a million plainly are. Yet any single extra grain seems too small to make the difference. The argument turns that plausible thought into a problem:
 
 1. One grain of sand is not a heap.
 2. If *n* grains are not a heap, then *n* + 1 grains are not a heap.
@@ -254,7 +277,7 @@ The fact that a boundary is vague does not mean there is no difference between c
 
 ## Verbal disputes
 
-A dispute is **merely verbal** when the parties agree on all the relevant facts but use a key word differently, so that their apparent disagreement is only about which words to use.
+A dispute is **merely verbal** when the parties agree on all the relevant facts but use a key word differently, so that their apparent disagreement is only about which words to use. This is a diagnosis to test, not a quick way to dismiss an opponent: two people may disagree both about a word and about the facts or values behind it.
 
 William James opens Lecture II of *Pragmatism* (1907) with a story. On a camping trip, his friends were arguing: a squirrel clings to one side of a tree trunk, and a man walks quickly around the tree; the squirrel moves around the trunk just as fast, always keeping the tree between them. Does the man go *round* the squirrel? James said that it depends on what you mean by "going round." If you mean passing from north of the squirrel to east, then south, then west, the man goes round. If you mean being first in front of it, then to its right, then behind it, then to its left, he does not, since the squirrel always faces him. "Make the distinction, and there is no occasion for any farther dispute."
 
@@ -279,7 +302,7 @@ Words describe, but they also evaluate and emphasize. The same facts can be desc
 
 **Dysphemism** harshens: "death tax" (estate tax), "job-killing regulations," "bureaucrats" (public servants).
 
-**Paired labels in political debates** each encode one side's framing: "pro-life" versus "pro-choice" (each side names itself by what it supports, and often names the other side by what it opposes), "illegal aliens" versus "undocumented immigrants," "tax relief" versus "tax cuts for the rich," "gun rights" versus "gun safety."
+**Paired labels in political debates** each carry a way of framing the issue. For example, “pro-life” and “pro-choice” name opposing positions by emphasizing different values. Other pairs include “illegal aliens” and “undocumented immigrants,” “tax relief” and “tax cuts for the rich,” and “gun rights” and “gun safety.”
 
 The linguist George Lakoff (*Don't Think of an Elephant!*, 2004) argued that words evoke **frames**, structures of background assumptions. "Tax *relief*" frames taxation as an affliction from which one needs relief, and whoever relieves it is a hero. Accepting the phrase means accepting the frame, even if you then argue against the policy.
 
@@ -319,20 +342,20 @@ Pairs like "freedom fighter"/"terrorist," "moderation"/"censorship," "reform"/"c
 
 ## Facts, values, and the is-ought gap
 
-In a famous passage of *A Treatise of Human Nature* (1739–40, Book 3, Part 1, Section 1), David Hume noted that authors reasoning about morality proceed with statements about what *is*, and then suddenly switch to what *ought* to be, without explaining "how this new relation can be a deduction from others, which are entirely different from it." This is the **is–ought gap** (or **Hume's law**): no set of purely factual premises logically entails a normative conclusion.
+In *A Treatise of Human Nature* (1739–40, Book 3, Part 1, Section 1), David Hume noticed a jump in some moral arguments. An author says what *is* the case and then suddenly concludes what someone *ought* to do, without explaining the connection. This is the **is–ought gap** (or **Hume's law**): factual premises alone do not logically entail a conclusion about what ought to be done.
 
-> Smoking causes cancer. *(Is.)*
+> Smoking seriously increases the risk of cancer. *(Is.)*
 > Therefore, you ought not to smoke. *(Ought.)*
 
-This argument is invalid as it stands. It needs a normative premise, such as "You ought not to do things that seriously damage your health." Once that premise is supplied, the argument is valid, and the debate can focus on whether the normative premise is acceptable.
+This argument needs a value judgment to connect the health claim to the advice. For example: “Other things equal, one ought to avoid actions that seriously increase one's risk of cancer.” Together with the factual claim that smoking does so, this supports the qualified conclusion “Other things equal, one ought not smoke.” The qualification matters: a practical judgment can depend on other considerations too. Now we can ask whether the health claim is true and whether the value judgment is acceptable.
 
 Related but distinct is G. E. Moore's **naturalistic fallacy** (*Principia Ethica*, 1903): the attempt to *define* "good" in terms of a natural property such as pleasure or survival. Moore's **open question argument**: for any natural property N, the question "This is N, but is it good?" remains open and meaningful, which it would not be if "good" just meant N. (Moore's term is often misused to mean the [appeal to nature](15-fallacies.md#appeal-to-nature), which is a different mistake.)
 
 Some philosophers resist a sharp fact–value divide. John Searle ("How to Derive 'Ought' from 'Is'," 1964) argued that from the fact that someone uttered "I promise to pay you five dollars," one can derive that he ought to pay, via institutional facts about promising. Hilary Putnam (*The Collapse of the Fact/Value Dichotomy*, 2002) argued that thick concepts and scientific judgments (such as "simple," "coherent," "reasonable") entangle facts and values. These challenges are serious, but for analyzing everyday arguments the practical rule stands:
 
-> **Every argument for a policy or action has at least one normative premise and at least one factual premise. Find them both.**
+> **When an argument moves from what a policy will do to what we should do, find the value judgment that connects those claims.**
 
-This lets you locate the disagreement. Two people can agree on every fact and disagree on values ("Nuclear power produces little carbon, and we agree on the accident statistics, but I weigh the risk of catastrophe more heavily"). Or they can agree on values and disagree on facts ("We both want fewer deaths; we disagree about whether this policy will reduce them"). Most real disputes are a mixture. Arguing about values when the disagreement is factual, or about facts when it is about values, wastes everyone's time. See [Step 2: Identify the kind of disagreement](16-critical-thinking-toolkit.md#step-2-identify-the-kind-of-disagreement).
+This lets you locate the disagreement. Two people can agree on every fact and disagree on values ("Nuclear power produces little carbon, and we agree on the accident statistics, but I weigh the risk of catastrophe more heavily"). Or they can agree on values and disagree on facts ("We both want fewer deaths; we disagree about whether this policy will reduce them"). Most real disputes are a mixture. Asking which part is disputed helps you look for the right kind of evidence or argument. See [Step 2: Identify the kind of disagreement](16-critical-thinking-toolkit.md#step-2-identify-the-kind-of-disagreement).
 
 ---
 
@@ -380,7 +403,9 @@ How do we justify general principles in logic, ethics, and epistemology, when we
 
 John Rawls (*A Theory of Justice*, 1971) named this method **reflective equilibrium**. We start with *considered judgments* about particular cases and with candidate *general principles*. Where they conflict, we adjust whichever we are less confident of, going back and forth until judgments and principles cohere. **Wide reflective equilibrium** (Norman Daniels, 1979) also brings in background theories and the strongest alternative views.
 
-Reflective equilibrium is arguably the method of most philosophy, including this guide. When a theory of knowledge implies that a Gettier victim knows, we revise the theory. When a theory implies that we know almost nothing, we might revise the theory ([Moore](08-skepticism.md#mooreanism)) or accept the verdict ([the skeptic](08-skepticism.md)). The method is a form of [coherentism](06-justification.md#coherentism) about justification.
+Suppose you begin with “A fair grading rule treats everyone the same.” Then you consider a student who missed an exam because of a serious illness. If you judge that a make-up exam is fair, you may revise the rule to “Apply the same rule to people in relevantly similar circumstances, and allow justified exceptions.” You might instead challenge your judgment about the case. The method asks you to explain *why* you revise one rather than the other.
+
+Reflective equilibrium is arguably a method used in much philosophy, including this guide. When a theory of knowledge implies that a Gettier victim knows, we may revise the theory. When a theory implies that we know almost nothing, we might revise the theory ([Moore](08-skepticism.md#mooreanism)) or accept the verdict ([the skeptic](08-skepticism.md)). The method gives a role to coherence among judgments and principles; whether coherence is enough for justification is a further question (see [coherentism](06-justification.md#coherentism)).
 
 Objection: reflective equilibrium can simply systematize prejudice. If your starting judgments are biased, a coherent system built from them is coherently biased. Defenders reply that nothing better is available, and that the method's openness to revision, including revision prompted by other people's judgments, gives it a way to correct itself over time.
 
@@ -400,6 +425,8 @@ Real cases of conceptual engineering:
 Sally Haslanger ("Gender and Race: (What) Are They? (What) Do We Want Them to Be?", 2000) called this kind of project **ameliorative analysis**: asking what a concept should be, given the legitimate purposes it serves. Herman Cappelen (*Fixing Language*, 2018) has developed a general theory of conceptual engineering.
 
 How can you assess a proposed change to a concept? Ask what problem it solves, whom it affects, and what the new usage might obscure. A proposal should state its purpose and invite criticism. A [persuasive definition](#kinds-of-definition) instead tries to win assent by transferring a familiar word’s emotional force to a disputed use. Being open about a proposal helps, but openness alone does not make the proposal good.
+
+**Put the tools together.** Suppose a friend says, “An image made with AI is not art.” Ask what “art” is doing here: naming a category, giving praise, or both. Ask which feature the friend thinks is required, such as a human maker's intention, and test that requirement against other works they accept as art. Then ask what facts about the image are in dispute and whether the real question concerns a museum's or contest's rules. These questions may not produce agreement. They show *where* the disagreement lies and what would help settle each part.
 
 ---
 
@@ -485,6 +512,24 @@ No. The judgment concerns typicality: which example comes to mind readily or res
 <summary>Answer</summary>
 
 The speaker might be reporting how the room feels, or asking someone to close the window. The sentence’s words alone do not settle its role in that conversation; the situation and the speaker’s purpose matter.
+</details>
+
+---
+
+**11.** Compare “I went to the bank” with “This person is tall.” Which problem is ambiguity, and which is vagueness? What would you ask to resolve each one?
+
+<details>
+<summary>Answer</summary>
+
+“Bank” is ambiguous: ask whether the speaker means a financial institution or a riverbank. “Tall” is vague: even after agreeing on the intended meaning and measuring the person, a borderline case may remain. Ask what comparison group or purpose matters, such as adult basketball players or children of the same age.
+</details>
+
+**12.** A teacher says, “Fairness means giving everyone the same exam on the same day.” A student misses the exam because of a serious illness. How could reflective equilibrium change the rule or the judgment about this case?
+
+<details>
+<summary>Answer</summary>
+
+The teacher can keep the rule and argue that a make-up exam would be unfair, or judge that the make-up exam is fair and revise the rule to allow justified exceptions. Reflective equilibrium asks the teacher to compare the case with the general rule, explain which judgment is more secure, and test the revision against other cases.
 </details>
 
 ---
