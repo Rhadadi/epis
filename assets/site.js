@@ -1259,6 +1259,36 @@
     if (window.ResizeObserver) new ResizeObserver(check).observe(fig); else addEventListener("resize", check);
   });
 
+  /* ------------------------------------------------------------ wide tables */
+  // A table wider than the column fades at the side where it goes on, and its first column stays in view (when it is narrow).
+  // A line under it says that it can be moved, until the reader has moved one. The line keeps its room, so the text never jumps.
+  (function () {
+    var lines = [], moved = false;
+    document.querySelectorAll(".prose .table").forEach(function (box) {
+      var first = box.querySelector("tr > :first-child"), line = document.createElement("p");
+      if (!first) return;
+      line.className = "dg-more tb-more"; line.hidden = true;
+      line.textContent = T("The table goes on: move it sideways.", "جدول ادامه دارد؛ آن را به چپ و راست بکشید.");
+      box.after(line); lines.push(line);
+      var edge = function () { box.classList.toggle("more", box.scrollWidth - box.clientWidth - Math.abs(box.scrollLeft) > 2); };
+      var check = function () {
+        var over = box.scrollWidth - box.clientWidth, wide = over > 2;
+        // a little more room once it is pinned: the line beside a pinned column widens it, and it must not flicker at the limit
+        box.classList.toggle("pin", wide && first.getBoundingClientRect().width < box.clientWidth * (box.classList.contains("pin") ? 0.45 : 0.42));
+        if (wide) { box.tabIndex = 0; box.setAttribute("role", "group"); box.setAttribute("aria-label", T("Table", "جدول")); }
+        else ["tabindex", "role", "aria-label"].forEach(function (k) { box.removeAttribute(k); });
+        line.hidden = over < 60;
+        edge();
+      };
+      box.addEventListener("scroll", function () {
+        if (!moved && Math.abs(box.scrollLeft) > 24) { moved = true; lines.forEach(function (l) { l.classList.add("seen"); }); }
+        edge();
+      }, { passive: true });
+      check();
+      if (window.ResizeObserver) { var ro = new ResizeObserver(function () { requestAnimationFrame(check); }); ro.observe(box); ro.observe(box.firstElementChild); } else addEventListener("resize", check);
+    });
+  })();
+
   /* ------------------------------------------------------------ progress on the start and contents pages */
   var progressAll = readProgress();
   document.querySelectorAll(".card[data-slug]").forEach(function (c) {
