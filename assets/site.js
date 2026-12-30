@@ -267,9 +267,12 @@
   /* ------------------------------------------------------------ the audiobook as a ZIP download */
   // Built here in the browser from the chapter MP3s (saved ones come from the cache), so the site
   // does not have to host a second copy of the audio. Stored, not compressed: MP3s don't shrink.
-  function audioFileName(i, t) {
+  /* The chapter a track belongs to, from its file name (05-….mp3): a chapter without a recording leaves a gap in the list,
+     so a track's place in it is not its chapter number. */
+  function chapterNo(t) { return parseInt(String(t.file).split("/").pop(), 10); }
+  function audioFileName(t) {
     var name = String(t.title).replace(/^(Chapter \d+|فصل [۰-۹]+)\s*[—:]\s*/, "").replace(/[\\/:*?"<>|]+/g, " ").replace(/\s+/g, " ").trim();
-    return String(i + 1).padStart(2, "0") + " - " + name + ".mp3";
+    return String(chapterNo(t)).padStart(2, "0") + " - " + name + ".mp3";
   }
   var CRC_TABLE = null;
   function crc32(bytes) {
@@ -332,7 +335,7 @@
         return chapterBlob(t.file, function (x) { say(head + " · " + N(Math.round(x * 100)) + T("%", "٪")); })
           .then(function (blob) { return blob.arrayBuffer().then(function (buf) { return { blob: blob, crc: crc32(new Uint8Array(buf)) }; }); })
           .then(function (f) {
-            var name = audioFileName(i, t);
+            var name = audioFileName(t);
             files.push({ name: folder + name, blob: f.blob, crc: f.crc });
             playlist.push("#EXTINF:" + Math.round(t.duration) + "," + t.title, name);
           });
@@ -654,10 +657,10 @@
   var dlList = document.getElementById("dl-list");
   if (dlList && window.TRACKS) {
     var dlSave = [];
-    window.TRACKS.forEach(function (t, i) {
+    window.TRACKS.forEach(function (t) {
       var li = document.createElement("li");
       li.innerHTML = '<span class="n"></span><span class="t"><a></a><small></small></span><span class="a"></span>';
-      li.querySelector(".n").textContent = N(i + 1);
+      li.querySelector(".n").textContent = N(chapterNo(t));
       var a = li.querySelector(".t a");
       a.textContent = t.title.replace(/^(Chapter \d+|فصل [۰-۹]+|پیوست) — /, "");
       a.href = t.page;
@@ -673,7 +676,7 @@
       var mp3 = document.createElement("a");
       mp3.className = "save-audio compact";
       mp3.href = t.file;
-      mp3.setAttribute("download", audioFileName(i, t));
+      mp3.setAttribute("download", audioFileName(t));
       mp3.textContent = "MP3";
       acts.appendChild(mp3);
       if (t.epub) {
@@ -705,7 +708,7 @@
       b.innerHTML = '<img alt="" loading="lazy"><span><b></b><small></small></span><small class="d"></small>';
       b.querySelector("img").src = art[i] || "";
       b.querySelector("b").textContent = t.title.replace(/^(Chapter \d+|فصل [۰-۹]+|پیوست) — /, "");
-      b.querySelector("span small").textContent = T("Chapter ", "فصل ") + N(i + 1);
+      b.querySelector("span small").textContent = T("Chapter ", "فصل ") + N(chapterNo(t));
       b.querySelector(".d").textContent = N(Math.round(t.duration / 60)) + T(" min", " دقیقه");
       b.addEventListener("click", function () { load(i, true); });
       li.appendChild(b); list.appendChild(li);
@@ -732,7 +735,7 @@
       var t = tracks[i];
       pa.src = t.file;
       var dl = document.getElementById("dl");
-      if (dl) { dl.href = t.file; dl.setAttribute("download", audioFileName(i, t)); }
+      if (dl) { dl.href = t.file; dl.setAttribute("download", audioFileName(t)); }
       var raLink = document.getElementById("ra");
       if (raLink) { raLink.hidden = !t.readalong; if (t.readalong) raLink.href = t.readalong; }
       title.textContent = t.title;
@@ -755,8 +758,8 @@
         if (saved > 5 && saved < t.duration - 5) pa.currentTime = saved;
         pa.playbackRate = parseFloat(rate.value);
       });
-      try { history.replaceState(null, "", "#" + String(i + 1).padStart(2, "0")); } catch (e) { /* ignore */ }
-      store("epis-audio-last", String(i));
+      try { history.replaceState(null, "", "#" + String(chapterNo(t)).padStart(2, "0")); } catch (e) { /* ignore */ }
+      store("epis-audio-last", String(chapterNo(t) - 1));
       if (autoplay) pa.play();
     }
     pa.addEventListener("timeupdate", function () {
@@ -784,8 +787,9 @@
       if (e.key === "l") pa.currentTime = pa.currentTime + 30;
     });
     window.addEventListener("pagehide", function () { if (cur >= 0) store(posKey(tracks[cur].file), String(pa.currentTime)); });
-    var fromHash = parseInt(location.hash.slice(1), 10), last = parseInt(store("epis-audio-last") || "0", 10);
-    load(fromHash >= 1 && fromHash <= tracks.length ? fromHash - 1 : (last >= 0 && last < tracks.length ? last : 0), false);
+    var trackOf = function (n) { return tracks.findIndex(function (t) { return chapterNo(t) === n; }); };
+    var fromHash = trackOf(parseInt(location.hash.slice(1), 10)), last = trackOf(parseInt(store("epis-audio-last") || "0", 10) + 1);
+    load(fromHash >= 0 ? fromHash : Math.max(0, last), false);
   }
   /* ------------------------------------------------------------ reading settings */
   var SIZES = [0.85, 0.92, 1, 1.08, 1.16, 1.25, 1.35];

@@ -2,6 +2,8 @@
 
 [← قبلی: منطق و کالبدشناسیِ استدلال](03-logic-and-arguments.md) · [فهرست](README.md) · [بعدی: معرفت چیست؟ ←](05-the-nature-of-knowledge.md)
 
+**صوت:** [شنیدنِ این فصل](audio/04-language-concepts-and-definitions.mp3) (۱ ساعت و ۲۶ دقیقه) · [باز کردن در پخش‌کننده](audio/index.html#04)
+
 ---
 
 > «فلسفه نبردی است با جادو شدنِ فهمِ ما به دستِ زبان.»
