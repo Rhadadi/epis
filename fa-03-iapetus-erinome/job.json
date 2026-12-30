@@ -1,0 +1,13 @@
+{
+ "chapter": 3,
+ "text": "03-logic-and-arguments.txt",
+ "model": "gemini-3.8-flash-tts",
+ "voices": [
+  "Iapetus",
+  "Erinome"
+ ],
+ "style": "Calm and clear, at a steady pace, like an audiobook narrator.",
+ "batch": true,
+ "text_sha1": "0b7365b779bffba29431a90f9173193b9e3434e8",
+ "name": "batches/5ir3nt7k4sckyu5p26nwxcpdcrwi2529uyn3"
+}
