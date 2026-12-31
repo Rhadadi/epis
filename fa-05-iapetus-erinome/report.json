@@ -1,0 +1,16 @@
+{
+ "chapter": 5,
+ "minutes": 112.7,
+ "pieces": 191,
+ "characters": 72509,
+ "model": "gemini-3.8-flash-tts",
+ "voices": [
+  "Iapetus",
+  "Erinome"
+ ],
+ "style": "Calm and clear, at a steady pace, like an audiobook narrator.",
+ "batch": true,
+ "usd": 0.74,
+ "made_again": [],
+ "listen_to": []
+}
