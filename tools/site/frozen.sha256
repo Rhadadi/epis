@@ -64,13 +64,13 @@ bcde051ad6a2803635ba43c796ed8fae863965c086ce5a88835bc46523f9694f  guide/audio/sy
 e5b02806b8ab392f2e774c327e8a89c399ea976eb8775fff61286fe7169c1bee  guide/audio/sync/16-critical-thinking-toolkit.json
 522819dc90dd0f8e45e54988c050207b3df9b147ca1347d09418923aa5b210ba  guide/audio/tracks.js
 17970c1338588cd5c048b4dd10d9d4be7583e50efc6545dfc0884277b309395b  guide/fa/01-what-is-epistemology.md
-fc6dcab9be825dd794a27d6de43653161f43abceedbcc6aaaed260261720fc65  guide/fa/02-history-of-epistemology.md
+e7ee689e49a9bbac0d22bf309d912be8f876baff4378a4bc22517d9b42682c85  guide/fa/02-history-of-epistemology.md
 44cdbad048dc3d220ee278126041f271b4e5eb5852d9c511b127d27652c38b81  guide/fa/03-logic-and-arguments.md
 b39d6aaebcec10de37e8a5782f1ad6820080d1f01b329007bdb98f2dfc96640a  guide/fa/04-language-concepts-and-definitions.md
-a54c26a1dc4105d65d0bd63a6b8ce2f4741853346a04b2f4261228e093b8544b  guide/fa/05-the-nature-of-knowledge.md
+14a4467abc5e9c36c7e7c54d1c17b2ddab5f1e65884914ce8eb7f8910739fde0  guide/fa/05-the-nature-of-knowledge.md
 fe7846949b6ae18b45c393db2725a585b4ba85dd2c9c8461035046293581e699  guide/fa/06-justification.md
 fdc5d127a657915a040cec351b5cd7bdfd36abdf34f9e23bd7964b296b869d4b  guide/fa/07-sources-of-knowledge.md
-ab1ca94b66b9885247eb22722a3b7445904f31b05f259dd97a84553eb69b3ef4  guide/fa/08-skepticism.md
+ca3296899dea93175e033cc61625a141036aac9c777d6ae9f8d9f7e36d509772  guide/fa/08-skepticism.md
 32748a6aa04ff79c2f8f87a5c56795ac12ed27ba1a1a95d1b2e22d019cab8299  guide/fa/09-induction-probability-bayes.md
 9b9ed4db1ec44e54b94a5242380ec0c736b9c79b9b92847fefd109f55b2656b4  guide/fa/10-science-and-evidence.md
 b1c7bad3c09af1511c3086c055a0817b7747db1277cc3dabb245c4df65611bcf  guide/fa/11-truth-and-relativism.md
@@ -98,6 +98,7 @@ a2524ff07e57c6af4d58c42561d18365cad7790a37d4ff9ce86738be97636ece  guide/fa/audio
 96648e6702d49b46c787f62bcd2999d673a16f7e12156b84edcb6e9df290e00b  guide/fa/audio/narration/02-history-of-epistemology.txt
 4295fc19f8336a809ab2767e20bdb5da6d13c839b457419bc456f319ee5844d8  guide/fa/audio/narration/03-logic-and-arguments.txt
 0ce6b06999a190ce97b0fce353822423f84aa48cea0f70b419918543ea49cd89  guide/fa/audio/narration/04-language-concepts-and-definitions.txt
+9c749fc34dea3cc19b43e705f3d789aa46531aee81717d6e51d256deba9edc51  guide/fa/audio/narration/05-the-nature-of-knowledge.txt
 5c2978fa22ef2cf448524750a95dd18aad84a0ee2f45ef5cef9bae0a9058b159  guide/fa/audio/narration/08-skepticism.txt
 09db609c14a8ff8b483ba1d093422716e04ea0237805a5a2a5dfe49c5d2bb3ac  guide/fa/audio/narration/09-induction-probability-bayes.txt
 b66c74b06305916923095b689c867401f7f665bef323a89f3bc24f04d4e12ffe  guide/fa/audio/narration/10-science-and-evidence.txt
