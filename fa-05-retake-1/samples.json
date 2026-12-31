@@ -1,0 +1,57 @@
+{
+ "chapter": 5,
+ "takes": [
+  {
+   "piece": 131,
+   "take": 1,
+   "file": "piece-131-take-1.flac",
+   "seconds": 26.67,
+   "voice": "Iapetus",
+   "times": [
+    [
+     0.0,
+     14.05
+    ],
+    [
+     14.56,
+     26.67
+    ]
+   ]
+  },
+  {
+   "piece": 131,
+   "take": 2,
+   "file": "piece-131-take-2.flac",
+   "seconds": 26.15,
+   "voice": "Iapetus",
+   "times": [
+    [
+     0.0,
+     13.17
+    ],
+    [
+     14.08,
+     26.15
+    ]
+   ]
+  },
+  {
+   "piece": 131,
+   "take": 3,
+   "file": "piece-131-take-3.flac",
+   "seconds": 28.18,
+   "voice": "Iapetus",
+   "times": [
+    [
+     0.0,
+     14.42
+    ],
+    [
+     15.37,
+     28.18
+    ]
+   ]
+  }
+ ],
+ "usd": 0.018
+}
