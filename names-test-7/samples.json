@@ -1,0 +1,19 @@
+{
+ "text": "آقای ترومپ ناگهان فکر می‌کند هوا گرم است.\n\nآقای ترو تِمپ ناگهان فکر می‌کند هوا گرم است.\n\nآقای تُروتِمپ ناگهان فکر می‌کند هوا گرم است.\n\nآقای Truetemp ناگهان فکر می‌کند هوا گرم است.\n\nآقای تروتمپ ناگهان فکر می‌کند هوا گرم است.\n\nجاناتان کوانویگ می‌گوید شاید معرفت ارزشِ ویژه‌ای ندارد.",
+ "style": "Calm and clear, at a steady pace, like an audiobook narrator.",
+ "samples": [
+  {
+   "voice": "Iapetus",
+   "model": "gemini-3.8-flash-tts",
+   "file": "Iapetus.mp3",
+   "seconds": 27.1
+  },
+  {
+   "voice": "Erinome",
+   "model": "gemini-3.8-flash-tts",
+   "file": "Erinome.mp3",
+   "seconds": 25.9
+  }
+ ],
+ "usd": 0.012
+}
