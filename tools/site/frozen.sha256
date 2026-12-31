@@ -67,7 +67,7 @@ e5b02806b8ab392f2e774c327e8a89c399ea976eb8775fff61286fe7169c1bee  guide/audio/sy
 e7ee689e49a9bbac0d22bf309d912be8f876baff4378a4bc22517d9b42682c85  guide/fa/02-history-of-epistemology.md
 44cdbad048dc3d220ee278126041f271b4e5eb5852d9c511b127d27652c38b81  guide/fa/03-logic-and-arguments.md
 9160a3d02f1aab84013aac0919e7078840dd894a4728804a9b4384b9cdd581da  guide/fa/04-language-concepts-and-definitions.md
-b9f7d2271168463e03bf38a5589031951e6bd309f522e657a3965fd22a9d91d2  guide/fa/05-the-nature-of-knowledge.md
+b8291d281412e813a9a3bc25089b34062b08e184d98e26f3131b9d98051e278a  guide/fa/05-the-nature-of-knowledge.md
 b44bec066fe5b92c34b7293b9a6d2baa1bf78b39aba98766af91d03f561dd7c2  guide/fa/06-justification.md
 fdc5d127a657915a040cec351b5cd7bdfd36abdf34f9e23bd7964b296b869d4b  guide/fa/07-sources-of-knowledge.md
 ca3296899dea93175e033cc61625a141036aac9c777d6ae9f8d9f7e36d509772  guide/fa/08-skepticism.md
@@ -83,7 +83,7 @@ aac27bf17bfdfc5dafc2657c4155b38a55213fde38902270490e58cab8406660  guide/fa/13-vi
 f472cc27d91c1c511f2439faaa7e25905ac386a447189989e8ce8e1b3a300395  guide/fa/audio/02-history-of-epistemology.mp3
 93c17e0b49a18bf136b7cc833238d306f88ff04bc4dae193e0b889c7d380f100  guide/fa/audio/03-logic-and-arguments.mp3
 da7878f8fea917cd39898dd6662cfa08c31ee9cc977f758dc53d62acf87ef788  guide/fa/audio/04-language-concepts-and-definitions.mp3
-6905db4e25f791e552d81fa56b1dd601e32cf34da97ba1873f58b7b26a150a27  guide/fa/audio/05-the-nature-of-knowledge.mp3
+689d5c4648b245213b7e79350aa7f6952be476abb171df5cb5966d606ca2ef80  guide/fa/audio/05-the-nature-of-knowledge.mp3
 70f85b2f1225055cd0219f7adc196ada8c5a65534ef98715f90da6fd92510f52  guide/fa/audio/06-justification.mp3
 c5bb870724c1cb832b208ee05d7c1a5dbb75b4cdcd789f427e9a9ef2c35e90c6  guide/fa/audio/07-sources-of-knowledge.mp3
 b71860eb947d5952da1e710b52ebd539af65c2374e92f5f6d3f214aec54c6387  guide/fa/audio/08-skepticism.mp3
@@ -128,7 +128,7 @@ c7a3cb801b772305d027ff9e1f97c34b496177af972c938e896cd764310bed84  guide/fa/audio
 a8fb404ed5b07b0213648748df5156876e30afa7d7777951dc248ecda0b6bf76  guide/fa/audio/sync/02-history-of-epistemology.json
 d557a069005b2f5ccb7f0e59adb8ab1f321f70d0279c08cf4dcb73ddb6e53abb  guide/fa/audio/sync/03-logic-and-arguments.json
 aa350f3d699bc4cbceada1166ed6d2e568ae27e76c88e12736475b4e11865b88  guide/fa/audio/sync/04-language-concepts-and-definitions.json
-51275f4bbcea092caa9640bb1c75bc46b2ad1859ad6795bc43d7a7a1473a6089  guide/fa/audio/sync/05-the-nature-of-knowledge.json
+b1f3c66ab7bc4873c50f7728ab5d6826c835e5cdbe14942d66a7e8e4e460a0f0  guide/fa/audio/sync/05-the-nature-of-knowledge.json
 d74109d0d9615a99ae4f9541700c4dbb861906460554c364fb9274d1a5dc0ee6  guide/fa/audio/sync/06-justification.json
 fefddd925c71245228050dc381e5a67a870e2612d44b431b231a10f7affe1995  guide/fa/audio/sync/07-sources-of-knowledge.json
 bfebb2141d2b8aae9b66ef86be0f3d1771265ab6c2ed49dc66f84db95acf1750  guide/fa/audio/sync/08-skepticism.json
@@ -140,12 +140,12 @@ cdbeac8678613041a5695bd3514b62056fcc256a83d8c85fc434f5fa3da4759a  guide/fa/audio
 17314d876fe77590e2f215344bc94bd05816dff6b31b0117b384077a3e2ca809  guide/fa/audio/sync/14-psychology-of-reasoning.json
 685b8fbc8c16a6bd1ed1e5ecdcd164ca790e9d8f39797fb12d4843e1a5a28dd5  guide/fa/audio/sync/15-fallacies.json
 c8445bddcf036e31b41b2e522e8528995174150d3087b9d4439b1694e177aaf2  guide/fa/audio/sync/16-critical-thinking-toolkit.json
-3e8b11ce81af0b0864c41f7681089c2043b57ec26a86a6d5e6bdb30b326b5a04  guide/fa/audio/tracks.js
+e5f749497432a63d2f699eff7167a1d4e2182bf35dc81a8e547c37e19b700fc8  guide/fa/audio/tracks.js
 a584d7be0407766ffe9090bb7b1ecad38bb72e8427c8f7292d0af0170095a31c  guide/fa/audio/transcripts/01-what-is-epistemology.md
 3dd71e5368e0e561b68d4de6baf8cc2b67e928005a358ae45e44b5958a9a0f01  guide/fa/audio/transcripts/02-history-of-epistemology.md
 b743f86ddb9d6d1e979efeb9bc602442d851f340d1203567bbd92c5ce2809789  guide/fa/audio/transcripts/03-logic-and-arguments.md
 4565d439e5b2da7d24dd4248b64e838a2ebfd72105e1fb8722080d6882082c7d  guide/fa/audio/transcripts/04-language-concepts-and-definitions.md
-e18406534fab03997405f538a85c7eb805cffa2bef9221aba34e382e674a12bb  guide/fa/audio/transcripts/05-the-nature-of-knowledge.md
+4d30d7ec211d83e091a27e5181c0c2f4705b5af5873186bfd7f3c11e2311a721  guide/fa/audio/transcripts/05-the-nature-of-knowledge.md
 f020f3d9b18b46e7dd438655f1ff24a7b296d61a4c2068cbcb0387a96aa97dc1  guide/fa/audio/transcripts/06-justification.md
 359a37acefdfa6427805363f8e94bae7fa1d708273ccb23ab80661ff62202eba  guide/fa/audio/transcripts/07-sources-of-knowledge.md
 7831a7a36d4f9fe865021410daff56760ea5b6a9d25441a3962f657843471ea1  guide/fa/audio/transcripts/08-skepticism.md
