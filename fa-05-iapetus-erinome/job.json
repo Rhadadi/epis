@@ -1,0 +1,13 @@
+{
+ "chapter": 5,
+ "text": "05-the-nature-of-knowledge.txt",
+ "model": "gemini-3.8-flash-tts",
+ "voices": [
+  "Iapetus",
+  "Erinome"
+ ],
+ "style": "Calm and clear, at a steady pace, like an audiobook narrator.",
+ "batch": true,
+ "text_sha1": "7e0b580b8c6ddb19d6ff53041a1747c5748ca2ce",
+ "name": "batches/zxa4gvh37euwggrc5sdjhnubxjfnnx24187q"
+}
