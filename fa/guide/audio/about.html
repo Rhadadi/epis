@@ -56,7 +56,7 @@
 <tr>
 <td>۲</td>
 <td><a href="../../../guide/fa/audio/02-history-of-epistemology.mp3">تاریخِ نظریهٔ معرفت</a></td>
-<td>۲ ساعت و ۱۱ دقیقه</td>
+<td>۲ ساعت و ۱۲ دقیقه</td>
 </tr>
 <tr>
 <td>۳</td>
@@ -225,6 +225,10 @@
 <td>ضبط را با یک مدلِ بازشناسیِ گفتار گوش می‌کند: جای تکرارها و جاافتاده‌ها را نشان می‌دهد و زمانِ خط‌ها را درست می‌کند</td>
 </tr>
 <tr>
+<td><code>tools/say_check.py</code></td>
+<td>تلفظِ هر واژه را، با مصوت‌هایش، از ضبط بیرون می‌آورد: واژه‌ای را که با مصوتِ دیگری خوانده شده نشان می‌دهد (مثلاً بَرده که «بُرده» خوانده شود) و فهرستِ همهٔ واژه‌ها را با شکل‌هایی که شنیده شده‌اند می‌نویسد</td>
+</tr>
+<tr>
 <td><code>google/</code></td>
 <td>درخواست و گام‌های کارِ «Narrate with Google voices» در GitHub، که نتیجه را در شاخهٔ <code>google-narration</code> می‌گذارد</td>
 </tr>
@@ -267,6 +271,7 @@ python3 update_docs.py              # refresh the chapter table and each chapter
 <li>روایتِ ElevenLabs: دو صدای ساختگی از <a href="https://elevenlabs.io">ElevenLabs</a> (مدلِ eleven_v4_turbo)، طبقِ شرایطِ اشتراکِ آن.</li>
 <li>روایتِ گوگل: دو صدای ساختگی از <a href="https://ai.google.dev/gemini-api/docs/speech-generation">Gemini</a> (مدلِ gemini-3.8-flash-tts)، طبقِ شرایطِ Gemini API.</li>
 <li>گوش دادن به ضبطِ گوگل: <a href="https://github.com/facebookresearch/omnilingual-asr">Omnilingual ASR</a> از Meta، مجوزِ Apache 2.0، از راهِ <a href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx</a>.</li>
+<li>سنجیدنِ تلفظِ واژه‌ها در همان ضبط: مدلِ <a href="https://huggingface.co/facebook/wav2vec2-lv-60-espeak-cv-ft">wav2vec2-lv-60-espeak-cv-ft</a> از Meta، مجوزِ Apache 2.0.</li>
 <li>رمزگشای صدا: رمزگشای دوگامیِ <a href="https://huggingface.co/ResembleAI/chatterbox-turbo">Chatterbox Turbo</a>، مجوزِ MIT؛ همان نشانه‌های گفتاری را به صدا تبدیل می‌کند، پنج برابر سریع‌تر از رمزگشای اصلی.</li>
 <li>سنجشِ تکه‌ها: <a href="https://github.com/openai/whisper">Whisper</a> (نسخهٔ turbo) از OpenAI، مجوزِ MIT، از راهِ <a href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx</a>.</li>
 <li>صدای راوی: ده ثانیه از فایلِ <code>559-81.wav</code> در مجموعه‌دادهٔ <a href="https://huggingface.co/datasets/MahtaFetrat/Mana-TTS">Mana-TTS</a>، با مجوزِ CC0 (مالکیتِ عمومی).</li>

@@ -12,7 +12,7 @@
 | | فصل | مدت |
 |---|---|---|
 | ۱ | [معرفت‌شناسی چیست؟](01-what-is-epistemology.mp3) | ۴۹ دقیقه |
-| ۲ | [تاریخِ نظریهٔ معرفت](02-history-of-epistemology.mp3) | ۲ ساعت و ۱۱ دقیقه |
+| ۲ | [تاریخِ نظریهٔ معرفت](02-history-of-epistemology.mp3) | ۲ ساعت و ۱۲ دقیقه |
 | ۳ | [منطق و کالبدشناسیِ استدلال](03-logic-and-arguments.mp3) | ۱ ساعت و ۴۱ دقیقه |
 | ۴ | [زبان، مفهوم‌ها و تعریف‌ها](04-language-concepts-and-definitions.mp3) | ۱ ساعت و ۲۶ دقیقه |
 | ۵ | [معرفت چیست؟](05-the-nature-of-knowledge.mp3) | ۱ ساعت و ۵۲ دقیقه |
@@ -91,6 +91,7 @@
 | `tools/eleven_narrate.py` | روایت با ElevenLabs و دو راوی: شمارشِ حرف‌ها و هزینه، آزمونِ ۱٬۰۰۰ حرفی، و ساختِ تکه‌به‌تکه و ازسرگرفتنی |
 | `tools/google_narrate.py` | روایت با صداهای Gemini از گوگل: دو مدل، صداهای عمومی و فارسی، لحنِ خواندن، نمونهٔ صدا، برآوردِ هزینه، و پردازشِ گروهی با نصفِ قیمت |
 | `tools/listen_check.py` | ضبط را با یک مدلِ بازشناسیِ گفتار گوش می‌کند: جای تکرارها و جاافتاده‌ها را نشان می‌دهد و زمانِ خط‌ها را درست می‌کند |
+| `tools/say_check.py` | تلفظِ هر واژه را، با مصوت‌هایش، از ضبط بیرون می‌آورد: واژه‌ای را که با مصوتِ دیگری خوانده شده نشان می‌دهد (مثلاً بَرده که «بُرده» خوانده شود) و فهرستِ همهٔ واژه‌ها را با شکل‌هایی که شنیده شده‌اند می‌نویسد |
 | `google/` | درخواست و گام‌های کارِ «Narrate with Google voices» در GitHub، که نتیجه را در شاخهٔ `google-narration` می‌گذارد |
 | `narration/NN-*.txt` | متنِ گفتاریِ ویرایشِ دوم (فصل‌های دو تا پنج و فصل‌های هشت تا شانزده)، که ElevenLabs یا گوگل می‌خواند |
 | `tools/check_narration.py` | متنِ گفتاری را با متنِ روایت می‌سنجد: عنوان‌ها، نقل‌قول‌ها، گفت‌وگوها، آزمونک و اصطلاح‌ها |
@@ -121,6 +122,7 @@ python3 update_docs.py              # refresh the chapter table and each chapter
 - روایتِ ElevenLabs: دو صدای ساختگی از [ElevenLabs](https://elevenlabs.io) (مدلِ eleven_v4_turbo)، طبقِ شرایطِ اشتراکِ آن.
 - روایتِ گوگل: دو صدای ساختگی از [Gemini](https://ai.google.dev/gemini-api/docs/speech-generation) (مدلِ gemini-3.8-flash-tts)، طبقِ شرایطِ Gemini API.
 - گوش دادن به ضبطِ گوگل: [Omnilingual ASR](https://github.com/facebookresearch/omnilingual-asr) از Meta، مجوزِ Apache 2.0، از راهِ [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx).
+- سنجیدنِ تلفظِ واژه‌ها در همان ضبط: مدلِ [wav2vec2-lv-60-espeak-cv-ft](https://huggingface.co/facebook/wav2vec2-lv-60-espeak-cv-ft) از Meta، مجوزِ Apache 2.0.
 - رمزگشای صدا: رمزگشای دوگامیِ [Chatterbox Turbo](https://huggingface.co/ResembleAI/chatterbox-turbo)، مجوزِ MIT؛ همان نشانه‌های گفتاری را به صدا تبدیل می‌کند، پنج برابر سریع‌تر از رمزگشای اصلی.
 - سنجشِ تکه‌ها: [Whisper](https://github.com/openai/whisper) (نسخهٔ turbo) از OpenAI، مجوزِ MIT، از راهِ [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx).
 - صدای راوی: ده ثانیه از فایلِ `559-81.wav` در مجموعه‌دادهٔ [Mana-TTS](https://huggingface.co/datasets/MahtaFetrat/Mana-TTS)، با مجوزِ CC0 (مالکیتِ عمومی).

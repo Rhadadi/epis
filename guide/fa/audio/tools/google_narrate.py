@@ -523,7 +523,7 @@ def missing_pauses(args):
             continue
         lo, hi = (b, e) if near else (int((at - zero) * 100) - 15, int((at - zero) * 100) + 15)
         still = min(range(lo, hi), key=lambda i: (round(sum(level[max(0, i - 1):i + 2]), 4), abs(i - (lo + hi) / 2)))  # the quietest moment
-        changes.append({"pause": round(zero + still / 100 + 0.005, 3), "seconds": round(want - have / 100, 2),
+        changes.append({"pause": round(zero + still / 100 + 0.005, 3), "seconds": round(want - have / 100, 2), "line": k,
                         "after": x["text"][-60:], "before": y["text"][:60]})
         print(f"  {changes[-1]['pause']:.2f} s: {have / 100:.2f} s of silence, {want} wanted: …{x['text'][-40:]} | {y['text'][:40]}…")
     save(out / "pauses.json", changes)
@@ -587,7 +587,16 @@ def patch(args):
     moved, content = en.splice_frames(mp3, [w[:3] for w in where], new, tags, meta)
     lines = [dict(o, begin=round(time_of(moved, o["begin"], True), 3), end=round(time_of(moved, o["end"]), 3)) for o in sync["lines"]]
     segments = [dict(s, begin=round(time_of(moved, s["begin"], True), 3), end=round(time_of(moved, s["end"]), 3)) for s in sync["segments"]]
-    for (_, _, _, seconds, c), at in zip(where, content):
+    for (b, _, _, seconds, c), at in zip(where, content):
+        if "line" in c:  # the line (counted from 0) that begins after this pause, and the one that ends before it
+            k = c["line"]
+            lines[k]["begin"] = round(at + seconds + max(0.0, sync["lines"][k]["begin"] - b), 3)
+            lines[k - 1]["end"] = round(min(lines[k - 1]["end"], at), 3)
+            for s in segments:
+                if s["lines"][0] == k:
+                    s["begin"] = lines[k]["begin"]
+                if s["lines"][1] == k:
+                    s["end"] = lines[k - 1]["end"]
         if "piece" not in c:
             continue
         s = next(s for s in segments if s["chunk"] == c["piece"])

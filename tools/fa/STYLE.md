@@ -59,7 +59,8 @@ Then read each name in its sentence on the built page: a word can have an everyd
 برده is *barde* (slave) or *borde* (taken). Where a word has two pronunciations, write the vowel that settles it: بَرده، کِشتی، دَور، جِرم، خِرَد، گِرد.
 Known cases for every chapter are in `voice_words.txt`. In the narration file mark all of them; on the page only where a reader could
 stumble too. Write only the vowel that decides, and leave a word that has one reading as it is: with every vowel written out the
-voices read worse («خِرَدمند» came out as *kharadmand*, «تروتِمپ» as *Totemp*; the plain spellings are read right).
+voices read worse («خِرَدمند» came out as *kharadmand*, «تروتِمپ» as *Totemp*; the plain spellings are read right). Google's two voices
+say «کِشتی» as *kashti* in spite of the mark; in chapter 2 its first syllable was put right with one from another word («کشور», «کشیدن»).
 
 ## 7. Claims that say no more than the evidence
 
@@ -98,6 +99,7 @@ Before a chapter goes out, ask four more questions (they come from a review of c
    re-records only what changed). Google's voices sometimes read a paragraph twice or skip a line: run `listen_check.py --fix-times`
    on the whole recording, have the pieces it names read again (`google_narrate.py retake`), and put them in with `patch`.
    Then run `google_narrate.py pauses`: it lists headings the voice ran past without a pause, for `patch` to fill.
+   Last, `say_check.py` lists how every word was said, vowels included; read through it and have a wrongly said word read again.
 5. Publish text and recording together: the narrated chapters are locked by `tools/site/frozen.py` (`--update` after a change the
    owner asked for). If the text goes first, list the chapter in `OLDER_RECORDING` in `tools/site/build.py`: its page then says that
    the recording reads the earlier text. If only some words changed, list it in `WORDS_CHANGED`, and before the next recording carry the new
