@@ -12,6 +12,9 @@ be read in two ways, rewrite it: name the subject again, split the sentence, or 
 |---|---|
 | گفت حواس ما را کاملاً فریب می‌دهند (or: حواسِ ما را؟) | گفت حواس کاملاً ما را فریب می‌دهند |
 | سبزی در خودِ چمن نیست (greenness, or herbs?) | رنگِ سبز در خودِ چمن نیست |
+| جراحی خوب می‌داند کدام کلیه بیمار است (a surgeon, or surgery?) | یک جراح خوب می‌داند کدام کلیه بیمار است |
+
+The last one is common: کارشناسی، پزشکی، بیماری، کشاورزی، خبرنگاری، کارآگاهی، تیراندازی. For one person write «یک …».
 
 ## 2. After an abstract claim, an example
 
@@ -72,6 +75,17 @@ Simple words are no reason to overstate. When you revise a chapter, look for the
   not into the sentences.
 
 One caution where a reader could really be misled is enough. A chapter full of cautions is harder to read and no more accurate.
+
+Before a chapter goes out, ask four more questions (they come from a review of chapter 5):
+
+1. **Does each example show what we say it shows?** If a reader can answer "but it could still have gone the other way", the story lacks
+   a fact. Add it, or take a plainer example.
+2. **Is each objection aimed at the claim as it was stated?** "Only if you know it" (necessary) and "if you know it" (sufficient) are two
+   claims. "Whenever" falls to one exception; "usually" does not.
+3. **Do the tables and the quiz answers keep the qualifications of the text?** Above a table of verdicts say that it is simplified, and
+   which version of each theory it uses.
+4. **Does the short route stand on its own?** Someone who reads only that finishes with the main idea of the chapter, and meets no case
+   or theory that is explained only in the parts left out.
 
 ## 8. Order of work for a chapter
 

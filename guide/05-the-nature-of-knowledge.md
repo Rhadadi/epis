@@ -9,9 +9,6 @@
 > "True opinions are a fine thing and do all sorts of good so long as they stay in their place, but they will not stay long. They run away from a man's mind; so they are not worth much until you tether them by working out the reason."
 > — Plato, *Meno*
 
-> "Knowledge and action are the central relations between mind and world. In action, world is adapted to mind. In knowledge, mind is adapted to world."
-> — Timothy Williamson, *Knowledge and Its Limits* (2000)
-
 Three people at a train station say that it is two o'clock, and it is two o'clock.
 
 - **Mina** looked at a clock that works.
@@ -36,7 +33,15 @@ It is useful in daily life too. A pundit predicted the market crash correctly. D
 
 The chapter runs like a series of experiments. Someone proposes a definition. Someone else finds a case that the definition gets wrong. A better definition appears, and then another case. You will not reach a final definition at the end. You will see what each definition got right and what it missed.
 
-> **New to this subject?** You do not have to learn everything at once. Start with [What exactly are we asking?](#what-exactly-are-we-asking), [The tripartite analysis](#the-tripartite-analysis), [The Gettier problem](#the-gettier-problem), [Reliabilism](#reliabilism), [Safety](#safety), [Same cases, different verdicts](#same-cases-different-verdicts), and [Epistemic luck](#epistemic-luck). Then try questions 1 to 6 at the [end of the chapter](#check-your-understanding). This takes about 40 minutes. Read the rest whenever you like.
+> **New to this subject?** You do not have to learn everything at once. Read these parts first:
+>
+> 1. [What exactly are we asking?](#what-exactly-are-we-asking) and [The tripartite analysis](#the-tripartite-analysis): truth, belief, and a good reason.
+> 2. [The Gettier problem](#the-gettier-problem): why these three are not enough.
+> 3. [Reliabilism](#reliabilism) and [Safety](#safety): two different answers.
+> 4. [Epistemic luck](#epistemic-luck): which luck spoils knowledge.
+> 5. The beginning of [The value of knowledge](#the-value-of-knowledge): why knowing is better than being right by luck.
+>
+> Then read the [six points worth remembering](#six-points-worth-remembering) and try [questions 1 to 6](#check-your-understanding). All this takes about 40 minutes. Read the rest whenever you like.
 
 ---
 
@@ -113,7 +118,7 @@ Let us look at each condition.
 
 ### The truth condition
 
-You cannot know something false. Someone says, "I knew the bridge was safe," and then the bridge collapses. He did not know. He only thought he knew.
+You cannot know something false. Someone says, "I know this bridge is safe for cars." A moment later it collapses under one ordinary car. So the bridge was not safe, and he did not know. He only thought he knew.
 
 "Know" is a **factive** verb. When you say that someone *knows* something, you accept that it is true. *Realize*, *discover*, and *remember* work the same way. *Believe*, *think*, *claim*, and *be sure* do not.
 
@@ -144,14 +149,14 @@ Opponents have replied in two ways. Some say that Jean does believe it, but his 
 
 Why is a true belief not enough? Because it may be true only by luck.
 
-Two people believe that a horse named "Lucky Star" will win the race. The first likes the name. The second has cheated and drugged all the other horses. Lucky Star wins. Both beliefs were true, but only the second person knew.
+Two people believe that a horse named "Lucky Star" won yesterday's race. The first was not there and simply likes the name. The second stood at the finish line and saw Lucky Star come in well ahead of the others. Both beliefs are true, but only the second person knows.
 
-Two more examples:
+In two more cases someone is right and does not know:
 
 - A patient believes that she will recover because her horoscope says so. Then she does recover. She did not know.
 - In Plato's *Theaetetus*, a clever speaker talks a jury into a verdict that happens to be correct. The jurors did not know either.
 
-In these cases the belief was true, but nothing tied it to the truth. The justification condition is meant to supply the tie: the belief must rest on a good reason. What makes a reason "good" is the subject of [Chapter 6](06-justification.md).
+The person who liked the name, the patient, and the jurors were all right. But nothing tied their beliefs to the truth. The justification condition is meant to supply the tie: the belief must rest on a good reason. What makes a reason "good" is the subject of [Chapter 6](06-justification.md).
 
 It looked as if the job was done. Each of the three conditions is necessary, and together they are enough. Then, in 1963, a three-page paper showed that they are not enough.
 
@@ -159,7 +164,7 @@ It looked as if the job was done. Each of the three conditions is necessary, and
 
 ## The Gettier problem
 
-The title of the paper was a question: "Is Justified True Belief Knowledge?" Its author, Edmund Gettier, taught at a university in the United States. Philosophers like to tell the story that he had to publish something quickly to keep his job and wrote the paper in a hurry. It became one of the most famous pieces of writing in contemporary philosophy. In his whole career Gettier published only two papers and one book review.
+The title of the paper was a question: "Is Justified True Belief Knowledge?" Its author, Edmund Gettier, taught at a university in the United States. The paper became one of the most famous pieces of writing in contemporary philosophy. Gettier himself published very little: two papers and one review in his whole career.
 
 Gettier starts from two points that defenders of the three-part definition also accepted:
 
@@ -337,7 +342,7 @@ For Mina the connection exists: the hands of a working clock move along with the
 
 ### Reliabilism
 
-Goldman then changed the question. He no longer asked what *caused* the belief. He asked how **reliable** the person's way of reaching it is. This theory, **reliabilism**, became one of the most influential in epistemology:
+After the [causal theory](#the-causal-theory), Alvin Goldman changed the question. He no longer asked what *caused* the belief. He asked how **reliable** the person's way of reaching it is. This theory, **reliabilism**, became one of the most influential in epistemology:
 
 > S knows that p if and only if p is true, S believes that p, and S reached this belief in a reliable way, a way that usually leads to true beliefs.
 
@@ -358,7 +363,7 @@ Reliabilism is an **externalist** theory. The person need not know that the meth
 
 - **The generality problem.** By what method did Henry reach his belief? If we say "seeing," the method is reliable, and Henry knows. If we say "recognizing barns from the road in this region," it is unreliable, and he doesn't. If we say "looking at this one building," it always gives the right answer, and again he knows. So we must say how general or specific the description of the method should be. Earl Conee and Richard Feldman argued in 1998 that reliabilism is incomplete until this is answered.
 - **Reliability without awareness.** In 1990 Keith Lehrer invented Mr. **Truetemp**. Without telling him, a surgeon has put a device in his head that measures the temperature accurately and brings the thought of it to his mind. Truetemp suddenly thinks "It is 40 degrees," and he is right. He is always right. But he has no idea where these thoughts come from, and he has never checked them against a thermometer. Does he know the temperature? Many say no. **Norman the clairvoyant** makes a similar point (see [Test cases for internalism and externalism](06-justification.md#test-cases-for-internalism-and-externalism)).
-- **Reliable, but the wrong way round.** This case is Duncan Pritchard's. To find out how warm the room is, you look at the thermometer on the wall. It is broken and shows random numbers. But someone is behind the curtain, and every time you look, he adjusts the temperature of the room to match the thermometer. So you are right every time, and your method is perfectly reliable. Still, it seems that you don't know the temperature. Williamson's words at the start of the chapter say why: in knowledge, mind is adapted to world. Here the world is being adapted to your mind.
+- **Reliable, but the wrong way round.** This case is Duncan Pritchard's. To find out how warm the room is, you look at the thermometer on the wall. It is broken and shows random numbers. But someone is behind the curtain, and every time you look, he adjusts the temperature of the room to match the thermometer. So you are right every time, and your method is perfectly reliable. Still, it seems that you don't know the temperature. Timothy Williamson has a sentence that says why: "In action, world is adapted to mind. In knowledge, mind is adapted to world." Here the world is being adapted to your mind.
 - **The threshold problem.** How reliable is reliable enough? You hold a lottery ticket, and only one ticket in a thousand wins. The draw has been held, but the result has not been announced. You believe that you have lost. The chance that you are right is 99.9 percent, but most people say that you don't *know* yet. They say the same with a million tickets. So perhaps the threshold must be extremely high. But our eyes and memory also err more than once in a million. With that threshold we would know almost nothing. You will see another answer to this puzzle under [Safety](#safety).
 - **The value problem.** See [The value of knowledge](#the-value-of-knowledge).
 
@@ -414,8 +419,8 @@ A "near" world is a situation that differs only a little from reality. A "far" w
 
 - **Sara.** Had she looked a minute earlier or later, her belief would have been false. Such a world is very near. Her belief is not safe.
 - **Henry.** A little farther along he would have looked at the next front and been wrong. His belief is not safe.
-- **The trash.** For the bag not to reach the basement, the chute or the bag would have to be quite different. Such a world is far away. Your belief is safe, and you know.
-- **The brain in a vat.** A world in which you are a brain in a vat is very far away. So your belief "I am not a brain in a vat" is safe. This is how defenders of safety answer the skeptic (see [Mooreanism](08-skepticism.md#mooreanism)).
+- **The trash.** You drop a bag of trash down the smooth chute of a tall building and believe that it is now in the basement. For the bag to get stuck, the chute or the bag would have to be quite different. Such a world is far away. Your belief is safe, and you know.
+- **The brain in a vat.** The skeptic asks how you know that you are not a brain in a vat, with a supercomputer producing all your experiences. A world like that is very far away. So your belief "I am not a brain in a vat" is safe. This is how defenders of safety answer the skeptic (see [Mooreanism](08-skepticism.md#mooreanism)).
 
 **Why don't you know that your ticket has lost?** Two people believe that their tickets have not won. The first has only worked out that the chance of winning is one in a million. The second has read the result in the newspaper. Newspapers sometimes print mistakes, and far more often than once in a million. So if we look only at the odds, the first person's belief is the surer one. Yet we say that the second knows and the first doesn't know yet.
 
@@ -451,7 +456,7 @@ Beliefs are like that. **Virtue epistemology** says that knowledge is **apt beli
 **Problems.**
 
 - **Fake barns.** Henry's eyes worked well, and he got it right because of them. There was no second gust. So does he know? Sosa answers that Henry has **animal knowledge**, that is, apt belief. But he lacks **reflective knowledge**, because he cannot properly judge whether to trust his eyes in this situation.
-- **Testimony.** In 2007 Jennifer Lackey described a traveler who has just arrived in Chicago. He asks a passer-by where the Sears Tower is and gets the right answer. Now he knows where it is. But most of the credit for that answer goes to the passer-by, who knows the city. So if knowledge is always the person's own achievement, we learn nothing from other people.
+- **Testimony.** In 2007 Jennifer Lackey described a traveler who has just arrived in Chicago. He asks a passer-by where the Sears Tower is and gets the right answer. Now he knows where it is. But most of the credit for that answer goes to the passer-by, who knows the city. So if knowledge is always the person's own achievement, much of what we learn by asking others would not be knowledge. Defenders reply that judging whom to ask and whom to trust is an ability too.
 
 Pritchard later combined the two ideas and called the result **anti-luck virtue epistemology**. It has two conditions: the belief must be safe, and its being true must be due, to a large extent, to the person's ability. The first condition excludes Henry. The second excludes the person who looks at the broken thermometer.
 
@@ -468,6 +473,8 @@ On this **knowledge-first** view, we do not explain knowledge by other things. W
 - **Assert** only what you know (see [Knowledge, assertion, and action](#knowledge-assertion-and-action)).
 - **Belief** is something that aims to be knowledge. In Williamson's words, believing p is roughly "treating p as if one knew p."
 
+**This does not mean that nothing can be said about knowledge.** Williamson agrees that Smith and Sara do not know. He also states conditions: what is known is true, and a belief that could easily have been wrong is not knowledge. What he denies is that a list of such conditions makes a *definition*, that is, that it explains knowledge by simpler things.
+
 **But isn't belief simpler?** All knowledge is belief, but not all belief is knowledge. Nagel answers with the circle. There are far more roughly round things than perfect circles. Yet we define "roughly round" by the circle, not the circle by "roughly round." Perhaps knowing is like the circle, and believing is an approximation to it.
 
 **Why can't knowledge be broken down?** Williamson says that knowledge is **prime**, somewhat as 7 is a prime number. We cannot divide it into an inner part and an outer part: what goes on in the person's mind, and how the world is. Gettier cases come out of exactly the gap between these two parts. In Sara's mind everything is as in Mina's, and out in the world it really is two o'clock. But the two side by side do not make knowledge.
@@ -483,6 +490,8 @@ Another lesson has been drawn too. Matt Weiner says that we use "know" by severa
 ## Same cases, different verdicts
 
 Let us put everything side by side. Each row is a case, and each column says whether, on that theory, the person knows.
+
+The table is simplified. It takes each theory in the version explained above, and reliabilism with its local standard. If you change a detail of a case, or take another version of a theory, some of the answers change.
 
 | Case | Usual verdict | JTB | Causal | Reliabilism | Sensitivity | Safety | Virtue |
 |---|---|---|---|---|---|---|---|
@@ -503,16 +512,21 @@ When a theory and a verdict do not fit, there are two ways out. We can change th
 
 ## The inescapability of Gettier problems
 
-Can anyone write a definition that no Gettier case can break? In 1994 Zagzebski argued that we cannot, as long as we follow the same pattern.
+Can anyone write a definition that no Gettier case can break? In 1994 Zagzebski argued that one large family of definitions can always be broken.
 
-The pattern is this: knowledge is true belief plus something else, which we call X. This X can be anything: justification, reliability, or something nobody has proposed yet. Now ask: does X guarantee truth?
+To see which family, look at the pattern that most definitions follow: knowledge is true belief plus something else, which we call X. X may be a good reason, a reliable route, or something nobody has proposed yet. Now ask: can a belief have X and still be false?
 
-1. **No, it doesn't.** Then a belief can have X and be false. Take such a case and add a little good luck, so that the belief becomes true. Now you have true belief plus X, but no knowledge. The definition is broken.
-2. **Yes, it does.** Then knowing requires a reason that rules out error. This is infallibilism again. But almost none of our reasons is that strong. So we know almost nothing, and this leads us toward [skepticism](08-skepticism.md).
+1. **Yes, it can.** This is the family that can always be broken. Take such a belief and add a little good luck, so that it comes out true. Now you have true belief plus X, but no knowledge. This is the recipe from [What the cases have in common](#what-the-cases-have-in-common).
+2. **No, it can't.** Then there is no false belief to start from, and the recipe does not work.
 
-In plain words: as long as there is a gap between X and the truth, luck can come in through that gap.
+There are two ways to reach the second answer, and each has its price:
 
-Zagzebski's own way was to close the gap with the words "because of": the belief must be true *because of* the use of intellectual virtue. Virtue theories followed the same road. Knowledge-first theorists drew another conclusion: the pattern "true belief plus X" was a mistake from the start.
+- **A reason that leaves no room for error.** This is infallibilism. Almost none of our reasons is that strong. So we would know almost nothing, and this leads us toward [skepticism](08-skepticism.md).
+- **A tie to the fact itself.** Truth can be built into X, for example: "the fact itself produced the belief," or "the belief is true because of the person's ability." The person need not be able to see this tie, so this way does not lead to skepticism. But then we must say exactly what the tie is. You have seen how hard that is with the words "appropriate" and "because of." A case of another kind may also break the definition, as Henry's did with the causal theory.
+
+In plain words: as long as there is a gap between X and the truth, luck can come in through that gap. If we close the gap, we must say what we closed it with.
+
+Zagzebski herself took the second way: the belief must be true *because of* the use of intellectual virtue. Virtue theories followed the same road. Knowledge-first theorists drew another conclusion: the pattern "true belief plus X" was a mistake from the start.
 
 **Critical-thinking lesson.** Even perfectly good reasoning may arrive at the truth only by accident. From the inside we cannot tell whether we are in a Gettier case. Sara felt just as sure as Mina. This is one of the reasons for [fallibilism](06-justification.md#fallibilism) and [intellectual humility](13-virtues-and-ethics-of-belief.md#epistemic-humility-and-confidence).
 
@@ -569,15 +583,20 @@ Why do we care about knowledge? The simple answer is that true beliefs are usefu
 
 The harder question is why knowledge is better than *true belief*. This is the **Meno problem**. Socrates asks: a person who knows the road to the town of Larissa will get you there. So will a person who only has a true belief about the road. Then what does knowledge add?
 
-Zagzebski and Jonathan Kvanvig put this question to reliabilism. The famous example is about coffee. Two identical cups of espresso stand in front of you. One was made by a reliable machine, the other by a machine that usually ruins the coffee. Is the first cup better? No, they taste the same. The reliability of the machine matters because it makes good coffee. Once you have the good coffee, it adds nothing more. Its value has been "swamped" by the value of the coffee. This is called the **swamping problem**. If knowledge is only a true belief that came by a reliable route, the same thing happens to knowledge.
+**Plato's own answer is stability.** True belief runs away at the first doubt, but knowledge is tied down by its reason. An example of Pritchard's makes it clear. You are looking for a restaurant in a strange city, and the map in your hand is a fake. By chance it shows the way to the restaurant correctly. Halfway there you see that the town hall is in the wrong place, you begin to doubt the map, and you turn back. A person with a real map has no doubts on the way and gets there. Her belief is more **robust**.
 
-Five proposed answers:
+Go back to the station. Today Sara gets the time right, just as Mina does. Tomorrow Sara will look at the same clock, and it will still say two. Mina's way will work tomorrow as well, and Sara's will not. So we do not only want to be right once. We want to be right in a way that we can count on next time, and that others can count on too. This is one reason why "she knows" is worth more than "she got it right." Whether it is the whole reason is disputed.
 
-1. **Stability.** This is Plato's own answer: true belief runs away, but knowledge is tied down. An example of Pritchard's makes it clear. You are looking for a restaurant in a strange city, and the map in your hand is a fake. By chance it shows the way to the restaurant correctly. Halfway there you see that the town hall is in the wrong place, you begin to doubt the map, and you turn back. A person with a real map has no doubts on the way and gets there. Her belief is more **robust**.
-2. **Achievement.** Greco and Sosa say that knowledge is a success that comes from ability, and that such a success is valuable in itself. Winning by effort is better than winning by luck, even if the prize is the same.
-3. **The conditional probability solution.** Alvin Goldman and Erik Olsson say that a reliable route is also good for *later*. A good machine will make good coffee tomorrow too. Someone who reached a true belief by a reliable route will probably be right the next time as well.
-4. **Understanding matters more.** Kvanvig says that perhaps knowledge has no special value after all, and that what we are really after is understanding. The next section is about this.
-5. **Knowledge first.** Williamson says that the question starts in the wrong place. Knowledge is not true belief plus something, so we cannot ask how much that something is worth.
+### The swamping problem
+
+Zagzebski and Jonathan Kvanvig put the same question to reliabilism. The famous example is about coffee. Two identical cups of espresso stand in front of you. One was made by a reliable machine, the other by a machine that usually ruins the coffee. Is the first cup better? No, they taste the same. The reliability of the machine matters because it makes good coffee. Once you have the good coffee, it adds nothing more. Its value has been "swamped" by the value of the coffee. This is called the **swamping problem**. If knowledge is only a true belief that came by a reliable route, the same thing happens to knowledge.
+
+Besides Plato's answer, four others have been proposed:
+
+1. **Achievement.** Greco and Sosa say that knowledge is a success that comes from ability, and that such a success is valuable in itself. Winning by effort is better than winning by luck, even if the prize is the same.
+2. **The conditional probability solution.** Alvin Goldman and Erik Olsson say that a reliable route is also good for *later*. A good machine will make good coffee tomorrow too. Someone who reached a true belief by a reliable route will probably be right the next time as well.
+3. **Understanding matters more.** Kvanvig says that perhaps knowledge has no special value after all, and that what we are really after is understanding. The next section is about this.
+4. **Knowledge first.** Williamson says that the question starts in the wrong place. Knowledge is not true belief plus something, so we cannot ask how much that something is worth.
 
 Perhaps not all knowledge has the same kind of value either. Some things are good only for getting something else, like a thermometer. Some things are good in themselves, like friendship. Pritchard says that wisdom belongs with the second. A wise person too may have one misfortune after another. Still, it is better to face hardship wisely.
 
@@ -653,7 +672,9 @@ Other norms have been proposed. Some say that it is enough if what you say is tr
 
 **The knowledge norm of action.** John Hawthorne and Jason Stanley say that you should act on something only if you know it. A doctor uses a needle without knowing whether it is clean. By chance the needle was clean, and no harm was done. We still say that he should not have used it, because he did not know.
 
-Critics bring the opposite case. A surgeon knows perfectly well which kidney is diseased, but she looks at the records again before operating, and she is right to do so. So when a mistake would be very costly, perhaps even knowing is not enough.
+This rule says that knowing is **necessary** for acting. Some critics deny even that. Sara believes that it is two o'clock and walks to her train. She does not know, but she has a good reason, and she does not seem to do anything wrong. Defenders reply that Sara has a good excuse. Had she known, she would not have needed one.
+
+Is knowing also **enough**? That is a separate question. Hawthorne and Stanley say yes, when the choice depends on that very thing. Against them Jessica Brown describes a surgeon. The surgeon knows perfectly well which kidney is diseased, but she looks at the records again before operating, and she is right to do so. This case does not break the rule "only if you know," because the surgeon does know. It shows that when a mistake would be very costly, knowing may not be enough to go ahead.
 
 ### Does the standard for knowing shift?
 
@@ -675,13 +696,20 @@ For daily life you need not choose. This advice fits all three: **the more a mis
 
 If you know something, do you also know that you know it? In 1962 Jaakko Hintikka defended the answer "yes." This principle is called the **KK principle**. K stands for "know," and there are two of them because it is about knowing that you know.
 
-Three objections have been raised:
+Three objections have been raised. The first two are short:
 
 - **Animals and children.** A dog seems to know where its food is. But it is unlikely to have any thoughts about its own knowing.
 - **Regress.** If to know something I must know that I know it, then for this second knowledge I must know that I know that I know. The chain never ends.
-- **Williamson's anti-luminosity argument.** Imagine a cold morning that warms up very slowly. At first you feel cold, and by noon you no longer do. Somewhere on the way there is a boundary. A moment before the boundary you still feel a little cold. But you cannot tell that moment from the next one. So your belief "I feel cold" could easily have been false. It is not safe, and you do not know that you feel cold.
 
-Knowledge needs a **margin for error**, and near the boundary there is none. Williamson calls a state **luminous** if, whenever we are in it, we are in a position to know that we are. His conclusion is that almost no state is luminous, not even feeling cold. The same goes for knowing. You may know something without being in a position to know that you know it.
+The third is **Williamson's anti-luminosity argument**. It starts with something simpler than knowing. It seems that *whenever* you feel cold, you can know that you feel cold. Williamson calls such a state **luminous**: whenever we are in it, we are in a position to know that we are. Then he tries to show that not even feeling cold is like that.
+
+Imagine a cold morning that warms up very slowly. At dawn you are freezing, and you know it. By noon you no longer feel cold. The change is so slow that you cannot tell any moment from the next one. Now think of the last moment at which you still feel a little cold. A moment later you no longer do, and you don't notice the difference. So at that last moment your belief "I feel cold" is true, but it could easily have been false. It is not safe. You feel cold, and yet you are not in a position to know it.
+
+This does not mean that you never know that you feel cold. At dawn you knew it very well. But one such moment is enough to break that "whenever."
+
+Knowledge needs a **margin for error**, and near the boundary there is none. The same can be said of knowing itself. Often we pass from not knowing to knowing little by little. Near that boundary you may know something without being in a position to know that you know it. If this argument is right, the KK principle is false.
+
+Some critics reply that a feeling and our belief about it change together, so the example of the cold morning does not work. Even if they are right, knowing is different. We often believe that we know something when we don't.
 
 **Critical-thinking lesson.** The feeling of knowing is not the same as knowing. People feel completely sure even of false memories (see [Memory](07-sources-of-knowledge.md#memory)). The reverse happens too: in that exam Jean was not sure, but perhaps he knew.
 
@@ -712,6 +740,8 @@ This approach is called **genealogical**, because it asks where the concept came
 
 ## Summary of theories
 
+This table is simplified too. "Solved" means that the theory, in the version explained in this chapter, gives the usual verdict: the person does not know.
+
 | Theory | Main condition | Gettier's own cases | Fake barns | Where it gets stuck |
 |---|---|---|---|---|
 | Justified true belief | A good reason | Not solved | Not solved | The Gettier cases themselves |
@@ -722,16 +752,18 @@ This approach is called **genealogical**, because it asks where the concept came
 | Sensitivity | If false, not believed | Solved | Solved | Closure; the red barn; the trash |
 | Safety | Not easily wrong | Solved | Solved | The meaning of "near"; the thermometer |
 | Virtue | True because of ability | Solved | Disputed | Henry; testimony |
-| Anti-luck virtue | Safety and ability together | Solved | Solved | Two separate conditions, so more complicated |
-| Knowledge first | Gives no definition | Sets the question aside | Sets the question aside | Is evidence just knowledge? |
+| Anti-luck virtue | Safety and ability together | Solved | Solved | Why should knowledge need exactly these two? |
+| Knowledge first | Does not explain knowledge by simpler things | No definition to test | No definition to test | Is evidence just knowledge? |
 | Infallibilism | A reason that guarantees truth | Solved | Solved | Skepticism |
 
-> **Five points worth remembering**
-> 1. You cannot know something false. But "true" is not the same as "certain."
-> 2. A true belief, even one with a good reason, may be true only by luck.
-> 3. The theories disagree about which tie between belief and fact excludes this luck.
-> 4. Not all luck is bad. Luck spoils knowledge when it makes the *truth* of the belief a matter of luck.
-> 5. One right answer does not show that someone knows. Judge the way they got there.
+### Six points worth remembering
+
+1. You cannot know something false. But "true" is not the same as "certain."
+2. A true belief, even one with a good reason, may be true only by luck.
+3. The theories disagree about which tie between belief and fact excludes this luck.
+4. Not all luck is bad. Luck spoils knowledge when it makes the *truth* of the belief a matter of luck.
+5. One right answer does not show that someone knows. Judge the way they got there.
+6. Why is knowing better than a lucky hit? One answer: knowledge does not run away at the first doubt, and we can count on it next time too.
 
 ---
 
@@ -739,7 +771,7 @@ This approach is called **genealogical**, because it asks where the concept came
 
 Questions 1 to 6 go with the first-reading route. Answer the others after you have read the whole chapter. Try each one yourself before you open the answer.
 
-**1.** Someone says, "When I was little, I knew there was a monster under my bed." By the standards of this chapter, what is inaccurate about this sentence? What could one say instead?
+**1.** Someone says, "When I was little, I knew there was a monster under my bed." There was no monster, of course. By the standards of this chapter, what is inaccurate about this sentence? What could one say instead?
 
 <details>
 <summary>Answer</summary>
@@ -768,7 +800,7 @@ Good reason: Maryam looks at the weather app on her phone, which has always been
 <details>
 <summary>Answer</summary>
 
-Not by itself. He may have been lucky, or he may have reached the right conclusion for the wrong reason. An old joke says that economists have predicted nine of the last five recessions! You need several things. How often was he right on other occasions? How many false alarms has he given? Was his reason the thing that actually brought the recession about? The question is about his method, not about one answer.
+Not by itself. He may have been lucky, or he may have reached the right conclusion for the wrong reason. An old joke says that economists have predicted nine of the last five recessions! You need several things. How often was he right on other occasions? How many false alarms has he given? Did his evidence have to do with the things that really brought the recession about? His reason need not have *caused* the recession. A falling barometer does not cause the storm either, but it is tied to what does. The question is about his method, not about one answer.
 </details>
 
 **5.** Where is the luck in each of these three? In which one does the person not know? (a) By chance, a reporter in an elevator hears that a minister has resigned; the minister himself is saying it. (b) Someone survives an earthquake and knows that she is alive. (c) A quiz contestant guesses the answer, and it turns out to be right.
@@ -810,7 +842,7 @@ Sensitivity starts from where p is false and asks whether you would still believ
 <details>
 <summary>Answer</summary>
 
-Too general: "hearing." On this description we cannot say how reliable the method is, because hearing sometimes works well and sometimes doesn't. Too specific: "hearing this very sentence, at this very moment, on this very phone." This happens only once, and that one time she was right, so it is always "100 percent." Reasonable: "recognizing the voice of a close acquaintance on the phone."
+Too general: "hearing." On this description we cannot say how reliable the method is, because hearing sometimes works well and sometimes doesn't. Too specific: "hearing this very sentence, at this very moment, on this very phone." This happens only once, and one right answer does not show that a method is reliable. If it did, every lucky guess would also come from a reliable method. Reasonable: "recognizing the voice of a close acquaintance on the phone."
 
 Reliabilism says that the method must be reliable. But first it must say which description of the method we are to judge. This is the generality problem.
 </details>
@@ -836,7 +868,7 @@ A good espresso is the same espresso whether it came from a good machine or a ba
 <details>
 <summary>Answer</summary>
 
-Knowledge needs a margin for error. When a state changes little by little, there is no such margin near the boundary: you are still in the state, but there are very similar situations in which you no longer are. So your belief that you are in the state is not safe. The same can be said of knowing itself. Near the boundary between knowing and not knowing, you may know without being in a position to know that you do.
+Knowledge needs a margin for error. When a state changes little by little, there is no such margin near the boundary: you are still in the state, but there are very similar situations in which you no longer are. So your belief that you are in the state is not safe. The same can be said of knowing itself. Near the boundary between knowing and not knowing, you may know without being in a position to know that you do. This is about cases near the boundary. Far from it, you may know very well that you know.
 </details>
 
 **13.** Before the draw someone says flatly, "Your ticket will lose." How does Craig's theory explain why this is out of place?
@@ -889,25 +921,26 @@ On Craig's theory, "she knows" means that she is a good informant about this mat
 
 This list says where the quotations, the examples, and the disputed points come from.
 
-- The opening quotations: Plato, *Meno*, 97e–98a. These numbers and letters are the pages of an old edition of Plato, and they are the same in every translation. The second quotation is from Williamson, *Knowledge and Its Limits*, p. 1.
+- The opening quotation: Plato, *Meno*, 97e–98a. These numbers and letters are the pages of an old edition of Plato, and they are the same in every translation.
 - [What exactly are we asking?](#what-exactly-are-we-asking): Nagel, ch. 1 (the verb "know" and the coin in the box).
-- [The tripartite analysis](#the-tripartite-analysis): A. J. Ayer, *The Problem of Knowledge* (1956); Roderick Chisholm, *Perceiving* (1957); Julien Dutant, "The Legend of the Justified True Belief Analysis," *Philosophical Perspectives* 29 (2015); Colin Radford, "Knowledge—By Examples," *Analysis* 27 (1966); Pritchard, *What Is This Thing Called Knowledge?*, ch. 1 (two people and a horse); Plato, *Theaetetus*, 201a–c (the jury).
+- [The tripartite analysis](#the-tripartite-analysis): A. J. Ayer, *The Problem of Knowledge* (1956); Roderick Chisholm, *Perceiving* (1957); Julien Dutant, "The Legend of the Justified True Belief Analysis," *Philosophical Perspectives* 29 (2015); Colin Radford, "Knowledge—By Examples," *Analysis* 27 (1966); Pritchard, *What Is This Thing Called Knowledge?*, ch. 1 (two people and a horse; the story is changed here); Plato, *Theaetetus*, 201a–c (the jury).
 - [The Gettier problem](#the-gettier-problem): the [memorial page for Gettier](https://www.umass.edu/philosophy/memoriam-edmund-l-gettier-iii-1927-2021) at the University of Massachusetts (what he published); Bertrand Russell, *Human Knowledge* (1948) (the clock); Nagel, ch. 4 (Dharmottara); Roderick Chisholm, *Theory of Knowledge* (1966) (the sheep); Keith Lehrer, "Knowledge, Truth and Evidence," *Analysis* 25 (1965) (Nogot).
 - [Does everyone judge the same way?](#does-everyone-judge-the-same-way): Edouard Machery and others, "The Gettier Intuition from South America to Asia," *Journal of Indian Council of Philosophical Research* 34 (2017); "[Registered Replication Report: A Large Multilab Cross-Cultural Conceptual Replication of Turri et al. (2015)](https://doi.org/10.1177/25152459241267902)," *Advances in Methods and Practices in Psychological Science* 7 (2024).
 - [No false lemmas](#no-false-lemmas): Michael Clark, "Knowledge and Grounds," *Analysis* 24 (1963); Richard Feldman, "An Alleged Defect in Gettier Counter-Examples," *Australasian Journal of Philosophy* 52 (1974) (Nogot without a false belief); Nagel, ch. 4 (the detective); Pritchard, *What Is This Thing Called Knowledge?*, ch. 3 (assumptions).
 - [Defeasibility theories](#defeasibility-theories): Keith Lehrer and Thomas Paxson, "Knowledge: Undefeated Justified True Belief," *Journal of Philosophy* 66 (1969); Peter Klein, "A Proposed Definition of Propositional Knowledge," *Journal of Philosophy* 68 (1971).
 - [The causal theory](#the-causal-theory): Nagel, ch. 4 (the muffins, Caesar, and Gaṅgeśa); Goldman 1967 (the limit to empirical knowledge, and common causes).
-- [Reliabilism](#reliabilism): Earl Conee and Richard Feldman, "The Generality Problem for Reliabilism," *Philosophical Studies* 89 (1998); Keith Lehrer, *Theory of Knowledge* (1990) (Truetemp); Pritchard, *What Is This Thing Called Knowledge?*, ch. 6 (the thermometer); Nagel, ch. 4 (the lottery). Roots of the theory: F. P. Ramsey, "Knowledge" (1929); D. M. Armstrong, *Belief, Truth and Knowledge* (1973).
+- [Reliabilism](#reliabilism): Earl Conee and Richard Feldman, "The Generality Problem for Reliabilism," *Philosophical Studies* 89 (1998); Keith Lehrer, *Theory of Knowledge* (1990) (Truetemp); Pritchard, *What Is This Thing Called Knowledge?*, ch. 6 (the thermometer); Williamson, *Knowledge and Its Limits*, p. 1 (mind and world); Nagel, ch. 4 (the lottery). Roots of the theory: F. P. Ramsey, "Knowledge" (1929); D. M. Armstrong, *Belief, Truth and Knowledge* (1973).
 - [Sensitivity and tracking](#sensitivity-and-tracking): Fred Dretske, "Conclusive Reasons," *Australasian Journal of Philosophy* 49 (1971); Nagel, ch. 5 (the two doctors); Keith DeRose, "Solving the Skeptical Problem," *Philosophical Review* 104 (1995) (the abominable conjunction); Saul Kripke, *Philosophical Troubles* (2011) (the red barn).
 - [Safety](#safety): Pritchard, *Epistemic Luck*, ch. 6 (the newspaper, the nail in the chute, and the mother); Peter Murphy, "Closure Failures for Safety," *Philosophia* 33 (2005); Sosa, *A Virtue Epistemology* (giving up safety).
-- [Virtue-theoretic accounts](#virtue-theoretic-accounts): Jennifer Lackey, "Why We Don't Deserve Credit for Everything We Know," *Synthese* 158 (2007); Duncan Pritchard, Alan Millar, and Adrian Haddock, *The Nature and Value of Knowledge* (Oxford University Press, 2010) (anti-luck virtue, intervening luck, and environmental luck); Linda Zagzebski, *Virtues of the Mind* (Cambridge University Press, 1996).
-- [Knowledge first](#knowledge-first): Nagel, ch. 4 (the circle, and Matt Weiner); Christopher Krupenye and others, "Great Apes Anticipate That Other Individuals Will Act According to False Beliefs," *Science* 354 (2016), and for a critique Daniel Horschler, Evan MacLean, and Laurie Santos, "Do Non-Human Primates Really Represent Others' Beliefs?," *Trends in Cognitive Sciences* 24 (2020).
+- [Virtue-theoretic accounts](#virtue-theoretic-accounts): Jennifer Lackey, "Why We Don't Deserve Credit for Everything We Know," *Synthese* 158 (2007); Greco, *Achieving Knowledge*, ch. 5 (the reply about testimony); Duncan Pritchard, Alan Millar, and Adrian Haddock, *The Nature and Value of Knowledge* (Oxford University Press, 2010) (anti-luck virtue, intervening luck, and environmental luck); Christoph Kelp, "How to Motivate Anti-Luck Virtue Epistemology," *Grazer Philosophische Studien* 88 (2013) (why just these two conditions); Linda Zagzebski, *Virtues of the Mind* (Cambridge University Press, 1996).
+- [Knowledge first](#knowledge-first): Nagel, ch. 4 (the circle, and Matt Weiner); Ichikawa and Steup, "The Analysis of Knowledge," section 11 (conditions without a definition); Christopher Krupenye and others, "Great Apes Anticipate That Other Individuals Will Act According to False Beliefs," *Science* 354 (2016), and for a critique Daniel Horschler, Evan MacLean, and Laurie Santos, "Do Non-Human Primates Really Represent Others' Beliefs?," *Trends in Cognitive Sciences* 24 (2020).
+- [The inescapability of Gettier problems](#the-inescapability-of-gettier-problems): Zagzebski 1994; Ichikawa and Steup, sections 6 and 7 (conditions that already contain truth).
 - [Epistemic luck](#epistemic-luck): Pritchard, *Epistemic Luck*, chs. 5 and 6; Nozick, *Philosophical Explanations*, ch. 3 (Jesse James).
 - [The value of knowledge](#the-value-of-knowledge): Pritchard, *What Is This Thing Called Knowledge?*, ch. 2 (the sand, the ravine, the map, and wisdom); Linda Zagzebski, "The Search for the Source of Epistemic Good," *Metaphilosophy* 34 (2003) (the espresso); Alvin Goldman and Erik Olsson, "Reliabilism and the Value of Knowledge" (2009).
 - [Understanding and wisdom](#understanding-and-wisdom): Catherine Elgin, *True Enough* (MIT Press, 2017); Leonid Rozenblit and Frank Keil, "The Misunderstood Limits of Folk Science," *Cognitive Science* 26 (2002); Sharon Ryan, "What Is Wisdom?," *Philosophical Studies* 93 (1999), and "Wisdom, Knowledge and Rationality," *Acta Analytica* 27 (2012); Robert Nozick, "What Is Wisdom and Why Do Philosophers Love It So?," in *The Examined Life* (1989).
 - [Knowledge-how revisited](#knowledge-how-revisited): Jason Stanley and Timothy Williamson, "Knowing How," *Journal of Philosophy* 98 (2001); Michael Polanyi, *The Tacit Dimension* (1966).
-- [Knowledge, assertion, and action](#knowledge-assertion-and-action): Jennifer Lackey, "Norms of Assertion," *Noûs* 41 (2007); J. L. Austin, "Other Minds" (1946); John Hawthorne and Jason Stanley, "Knowledge and Action," *Journal of Philosophy* 105 (2008) (the needle); Jessica Brown, "Subject-Sensitive Invariantism and the Knowledge Norm for Practical Reasoning," *Noûs* 42 (2008) (the surgeon); Nagel, ch. 7 (Lee and the locked door).
-- [Knowing that you know](#knowing-that-you-know): Jaakko Hintikka, *Knowledge and Belief* (1962); Williamson, chs. 4 and 5.
+- [Knowledge, assertion, and action](#knowledge-assertion-and-action): Jennifer Lackey, "Norms of Assertion," *Noûs* 41 (2007); J. L. Austin, "Other Minds" (1946); John Hawthorne and Jason Stanley, "Knowledge and Action," *Journal of Philosophy* 105 (2008) (the needle); Jessica Brown, "Subject-Sensitive Invariantism and the Knowledge Norm for Practical Reasoning," *Noûs* 42 (2008) (the surgeon); Matthew Benton, "[Knowledge Norms](https://iep.utm.edu/kn-norms/)," *Internet Encyclopedia of Philosophy* (necessary, sufficient, and the excuse); Nagel, ch. 7 (Lee and the locked door).
+- [Knowing that you know](#knowing-that-you-know): Jaakko Hintikka, *Knowledge and Belief* (1962); Williamson, chs. 4 and 5; David Hemp, "[The KK (Knowing that One Knows) Principle](https://iep.utm.edu/kk-princ/)," *Internet Encyclopedia of Philosophy* (the replies).
 - [Why do we have the concept of knowledge?](#why-do-we-have-the-concept-of-knowledge): Miranda Fricker, *Epistemic Injustice* (Oxford University Press, 2007); Nagel, ch. 6 (the objections); Brian Hare, Josep Call, and Michael Tomasello, "Do Chimpanzees Know What Conspecifics Know?," *Animal Behaviour* 61 (2001).
 
 ---

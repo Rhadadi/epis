@@ -2276,7 +2276,7 @@
       "chapter": 5,
       "chapterTitle": "What Is Knowledge?",
       "url": "guide/05-the-nature-of-knowledge.html#the-tripartite-analysis",
-      "minutes": 4,
+      "minutes": 5,
       "deep": {
         "url": "deeper/05-the-nature-of-knowledge/the-tripartite-analysis.html",
         "minutes": 4
@@ -2300,7 +2300,7 @@
       "chapter": 5,
       "chapterTitle": "What Is Knowledge?",
       "url": "guide/05-the-nature-of-knowledge.html#responses-to-gettier",
-      "minutes": 19,
+      "minutes": 20,
       "deep": {
         "url": "deeper/05-the-nature-of-knowledge/responses-to-gettier.html",
         "minutes": 12
@@ -2424,7 +2424,7 @@
       "chapter": 5,
       "chapterTitle": "What Is Knowledge?",
       "url": "guide/05-the-nature-of-knowledge.html#check-your-understanding",
-      "minutes": 7
+      "minutes": 8
     },
     "05/further-reading": {
       "id": "05/further-reading",
