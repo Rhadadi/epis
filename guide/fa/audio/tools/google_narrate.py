@@ -10,7 +10,8 @@ costs half and works in the background.
     python3 google_narrate.py collect --out DIR --wait 300                fetch the batch and build the chapter
     python3 google_narrate.py now 2 --voices Charon --out DIR             the same without waiting, at full price
     python3 google_narrate.py retake 2 --voices Charon,Kore --pieces 32,75 --out DIR     read those pieces again, three takes each
-    python3 google_narrate.py patch CHANGES.json --out DIR                put new takes into the chapter in DIR, or cut a stretch out
+    python3 google_narrate.py pauses --out DIR                            where the chapter in DIR has no pause and should: DIR/pauses.json
+    python3 google_narrate.py patch CHANGES.json --out DIR                put new takes or pauses into the chapter in DIR, or cut a stretch out
     python3 google_narrate.py run REQUEST.json --out DIR                  what .github/workflows/narrate-google.yml does
 
 It reads the speech texts in ../narration/ (or --text FILE) and shares the plan of a chapter with
@@ -24,7 +25,8 @@ piece is found from the pauses in the audio.
 
 Listen before publishing. The voices now and then read a paragraph twice, or repeat a heading and skip the line after it,
 and nothing in Google's answer says so: in chapter 2 it happened three times in 159 pieces. listen_check.py finds such
-places with a speech recogniser, and corrects the times of the lines.
+places with a speech recogniser, and corrects the times of the lines. After that, `pauses` finds the headings the voice ran past
+without a pause, and `patch` puts the silence in.
 
 Needs ffmpeg, the packages requests and numpy, and GEMINI_API_KEY in the environment (only read from there, never written).
 The Batch API needs a Google project with billing."""
@@ -62,6 +64,7 @@ RATE = 24000          # Google sends 24 kHz mono 16-bit audio, which is also the
 CHARS_PER_SECOND = 10.8   # Persian narration, measured on osareh's audio
 PIECE, LONGEST = 1000, 3000   # characters in one request: short pieces keep the voice even and the line times close
 AFTER = {"section": 1.0, "subsection": 0.8, "cue": 0.6, "label": 0.6, "item": 0.45}  # at least this much silence after a heading
+JOIN = 0.8             # and between two pieces of one voice, where a long passage was cut only for its length
 LOUDNESS = -19.0      # LUFS; every piece is brought to the same loudness, near that of the site's other chapters
 SAMPLE = ("سقراط برای این حرف نمونه‌ای می‌آورد. از یک بَردهٔ نوجوان مسئله‌ای هندسی می‌پرسد. چیزی به او یاد نمی‌دهد، فقط سؤال می‌کند. "
           "این روش را اِلِنخوس می‌نامند؛ به یونانی، elenchus. به چنین تعریفی می‌گویند دَوری، چون دَورِ خودش می‌چرخد.\n\n"
@@ -351,6 +354,10 @@ def build(path, job, folder, out):
     with wave.open(str(joined), "wb") as w:
         w.setparams((1, 2, RATE, 0, "NONE", ""))
         for i, s in enumerate(segs):
+            if i and s["type"] == segs[i - 1]["type"] == "speech":  # each piece is trimmed, so the voice's own pause is not there
+                hush = np.zeros(int(max(JOIN, AFTER.get(segs[i - 1]["lines"][-1][0], 0)) * RATE), dtype="<i2")
+                w.writeframes(hush.tobytes())
+                clock += len(hush)
             starts[i] = clock / RATE
             if s["type"] != "speech":
                 a = own_sound(s)
@@ -486,43 +493,109 @@ def retake(args):
         price(args.model, len(pieces[r["piece"] - 1]["text"]), r["seconds"], False) for r in rows), 3)})
 
 
+def missing_pauses(args):
+    """The places where the voice hurried on after a heading, or where two pieces of one voice meet without a pause, as a list of
+    changes for `patch` (DIR/pauses.json). First correct the lines' times with listen_check.py --fix-times."""
+    out = Path(args.out)
+    mp3 = next(iter(sorted(out.glob("[01][0-9]-*.mp3"))))
+    sync = json.loads((out / "sync" / f"{mp3.stem}.json").read_text(encoding="utf-8"))
+    sound = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", str(mp3), "-f", "s16le", "-ar", str(RATE), "-ac", "1", "-"],
+                                         capture_output=True, check=True).stdout, dtype="<i2")
+    joints = {b["lines"][0] for a, b in zip(sync["segments"], sync["segments"][1:]) if b["begin"] - a["end"] < 0.01}
+    changes = []
+    for k, (x, y) in enumerate(zip(sync["lines"], sync["lines"][1:]), 1):
+        want = max(AFTER.get(x["kind"], 0), JOIN if k in joints else 0)
+        if not want:
+            continue
+        at = (x["end"] + y["begin"]) / 2
+        zero = max(0.0, at - 2)
+        level = levels(sound[int(zero * RATE):int((at + 2) * RATE)])
+        loud = sorted(level)[int(len(level) * 0.9)]
+        runs = []
+        for b, e in pauses(level, max(0.004, loud * 0.06), 4):  # a breath does not end a pause
+            if runs and b - runs[-1][1] < 35 and max(level[runs[-1][1]:b]) < loud * 0.3:
+                runs[-1] = (runs[-1][0], e)
+            else:
+                runs.append((b, e))
+        near = [(e - b, b, e) for b, e in runs if b - 20 <= (at - zero) * 100 <= e + 20]
+        have, b, e = max(near, default=(0, 0, 0))
+        if want - have / 100 < 0.15:
+            continue
+        lo, hi = (b, e) if near else (int((at - zero) * 100) - 15, int((at - zero) * 100) + 15)
+        still = min(range(lo, hi), key=lambda i: (round(sum(level[max(0, i - 1):i + 2]), 4), abs(i - (lo + hi) / 2)))  # the quietest moment
+        changes.append({"pause": round(zero + still / 100 + 0.005, 3), "seconds": round(want - have / 100, 2),
+                        "after": x["text"][-60:], "before": y["text"][:60]})
+        print(f"  {changes[-1]['pause']:.2f} s: {have / 100:.2f} s of silence, {want} wanted: …{x['text'][-40:]} | {y['text'][:40]}…")
+    save(out / "pauses.json", changes)
+    print(f"{len(changes)} pauses to put in: {out / 'pauses.json'}")
+
+
 def patch(args):
     """Change a few places in the chapter in DIR and keep the rest of its audio exactly as it is (MP3 frames are joined, not
-    encoded again). CHANGES.json: [{"piece": 75, "file": "piece-075-take-2.flac", "times": [[0, 2.1], ...]}, {"cut": [1622.1, 1634.9]}].
+    encoded again). CHANGES.json: [{"piece": 75, "file": "piece-075-take-2.flac", "times": [[0, 2.1], ...]}, {"cut": [1622.1, 1634.9]},
+    {"pause": 981.3, "seconds": 0.8}, {"cut": [40.2, 40.9], "file": "one-word.wav"}]. All times are those of the present file.
     The result goes to DIR/patched/, with its sync file."""
     out = Path(args.out)
     mp3 = next(iter(sorted(out.glob("[01][0-9]-*.mp3"))))
     sync = json.loads((out / "sync" / f"{mp3.stem}.json").read_text(encoding="utf-8"))
     changes = json.loads(Path(args.chapter).read_text(encoding="utf-8"))
     spans = {s["chunk"]: s for s in sync["segments"]}
-    where = sorted([(*(c["cut"] if "cut" in c else (spans[c["piece"]]["begin"], spans[c["piece"]]["end"])), i) for i, c in enumerate(changes)])
-    files = [None if "cut" in changes[i] else Path(changes[i]["file"]) for _, _, i in where]
+    new, meta = out / "patched" / mp3.name, out / "patch.meta"
+    new.parent.mkdir(parents=True, exist_ok=True)
+    where, hushes = [], []  # (begin, end, file or None, its seconds, the change)
+    for i, c in enumerate(changes):
+        if "pause" in c:
+            hushes.append(out / f"hush-{i}.wav")
+            with wave.open(str(hushes[-1]), "wb") as w:
+                w.setparams((1, 2, RATE, 0, "NONE", ""))
+                w.writeframes(bytes(2 * int(c["seconds"] * RATE)))
+            where.append((c["pause"], c["pause"], hushes[-1], int(c["seconds"] * RATE) / RATE, c))
+        else:
+            b, e = c["cut"] if "cut" in c else (spans[c["piece"]]["begin"], spans[c["piece"]]["end"])
+            f = Path(c["file"]) if "file" in c else None
+            where.append((b, e, f, en.duration(f) if f else 0.0, c))
+    where.sort(key=lambda w: w[:2])
     marks = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_chapters", "-show_format", "-of", "json", str(mp3)],
                                       capture_output=True, text=True, check=True).stdout)
     comment = marks["format"]["tags"].get("comment", "")
-    new, meta = out / "patched" / mp3.name, out / "patch.meta"
-    new.parent.mkdir(parents=True, exist_ok=True)
+
+    def time_of(moved, t, begins=False):
+        """The same moment in the result. What lay in a stretch that is gone now lies where the stretch began; where a pause was put
+        in, a line that ends there ends before it, and a line that begins there begins after it."""
+        for b, e, _, seconds, c in reversed(where):
+            at = moved(b - 0.0001) + 0.0001
+            if "pause" in c:
+                if t > b + 0.12 or (begins and t >= b - 0.12):
+                    t = max(t, b)
+                elif t >= b - 0.12:
+                    return min(at, moved(t))
+                else:
+                    continue
+            elif b < t <= e:
+                return at
+            elif t <= b:
+                continue
+            exact = at + seconds + t - e  # (up to the place where the published frames take over again, a little after e)
+            return moved(t) if abs(moved(t) - exact) < 0.1 else exact
+        return moved(t)
 
     def tags(moved):
-        text = en.ffmetadata(int(mp3.stem[:2]), sync["title"], [(c["tags"]["title"], moved(float(c["start_time"]))) for c in marks["chapters"]],
-                             moved(sync["duration"]))
+        text = en.ffmetadata(int(mp3.stem[:2]), sync["title"],
+                             [(c["tags"]["title"], time_of(moved, float(c["start_time"]), True)) for c in marks["chapters"]], moved(sync["duration"]))
         return re.sub(r"(?m)^comment=.*$", lambda m: f"comment={comment}", text)
 
-    moved, content = en.splice_frames(mp3, [(b, e, f) for (b, e, _), f in zip(where, files)], new, tags, meta)
-
-    def time_of(t):  # what lay inside a stretch that is gone now lies where the stretch began
-        return round(next((at for (b, e, _), at in zip(where, content) if b < t <= e + 0.1), None) or moved(t), 3)
-
-    lines = [dict(o, begin=time_of(o["begin"]), end=time_of(o["end"])) for o in sync["lines"]]
-    segments = [dict(s, begin=time_of(s["begin"]), end=time_of(s["end"])) for s in sync["segments"]]
-    for (_, _, i), at in zip(where, content):
-        if "cut" in changes[i]:
+    moved, content = en.splice_frames(mp3, [w[:3] for w in where], new, tags, meta)
+    lines = [dict(o, begin=round(time_of(moved, o["begin"], True), 3), end=round(time_of(moved, o["end"]), 3)) for o in sync["lines"]]
+    segments = [dict(s, begin=round(time_of(moved, s["begin"], True), 3), end=round(time_of(moved, s["end"]), 3)) for s in sync["segments"]]
+    for (_, _, _, seconds, c), at in zip(where, content):
+        if "piece" not in c:
             continue
-        s = next(s for s in segments if s["chunk"] == changes[i]["piece"])
-        s["begin"], s["end"] = round(at, 3), round(at + en.duration(Path(changes[i]["file"])), 3)
-        for k, (b2, e2) in zip(range(*s["lines"]), changes[i]["times"]):
+        s = next(s for s in segments if s["chunk"] == c["piece"])
+        s["begin"], s["end"] = round(at, 3), round(at + seconds, 3)
+        for k, (b2, e2) in zip(range(*s["lines"]), c["times"]):
             lines[k].update(begin=round(at + b2, 3), end=round(at + e2, 3))
-    meta.unlink()
+    for f in [meta, *hushes]:
+        f.unlink()
     en.write_sync(new.parent / "sync" / f"{mp3.stem}.json", dict(sync, duration=round(en.duration(new), 3), lines=lines, segments=segments))
     print(f"{new}: {en.duration(new):.1f} s (was {en.duration(mp3):.1f} s)")
 
@@ -539,7 +612,7 @@ def estimate(args):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("do", choices=["estimate", "voices", "samples", "submit", "collect", "now", "retake", "patch", "run"])
+    ap.add_argument("do", choices=["estimate", "voices", "samples", "submit", "collect", "now", "retake", "pauses", "patch", "run"])
     ap.add_argument("chapter", nargs="?", help="chapter number; for run the request file, for patch the list of changes")
     ap.add_argument("--voices", type=lambda s: [v.strip() for v in s.split(",") if v.strip()], default=["Charon", "Kore"])
     ap.add_argument("--also-lite", type=lambda s: [v.strip() for v in s.split(",") if v.strip()], default=[], help="samples: these voices in Flash-Lite too")
@@ -567,7 +640,7 @@ def main():
             raise SystemExit(f"unknown voice: {v}")
     if args.model not in PRICES:
         raise SystemExit(f"unknown model: {args.model}")
-    {"estimate": estimate, "samples": samples, "collect": collect, "retake": retake, "patch": patch, "submit": lambda a: start(a, True), "now": lambda a: start(a, False),
+    {"estimate": estimate, "samples": samples, "collect": collect, "retake": retake, "pauses": missing_pauses, "patch": patch, "submit": lambda a: start(a, True), "now": lambda a: start(a, False),
      "voices": lambda a: print(json.dumps(library(), ensure_ascii=False, indent=1))}[args.do](args)
 
 

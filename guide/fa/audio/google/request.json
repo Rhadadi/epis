@@ -1,9 +1,1 @@
-{
- "id": "fa-05-iapetus-erinome",
- "do": "submit",
- "chapter": 5,
- "voices": [
-  "Iapetus",
-  "Erinome"
- ]
-}
+{"id": "fa-05-retake-1", "do": "retake", "chapter": 5, "voices": ["Iapetus", "Erinome"], "pieces": [131], "takes": 3}
