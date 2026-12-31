@@ -387,7 +387,7 @@
 - **موردهای گتیه** (آیا این شخص می‌داند؟). [فصل ۵](05-the-nature-of-knowledge.md#the-gettier-problem)
 - **مغز در خمره** (آیا می‌توانستید بفهمید؟). [فصل ۸](08-skepticism.md#the-brain-in-a-vat)
 - **اتاقِ مری** (آیا چیزِ تازه‌ای یاد می‌گیرد؟). [فصل ۱](01-what-is-epistemology.md#knowledge-by-acquaintance)
-- **ترومپ** و **نورمنِ روشن‌بین** (آیا قابل‌اعتماد بودن کافی است؟). [فصل ۶](06-justification.md#test-cases-for-internalism-and-externalism)
+- **تروتمپ** و **نورمنِ روشن‌بین** (آیا قابل‌اعتماد بودن کافی است؟). [فصل ۶](06-justification.md#test-cases-for-internalism-and-externalism)
 - **سرزمینِ انبارهای بدلی** (آیا شانس معرفت را خراب می‌کند؟). [فصل ۵](05-the-nature-of-knowledge.md#more-gettier-cases)
 - **مسئلهٔ واگن** در اخلاق (آیا می‌شود یک نفر را قربانی کرد تا پنج نفر زنده بمانند؟). از فیلیپا فوت (۱۹۶۷) و جودیت جارویس تامسون (۱۹۷۶ و ۱۹۸۵).
 
